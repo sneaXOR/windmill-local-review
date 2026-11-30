@@ -1,0 +1,2 @@
+PostgreSQL version: PostgreSQL 17.5 on wasm32-unknown-wasix, compiled by wasixcc 0.4.3, 32-bit (windmill require PG >= 14)
+2026-11-29T21:44:24.004131Z ERROR request: windmill-common/src/error.rs:323: SqlErr: pool timed out while waiting for an open connection @mod.rs:119:21 method=POST uri=/api/w/admins/flows/create?skip_ci_tests=true

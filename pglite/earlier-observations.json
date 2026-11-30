@@ -1,0 +1,26 @@
+{
+  "environment": "Windmill CE 1.890.0, PR #9967 launcher, pglite-oxide 0.5.1, one database connection",
+  "kind": "Selected results from separate runs in the isolated PGlite lab",
+  "kunit": {
+    "checkout_commit": "3188f7a17bcb0b843554befe8e16a308783fe3d3",
+    "external_boundaries": "Inert VM and Grafana stubs, common Python source imported directly",
+    "prep": "wmill script push f/kunit/common.py",
+    "prep_exit": 0,
+    "broken_exit": 1,
+    "root_cause_paths": [["suites", "0", "collect"], ["suites", "1", "collect"]],
+    "corrected_exit": 0,
+    "parsed_report_equals_native_postgres": true
+  },
+  "full_sync": {
+    "command": "wmill sync push --yes --skip-branch-validation --keep-deleted",
+    "exit": 1,
+    "workspace_tarball_response": "HTTP 500: Internal: fetching workspace key: pool timed out while waiting for an open connection @variables.rs:411:18"
+  },
+  "typescript_bun": {
+    "signature": "export async function main(a: number, b: number = 3)",
+    "checks": [
+      {"input": {"b": 4, "a": 6}, "result": {"a": 6, "b": 4, "bun": true, "sum": 10}},
+      {"input": {"a": 6}, "result": {"a": 6, "b": 3, "bun": true, "sum": 9}}
+    ]
+  }
+}

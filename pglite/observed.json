@@ -1,0 +1,9 @@
+{
+  "server": "CE v1.890.0",
+  "database": "PostgreSQL 17.5 on wasm32-unknown-wasix, compiled by wasixcc 0.4.3, 32-bit",
+  "database_connections": 1,
+  "request": "POST /api/w/admins/flows/create?skip_ci_tests=true",
+  "status": 400,
+  "body": "SqlErr: pool timed out while waiting for an open connection @mod.rs:119:21",
+  "seconds": 30.147
+}
