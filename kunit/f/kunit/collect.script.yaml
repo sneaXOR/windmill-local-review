@@ -1,0 +1,111 @@
+summary: Fold a suite's KTAP into a verdict
+description: |-
+  Parse the run-scoped KTAP `f/kunit/wait` captured into per-test
+  pass/fail/notrun counts. The guest is never contacted, so a crashed guest
+  still gets an honest verdict.
+
+  Returns a scalar overview `{suite, vm_name, kernel_version, status, result,
+  exec_status, crashed, timed_out, runtime, started_realtime_ms,
+  ended_realtime_ms, tests, passed, failed, notrun}` plus a `detail` object
+  carrying the per-test rows, the failing tests and the raw KTAP. A suite that
+  passed nothing at all is `notrun`, never a silent pass.
+lock: '!inline f/kunit/collect.script.lock'
+kind: script
+schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  order:
+    - vm_name
+    - suite
+    - kernel_version
+    - ktap
+    - result
+    - exec_status
+    - crashed
+    - timed_out
+    - runtime
+    - started_realtime_ms
+    - ended_realtime_ms
+  properties:
+    crashed:
+      type: boolean
+      description: |-
+        Whether `f/kunit/wait` saw the guest go down (the host
+        `qemu-system@<vm>.service` not alive); forces a `failed` verdict.
+      default: false
+      title: Crashed
+    ended_realtime_ms:
+      type: integer
+      description: |-
+        Wall-clock end of the suite's run from `f/kunit/wait`, milliseconds
+        since the epoch; null when unknown. Passed through for
+        `f/monitoring/annotate`, never a verdict input.
+      default: null
+      title: Ended Realtime Ms
+    exec_status:
+      type: string
+      description: |-
+        A failing command's exit status from the run's journal, when there is
+        one (successful exits are logged only at debug level, so a clean run
+        leaves it empty); anything but empty or `0` fails the verdict.
+      default: ''
+      title: Exec Status
+    kernel_version:
+      type: string
+      description: |-
+        The guest's kernel release (`uname -r`, from `discover`); keys the
+        `report.json` rollup under the kernel the suite ran on.
+      title: Kernel Version
+    ktap:
+      type: string
+      description: |-
+        The run-scoped KTAP document `f/kunit/wait` captured from the unit's
+        journal.
+      default: ''
+      title: KTAP
+    result:
+      type: string
+      description: |-
+        systemd's job outcome from `f/kunit/wait` (`done`/`failed`/`stopped`);
+        anything but `done` forces a `failed` verdict.
+      default: ''
+      title: Result
+    runtime:
+      type: number
+      description: |-
+        Seconds the suite's start job ran, measured by `f/kunit/wait` between
+        systemd's "Starting" and job-outcome journal records on the guest's
+        monotonic clock; null when either record is missing. Carried into the
+        report's `time(s)` columns, never a verdict input.
+      default: null
+      title: Runtime
+    started_realtime_ms:
+      type: integer
+      description: |-
+        Wall-clock start of the suite's run from `f/kunit/wait`,
+        milliseconds since the epoch; null when unknown. Passed through for
+        `f/monitoring/annotate`, never a verdict input.
+      default: null
+      title: Started Realtime Ms
+    suite:
+      type: string
+      description: |-
+        KUnit suite name (a `/sys/kernel/debug/kunit/` entry) the KTAP belongs
+        to.
+    timed_out:
+      type: boolean
+      description: |-
+        Whether `f/kunit/wait` gave up on the suite and stopped its unit; forces
+        a `failed` verdict.
+      default: false
+      title: Timed Out
+    vm_name:
+      type: object
+      description: |-
+        The VM the suite ran on (recorded; the guest is not contacted).
+      format: dynselect-list_vms
+      title: VM Name
+  required:
+    - vm_name
+    - suite
+    - kernel_version

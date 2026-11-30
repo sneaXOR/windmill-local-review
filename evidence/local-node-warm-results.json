@@ -1,0 +1,1562 @@
+[
+  {
+    "project": "kunit-broken",
+    "path": "f/kunit/run",
+    "args": [
+      "--data",
+      "@input.json"
+    ],
+    "seconds": 2.422,
+    "exit": 1,
+    "stdout": {
+      "ok": false,
+      "id": "04b457e5-069d-4870-8dd3-7262cbeb320f",
+      "output": {
+        "result": {
+          "error": {
+            "name": "RuntimeError",
+            "message": "kunit run failed: 2/2 suite(s) not passed: None (None: 0 failed, 0 passed), None (None: 0 failed, 0 passed)",
+            "stack": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\n  File \"f/kunit/judge.py\", line 29, in main\n    raise RuntimeError(\nRuntimeError: kunit run failed: 2/2 suite(s) not passed: None (None: 0 failed, 0 passed), None (None: 0 failed, 0 passed)\n"
+          }
+        },
+        "flow_status": {
+          "step": 4,
+          "modules": [
+            {
+              "id": "discover",
+              "type": "Success",
+              "result": {
+                "kernel_version": "6.12.fixture",
+                "runnable": [
+                  "rust_rxarray",
+                  "rust_doctests_kernel"
+                ],
+                "suites": [
+                  "rust_rxarray",
+                  "rust_doctests_kernel"
+                ]
+              }
+            },
+            {
+              "id": "suites",
+              "type": "Success",
+              "result": [
+                {
+                  "error": {
+                    "name": "AttributeError",
+                    "message": "'dict' object has no attribute 'splitlines'",
+                    "stack": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\n  File \"f/kunit/collect.py\", line 44, in main\n    summary = parse_ktap(ktap or \"\", suite)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/project/f/kunit/common.py\", line 88, in parse_ktap\n    lines = (text or \"\").splitlines()\n            ^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'dict' object has no attribute 'splitlines'\n"
+                  }
+                },
+                {
+                  "error": {
+                    "name": "AttributeError",
+                    "message": "'dict' object has no attribute 'splitlines'",
+                    "stack": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\n  File \"f/kunit/collect.py\", line 44, in main\n    summary = parse_ktap(ktap or \"\", suite)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/project/f/kunit/common.py\", line 88, in parse_ktap\n    lines = (text or \"\").splitlines()\n            ^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'dict' object has no attribute 'splitlines'\n"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "report",
+              "type": "Success",
+              "result": {
+                "render_all": [
+                  [
+                    {
+                      "testsuite": "kunit",
+                      "kernel": "?",
+                      "guest": "?",
+                      "time(s)": 0
+                    }
+                  ],
+                  [
+                    {
+                      "suite": "(step failed)",
+                      "tests": 0,
+                      "passed": 0,
+                      "failed": 0,
+                      "notrun": 0,
+                      "time(s)": 0,
+                      "status": "❌"
+                    },
+                    {
+                      "suite": "(step failed)",
+                      "tests": 0,
+                      "passed": 0,
+                      "failed": 0,
+                      "notrun": 0,
+                      "time(s)": 0,
+                      "status": "❌"
+                    }
+                  ],
+                  []
+                ]
+              }
+            },
+            {
+              "id": "annotate",
+              "type": "Success",
+              "result": null
+            },
+            {
+              "id": "judge",
+              "type": "Failure",
+              "result": {
+                "error": {
+                  "name": "RuntimeError",
+                  "message": "kunit run failed: 2/2 suite(s) not passed: None (None: 0 failed, 0 passed), None (None: 0 failed, 0 passed)",
+                  "stack": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\n  File \"f/kunit/judge.py\", line 29, in main\n    raise RuntimeError(\nRuntimeError: kunit run failed: 2/2 suite(s) not passed: None (None: 0 failed, 0 passed), None (None: 0 failed, 0 passed)\n"
+                }
+              }
+            }
+          ],
+          "failure_module": {
+            "id": "judge",
+            "error": "kunit run failed: 2/2 suite(s) not passed: None (None: 0 failed, 0 passed), None (None: 0 failed, 0 passed)",
+            "code": "script_error",
+            "step_path": [
+              "judge"
+            ],
+            "reference": "f/kunit/judge",
+            "details": {
+              "error": {
+                "name": "RuntimeError",
+                "message": "kunit run failed: 2/2 suite(s) not passed: None (None: 0 failed, 0 passed), None (None: 0 failed, 0 passed)",
+                "stack": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\n  File \"f/kunit/judge.py\", line 29, in main\n    raise RuntimeError(\nRuntimeError: kunit run failed: 2/2 suite(s) not passed: None (None: 0 failed, 0 passed), None (None: 0 failed, 0 passed)\n"
+              }
+            }
+          },
+          "handled_errors": [
+            {
+              "id": "collect",
+              "error": "'dict' object has no attribute 'splitlines'",
+              "code": "script_error",
+              "step_path": [
+                "suites",
+                "iteration:0",
+                "collect"
+              ],
+              "reference": "f/kunit/collect",
+              "details": {
+                "error": {
+                  "name": "AttributeError",
+                  "message": "'dict' object has no attribute 'splitlines'",
+                  "stack": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\n  File \"f/kunit/collect.py\", line 44, in main\n    summary = parse_ktap(ktap or \"\", suite)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/project/f/kunit/common.py\", line 88, in parse_ktap\n    lines = (text or \"\").splitlines()\n            ^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'dict' object has no attribute 'splitlines'\n"
+                }
+              }
+            },
+            {
+              "id": "collect",
+              "error": "'dict' object has no attribute 'splitlines'",
+              "code": "script_error",
+              "step_path": [
+                "suites",
+                "iteration:1",
+                "collect"
+              ],
+              "reference": "f/kunit/collect",
+              "details": {
+                "error": {
+                  "name": "AttributeError",
+                  "message": "'dict' object has no attribute 'splitlines'",
+                  "stack": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\n  File \"f/kunit/collect.py\", line 44, in main\n    summary = parse_ktap(ktap or \"\", suite)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/project/f/kunit/common.py\", line 88, in parse_ktap\n    lines = (text or \"\").splitlines()\n            ^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'dict' object has no attribute 'splitlines'\n"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "stderr": ""
+  },
+  {
+    "project": "kunit-fixed",
+    "path": "f/kunit/run",
+    "args": [
+      "--data",
+      "@input.json"
+    ],
+    "seconds": 2.185,
+    "exit": 0,
+    "stdout": {
+      "ok": true,
+      "id": "b98cb28c-e216-4854-b957-e4338159e570",
+      "output": {
+        "result": {
+          "render_all": [
+            [
+              {
+                "testsuite": "kunit",
+                "kernel": "6.12.fixture",
+                "guest": "?",
+                "time(s)": 0.25
+              }
+            ],
+            [
+              {
+                "suite": "rust_rxarray",
+                "tests": 1,
+                "passed": 1,
+                "failed": 0,
+                "notrun": 0,
+                "time(s)": 0.12,
+                "status": "✅"
+              },
+              {
+                "suite": "rust_doctests_kernel",
+                "tests": 1,
+                "passed": 1,
+                "failed": 0,
+                "notrun": 0,
+                "time(s)": 0.12,
+                "status": "✅"
+              }
+            ],
+            [
+              {
+                "suite": "rust_doctests_kernel",
+                "test": "smoke_rust_doctests_kernel",
+                "status": "✅",
+                "message": ""
+              },
+              {
+                "suite": "rust_rxarray",
+                "test": "smoke_rust_rxarray",
+                "status": "✅",
+                "message": ""
+              }
+            ]
+          ]
+        },
+        "flow_status": {
+          "step": 4,
+          "modules": [
+            {
+              "id": "discover",
+              "type": "Success",
+              "result": {
+                "kernel_version": "6.12.fixture",
+                "runnable": [
+                  "rust_rxarray",
+                  "rust_doctests_kernel"
+                ],
+                "suites": [
+                  "rust_rxarray",
+                  "rust_doctests_kernel"
+                ]
+              }
+            },
+            {
+              "id": "suites",
+              "type": "Success",
+              "result": [
+                {
+                  "suite": "rust_rxarray",
+                  "vm_name": "",
+                  "kernel_version": "6.12.fixture",
+                  "status": "passed",
+                  "result": "done",
+                  "exec_status": "",
+                  "crashed": false,
+                  "timed_out": false,
+                  "runtime": 0.125,
+                  "started_realtime_ms": 1000,
+                  "ended_realtime_ms": 1125,
+                  "report_present": true,
+                  "tests": 1,
+                  "passed": 1,
+                  "failed": 0,
+                  "notrun": 0,
+                  "detail": {
+                    "per_test": [
+                      {
+                        "name": "smoke_rust_rxarray",
+                        "status": "passed",
+                        "message": ""
+                      }
+                    ],
+                    "failures": [],
+                    "ktap": "KTAP version 1\n1..1\n    KTAP version 1\n    # Subtest: rust_rxarray\n    1..1\n    ok 1 smoke_rust_rxarray\nok 1 rust_rxarray\n"
+                  }
+                },
+                {
+                  "suite": "rust_doctests_kernel",
+                  "vm_name": "",
+                  "kernel_version": "6.12.fixture",
+                  "status": "passed",
+                  "result": "done",
+                  "exec_status": "",
+                  "crashed": false,
+                  "timed_out": false,
+                  "runtime": 0.125,
+                  "started_realtime_ms": 1000,
+                  "ended_realtime_ms": 1125,
+                  "report_present": true,
+                  "tests": 1,
+                  "passed": 1,
+                  "failed": 0,
+                  "notrun": 0,
+                  "detail": {
+                    "per_test": [
+                      {
+                        "name": "smoke_rust_doctests_kernel",
+                        "status": "passed",
+                        "message": ""
+                      }
+                    ],
+                    "failures": [],
+                    "ktap": "KTAP version 1\n1..1\n    KTAP version 1\n    # Subtest: rust_doctests_kernel\n    1..1\n    ok 1 smoke_rust_doctests_kernel\nok 1 rust_doctests_kernel\n"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "report",
+              "type": "Success",
+              "result": {
+                "render_all": [
+                  [
+                    {
+                      "testsuite": "kunit",
+                      "kernel": "6.12.fixture",
+                      "guest": "?",
+                      "time(s)": 0.25
+                    }
+                  ],
+                  [
+                    {
+                      "suite": "rust_rxarray",
+                      "tests": 1,
+                      "passed": 1,
+                      "failed": 0,
+                      "notrun": 0,
+                      "time(s)": 0.12,
+                      "status": "✅"
+                    },
+                    {
+                      "suite": "rust_doctests_kernel",
+                      "tests": 1,
+                      "passed": 1,
+                      "failed": 0,
+                      "notrun": 0,
+                      "time(s)": 0.12,
+                      "status": "✅"
+                    }
+                  ],
+                  [
+                    {
+                      "suite": "rust_doctests_kernel",
+                      "test": "smoke_rust_doctests_kernel",
+                      "status": "✅",
+                      "message": ""
+                    },
+                    {
+                      "suite": "rust_rxarray",
+                      "test": "smoke_rust_rxarray",
+                      "status": "✅",
+                      "message": ""
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "id": "annotate",
+              "type": "Success",
+              "result": null
+            },
+            {
+              "id": "judge",
+              "type": "Success",
+              "result": {
+                "render_all": [
+                  [
+                    {
+                      "testsuite": "kunit",
+                      "kernel": "6.12.fixture",
+                      "guest": "?",
+                      "time(s)": 0.25
+                    }
+                  ],
+                  [
+                    {
+                      "suite": "rust_rxarray",
+                      "tests": 1,
+                      "passed": 1,
+                      "failed": 0,
+                      "notrun": 0,
+                      "time(s)": 0.12,
+                      "status": "✅"
+                    },
+                    {
+                      "suite": "rust_doctests_kernel",
+                      "tests": 1,
+                      "passed": 1,
+                      "failed": 0,
+                      "notrun": 0,
+                      "time(s)": 0.12,
+                      "status": "✅"
+                    }
+                  ],
+                  [
+                    {
+                      "suite": "rust_doctests_kernel",
+                      "test": "smoke_rust_doctests_kernel",
+                      "status": "✅",
+                      "message": ""
+                    },
+                    {
+                      "suite": "rust_rxarray",
+                      "test": "smoke_rust_rxarray",
+                      "status": "✅",
+                      "message": ""
+                    }
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "stderr": ""
+  },
+  {
+    "project": "kunit-fixed",
+    "path": "f/kunit/run",
+    "args": [
+      "--data",
+      "@input.json"
+    ],
+    "seconds": 2.132,
+    "exit": 0,
+    "stdout": {
+      "ok": true,
+      "id": "6f09ec72-4a0f-490e-8a09-ad8a960a8537",
+      "output": {
+        "result": {
+          "render_all": [
+            [
+              {
+                "testsuite": "kunit",
+                "kernel": "6.12.fixture",
+                "guest": "?",
+                "time(s)": 0.25
+              }
+            ],
+            [
+              {
+                "suite": "rust_rxarray",
+                "tests": 1,
+                "passed": 1,
+                "failed": 0,
+                "notrun": 0,
+                "time(s)": 0.12,
+                "status": "✅"
+              },
+              {
+                "suite": "rust_doctests_kernel",
+                "tests": 1,
+                "passed": 1,
+                "failed": 0,
+                "notrun": 0,
+                "time(s)": 0.12,
+                "status": "✅"
+              }
+            ],
+            [
+              {
+                "suite": "rust_doctests_kernel",
+                "test": "smoke_rust_doctests_kernel",
+                "status": "✅",
+                "message": ""
+              },
+              {
+                "suite": "rust_rxarray",
+                "test": "smoke_rust_rxarray",
+                "status": "✅",
+                "message": ""
+              }
+            ]
+          ]
+        },
+        "flow_status": {
+          "step": 4,
+          "modules": [
+            {
+              "id": "discover",
+              "type": "Success",
+              "result": {
+                "kernel_version": "6.12.fixture",
+                "runnable": [
+                  "rust_rxarray",
+                  "rust_doctests_kernel"
+                ],
+                "suites": [
+                  "rust_rxarray",
+                  "rust_doctests_kernel"
+                ]
+              }
+            },
+            {
+              "id": "suites",
+              "type": "Success",
+              "result": [
+                {
+                  "suite": "rust_rxarray",
+                  "vm_name": "",
+                  "kernel_version": "6.12.fixture",
+                  "status": "passed",
+                  "result": "done",
+                  "exec_status": "",
+                  "crashed": false,
+                  "timed_out": false,
+                  "runtime": 0.125,
+                  "started_realtime_ms": 1000,
+                  "ended_realtime_ms": 1125,
+                  "report_present": true,
+                  "tests": 1,
+                  "passed": 1,
+                  "failed": 0,
+                  "notrun": 0,
+                  "detail": {
+                    "per_test": [
+                      {
+                        "name": "smoke_rust_rxarray",
+                        "status": "passed",
+                        "message": ""
+                      }
+                    ],
+                    "failures": [],
+                    "ktap": "KTAP version 1\n1..1\n    KTAP version 1\n    # Subtest: rust_rxarray\n    1..1\n    ok 1 smoke_rust_rxarray\nok 1 rust_rxarray\n"
+                  }
+                },
+                {
+                  "suite": "rust_doctests_kernel",
+                  "vm_name": "",
+                  "kernel_version": "6.12.fixture",
+                  "status": "passed",
+                  "result": "done",
+                  "exec_status": "",
+                  "crashed": false,
+                  "timed_out": false,
+                  "runtime": 0.125,
+                  "started_realtime_ms": 1000,
+                  "ended_realtime_ms": 1125,
+                  "report_present": true,
+                  "tests": 1,
+                  "passed": 1,
+                  "failed": 0,
+                  "notrun": 0,
+                  "detail": {
+                    "per_test": [
+                      {
+                        "name": "smoke_rust_doctests_kernel",
+                        "status": "passed",
+                        "message": ""
+                      }
+                    ],
+                    "failures": [],
+                    "ktap": "KTAP version 1\n1..1\n    KTAP version 1\n    # Subtest: rust_doctests_kernel\n    1..1\n    ok 1 smoke_rust_doctests_kernel\nok 1 rust_doctests_kernel\n"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "report",
+              "type": "Success",
+              "result": {
+                "render_all": [
+                  [
+                    {
+                      "testsuite": "kunit",
+                      "kernel": "6.12.fixture",
+                      "guest": "?",
+                      "time(s)": 0.25
+                    }
+                  ],
+                  [
+                    {
+                      "suite": "rust_rxarray",
+                      "tests": 1,
+                      "passed": 1,
+                      "failed": 0,
+                      "notrun": 0,
+                      "time(s)": 0.12,
+                      "status": "✅"
+                    },
+                    {
+                      "suite": "rust_doctests_kernel",
+                      "tests": 1,
+                      "passed": 1,
+                      "failed": 0,
+                      "notrun": 0,
+                      "time(s)": 0.12,
+                      "status": "✅"
+                    }
+                  ],
+                  [
+                    {
+                      "suite": "rust_doctests_kernel",
+                      "test": "smoke_rust_doctests_kernel",
+                      "status": "✅",
+                      "message": ""
+                    },
+                    {
+                      "suite": "rust_rxarray",
+                      "test": "smoke_rust_rxarray",
+                      "status": "✅",
+                      "message": ""
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "id": "annotate",
+              "type": "Success",
+              "result": null
+            },
+            {
+              "id": "judge",
+              "type": "Success",
+              "result": {
+                "render_all": [
+                  [
+                    {
+                      "testsuite": "kunit",
+                      "kernel": "6.12.fixture",
+                      "guest": "?",
+                      "time(s)": 0.25
+                    }
+                  ],
+                  [
+                    {
+                      "suite": "rust_rxarray",
+                      "tests": 1,
+                      "passed": 1,
+                      "failed": 0,
+                      "notrun": 0,
+                      "time(s)": 0.12,
+                      "status": "✅"
+                    },
+                    {
+                      "suite": "rust_doctests_kernel",
+                      "tests": 1,
+                      "passed": 1,
+                      "failed": 0,
+                      "notrun": 0,
+                      "time(s)": 0.12,
+                      "status": "✅"
+                    }
+                  ],
+                  [
+                    {
+                      "suite": "rust_doctests_kernel",
+                      "test": "smoke_rust_doctests_kernel",
+                      "status": "✅",
+                      "message": ""
+                    },
+                    {
+                      "suite": "rust_rxarray",
+                      "test": "smoke_rust_rxarray",
+                      "status": "✅",
+                      "message": ""
+                    }
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "stderr": ""
+  },
+  {
+    "project": "kunit-fixed",
+    "path": "f/kunit/run",
+    "args": [
+      "--data",
+      "@input.json"
+    ],
+    "seconds": 2.568,
+    "exit": 0,
+    "stdout": {
+      "ok": true,
+      "id": "869f76bd-ea71-4f11-9bda-f594e59b1055",
+      "output": {
+        "result": {
+          "render_all": [
+            [
+              {
+                "testsuite": "kunit",
+                "kernel": "6.12.fixture",
+                "guest": "?",
+                "time(s)": 0.25
+              }
+            ],
+            [
+              {
+                "suite": "rust_rxarray",
+                "tests": 1,
+                "passed": 1,
+                "failed": 0,
+                "notrun": 0,
+                "time(s)": 0.12,
+                "status": "✅"
+              },
+              {
+                "suite": "rust_doctests_kernel",
+                "tests": 1,
+                "passed": 1,
+                "failed": 0,
+                "notrun": 0,
+                "time(s)": 0.12,
+                "status": "✅"
+              }
+            ],
+            [
+              {
+                "suite": "rust_doctests_kernel",
+                "test": "smoke_rust_doctests_kernel",
+                "status": "✅",
+                "message": ""
+              },
+              {
+                "suite": "rust_rxarray",
+                "test": "smoke_rust_rxarray",
+                "status": "✅",
+                "message": ""
+              }
+            ]
+          ]
+        },
+        "flow_status": {
+          "step": 4,
+          "modules": [
+            {
+              "id": "discover",
+              "type": "Success",
+              "result": {
+                "kernel_version": "6.12.fixture",
+                "runnable": [
+                  "rust_rxarray",
+                  "rust_doctests_kernel"
+                ],
+                "suites": [
+                  "rust_rxarray",
+                  "rust_doctests_kernel"
+                ]
+              }
+            },
+            {
+              "id": "suites",
+              "type": "Success",
+              "result": [
+                {
+                  "suite": "rust_rxarray",
+                  "vm_name": "",
+                  "kernel_version": "6.12.fixture",
+                  "status": "passed",
+                  "result": "done",
+                  "exec_status": "",
+                  "crashed": false,
+                  "timed_out": false,
+                  "runtime": 0.125,
+                  "started_realtime_ms": 1000,
+                  "ended_realtime_ms": 1125,
+                  "report_present": true,
+                  "tests": 1,
+                  "passed": 1,
+                  "failed": 0,
+                  "notrun": 0,
+                  "detail": {
+                    "per_test": [
+                      {
+                        "name": "smoke_rust_rxarray",
+                        "status": "passed",
+                        "message": ""
+                      }
+                    ],
+                    "failures": [],
+                    "ktap": "KTAP version 1\n1..1\n    KTAP version 1\n    # Subtest: rust_rxarray\n    1..1\n    ok 1 smoke_rust_rxarray\nok 1 rust_rxarray\n"
+                  }
+                },
+                {
+                  "suite": "rust_doctests_kernel",
+                  "vm_name": "",
+                  "kernel_version": "6.12.fixture",
+                  "status": "passed",
+                  "result": "done",
+                  "exec_status": "",
+                  "crashed": false,
+                  "timed_out": false,
+                  "runtime": 0.125,
+                  "started_realtime_ms": 1000,
+                  "ended_realtime_ms": 1125,
+                  "report_present": true,
+                  "tests": 1,
+                  "passed": 1,
+                  "failed": 0,
+                  "notrun": 0,
+                  "detail": {
+                    "per_test": [
+                      {
+                        "name": "smoke_rust_doctests_kernel",
+                        "status": "passed",
+                        "message": ""
+                      }
+                    ],
+                    "failures": [],
+                    "ktap": "KTAP version 1\n1..1\n    KTAP version 1\n    # Subtest: rust_doctests_kernel\n    1..1\n    ok 1 smoke_rust_doctests_kernel\nok 1 rust_doctests_kernel\n"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "report",
+              "type": "Success",
+              "result": {
+                "render_all": [
+                  [
+                    {
+                      "testsuite": "kunit",
+                      "kernel": "6.12.fixture",
+                      "guest": "?",
+                      "time(s)": 0.25
+                    }
+                  ],
+                  [
+                    {
+                      "suite": "rust_rxarray",
+                      "tests": 1,
+                      "passed": 1,
+                      "failed": 0,
+                      "notrun": 0,
+                      "time(s)": 0.12,
+                      "status": "✅"
+                    },
+                    {
+                      "suite": "rust_doctests_kernel",
+                      "tests": 1,
+                      "passed": 1,
+                      "failed": 0,
+                      "notrun": 0,
+                      "time(s)": 0.12,
+                      "status": "✅"
+                    }
+                  ],
+                  [
+                    {
+                      "suite": "rust_doctests_kernel",
+                      "test": "smoke_rust_doctests_kernel",
+                      "status": "✅",
+                      "message": ""
+                    },
+                    {
+                      "suite": "rust_rxarray",
+                      "test": "smoke_rust_rxarray",
+                      "status": "✅",
+                      "message": ""
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "id": "annotate",
+              "type": "Success",
+              "result": null
+            },
+            {
+              "id": "judge",
+              "type": "Success",
+              "result": {
+                "render_all": [
+                  [
+                    {
+                      "testsuite": "kunit",
+                      "kernel": "6.12.fixture",
+                      "guest": "?",
+                      "time(s)": 0.25
+                    }
+                  ],
+                  [
+                    {
+                      "suite": "rust_rxarray",
+                      "tests": 1,
+                      "passed": 1,
+                      "failed": 0,
+                      "notrun": 0,
+                      "time(s)": 0.12,
+                      "status": "✅"
+                    },
+                    {
+                      "suite": "rust_doctests_kernel",
+                      "tests": 1,
+                      "passed": 1,
+                      "failed": 0,
+                      "notrun": 0,
+                      "time(s)": 0.12,
+                      "status": "✅"
+                    }
+                  ],
+                  [
+                    {
+                      "suite": "rust_doctests_kernel",
+                      "test": "smoke_rust_doctests_kernel",
+                      "status": "✅",
+                      "message": ""
+                    },
+                    {
+                      "suite": "rust_rxarray",
+                      "test": "smoke_rust_rxarray",
+                      "status": "✅",
+                      "message": ""
+                    }
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "stderr": ""
+  },
+  {
+    "project": "kunit-fixed",
+    "path": "f/kunit/run",
+    "args": [
+      "--data",
+      "@input.json"
+    ],
+    "seconds": 2.2,
+    "exit": 0,
+    "stdout": {
+      "ok": true,
+      "id": "e1adb0f5-10b4-475e-823b-c29a9a0fa5e6",
+      "output": {
+        "result": {
+          "render_all": [
+            [
+              {
+                "testsuite": "kunit",
+                "kernel": "6.12.fixture",
+                "guest": "?",
+                "time(s)": 0.25
+              }
+            ],
+            [
+              {
+                "suite": "rust_rxarray",
+                "tests": 1,
+                "passed": 1,
+                "failed": 0,
+                "notrun": 0,
+                "time(s)": 0.12,
+                "status": "✅"
+              },
+              {
+                "suite": "rust_doctests_kernel",
+                "tests": 1,
+                "passed": 1,
+                "failed": 0,
+                "notrun": 0,
+                "time(s)": 0.12,
+                "status": "✅"
+              }
+            ],
+            [
+              {
+                "suite": "rust_doctests_kernel",
+                "test": "smoke_rust_doctests_kernel",
+                "status": "✅",
+                "message": ""
+              },
+              {
+                "suite": "rust_rxarray",
+                "test": "smoke_rust_rxarray",
+                "status": "✅",
+                "message": ""
+              }
+            ]
+          ]
+        },
+        "flow_status": {
+          "step": 4,
+          "modules": [
+            {
+              "id": "discover",
+              "type": "Success",
+              "result": {
+                "kernel_version": "6.12.fixture",
+                "runnable": [
+                  "rust_rxarray",
+                  "rust_doctests_kernel"
+                ],
+                "suites": [
+                  "rust_rxarray",
+                  "rust_doctests_kernel"
+                ]
+              }
+            },
+            {
+              "id": "suites",
+              "type": "Success",
+              "result": [
+                {
+                  "suite": "rust_rxarray",
+                  "vm_name": "",
+                  "kernel_version": "6.12.fixture",
+                  "status": "passed",
+                  "result": "done",
+                  "exec_status": "",
+                  "crashed": false,
+                  "timed_out": false,
+                  "runtime": 0.125,
+                  "started_realtime_ms": 1000,
+                  "ended_realtime_ms": 1125,
+                  "report_present": true,
+                  "tests": 1,
+                  "passed": 1,
+                  "failed": 0,
+                  "notrun": 0,
+                  "detail": {
+                    "per_test": [
+                      {
+                        "name": "smoke_rust_rxarray",
+                        "status": "passed",
+                        "message": ""
+                      }
+                    ],
+                    "failures": [],
+                    "ktap": "KTAP version 1\n1..1\n    KTAP version 1\n    # Subtest: rust_rxarray\n    1..1\n    ok 1 smoke_rust_rxarray\nok 1 rust_rxarray\n"
+                  }
+                },
+                {
+                  "suite": "rust_doctests_kernel",
+                  "vm_name": "",
+                  "kernel_version": "6.12.fixture",
+                  "status": "passed",
+                  "result": "done",
+                  "exec_status": "",
+                  "crashed": false,
+                  "timed_out": false,
+                  "runtime": 0.125,
+                  "started_realtime_ms": 1000,
+                  "ended_realtime_ms": 1125,
+                  "report_present": true,
+                  "tests": 1,
+                  "passed": 1,
+                  "failed": 0,
+                  "notrun": 0,
+                  "detail": {
+                    "per_test": [
+                      {
+                        "name": "smoke_rust_doctests_kernel",
+                        "status": "passed",
+                        "message": ""
+                      }
+                    ],
+                    "failures": [],
+                    "ktap": "KTAP version 1\n1..1\n    KTAP version 1\n    # Subtest: rust_doctests_kernel\n    1..1\n    ok 1 smoke_rust_doctests_kernel\nok 1 rust_doctests_kernel\n"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "report",
+              "type": "Success",
+              "result": {
+                "render_all": [
+                  [
+                    {
+                      "testsuite": "kunit",
+                      "kernel": "6.12.fixture",
+                      "guest": "?",
+                      "time(s)": 0.25
+                    }
+                  ],
+                  [
+                    {
+                      "suite": "rust_rxarray",
+                      "tests": 1,
+                      "passed": 1,
+                      "failed": 0,
+                      "notrun": 0,
+                      "time(s)": 0.12,
+                      "status": "✅"
+                    },
+                    {
+                      "suite": "rust_doctests_kernel",
+                      "tests": 1,
+                      "passed": 1,
+                      "failed": 0,
+                      "notrun": 0,
+                      "time(s)": 0.12,
+                      "status": "✅"
+                    }
+                  ],
+                  [
+                    {
+                      "suite": "rust_doctests_kernel",
+                      "test": "smoke_rust_doctests_kernel",
+                      "status": "✅",
+                      "message": ""
+                    },
+                    {
+                      "suite": "rust_rxarray",
+                      "test": "smoke_rust_rxarray",
+                      "status": "✅",
+                      "message": ""
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "id": "annotate",
+              "type": "Success",
+              "result": null
+            },
+            {
+              "id": "judge",
+              "type": "Success",
+              "result": {
+                "render_all": [
+                  [
+                    {
+                      "testsuite": "kunit",
+                      "kernel": "6.12.fixture",
+                      "guest": "?",
+                      "time(s)": 0.25
+                    }
+                  ],
+                  [
+                    {
+                      "suite": "rust_rxarray",
+                      "tests": 1,
+                      "passed": 1,
+                      "failed": 0,
+                      "notrun": 0,
+                      "time(s)": 0.12,
+                      "status": "✅"
+                    },
+                    {
+                      "suite": "rust_doctests_kernel",
+                      "tests": 1,
+                      "passed": 1,
+                      "failed": 0,
+                      "notrun": 0,
+                      "time(s)": 0.12,
+                      "status": "✅"
+                    }
+                  ],
+                  [
+                    {
+                      "suite": "rust_doctests_kernel",
+                      "test": "smoke_rust_doctests_kernel",
+                      "status": "✅",
+                      "message": ""
+                    },
+                    {
+                      "suite": "rust_rxarray",
+                      "test": "smoke_rust_rxarray",
+                      "status": "✅",
+                      "message": ""
+                    }
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "stderr": ""
+  },
+  {
+    "project": "kunit-fixed",
+    "path": "f/kunit/run",
+    "args": [
+      "--data",
+      "@input.json"
+    ],
+    "seconds": 2.062,
+    "exit": 0,
+    "stdout": {
+      "ok": true,
+      "id": "cbc371f2-6dc3-42c0-bcd9-0bde373fd3e1",
+      "output": {
+        "result": {
+          "render_all": [
+            [
+              {
+                "testsuite": "kunit",
+                "kernel": "6.12.fixture",
+                "guest": "?",
+                "time(s)": 0.25
+              }
+            ],
+            [
+              {
+                "suite": "rust_rxarray",
+                "tests": 1,
+                "passed": 1,
+                "failed": 0,
+                "notrun": 0,
+                "time(s)": 0.12,
+                "status": "✅"
+              },
+              {
+                "suite": "rust_doctests_kernel",
+                "tests": 1,
+                "passed": 1,
+                "failed": 0,
+                "notrun": 0,
+                "time(s)": 0.12,
+                "status": "✅"
+              }
+            ],
+            [
+              {
+                "suite": "rust_doctests_kernel",
+                "test": "smoke_rust_doctests_kernel",
+                "status": "✅",
+                "message": ""
+              },
+              {
+                "suite": "rust_rxarray",
+                "test": "smoke_rust_rxarray",
+                "status": "✅",
+                "message": ""
+              }
+            ]
+          ]
+        },
+        "flow_status": {
+          "step": 4,
+          "modules": [
+            {
+              "id": "discover",
+              "type": "Success",
+              "result": {
+                "kernel_version": "6.12.fixture",
+                "runnable": [
+                  "rust_rxarray",
+                  "rust_doctests_kernel"
+                ],
+                "suites": [
+                  "rust_rxarray",
+                  "rust_doctests_kernel"
+                ]
+              }
+            },
+            {
+              "id": "suites",
+              "type": "Success",
+              "result": [
+                {
+                  "suite": "rust_rxarray",
+                  "vm_name": "",
+                  "kernel_version": "6.12.fixture",
+                  "status": "passed",
+                  "result": "done",
+                  "exec_status": "",
+                  "crashed": false,
+                  "timed_out": false,
+                  "runtime": 0.125,
+                  "started_realtime_ms": 1000,
+                  "ended_realtime_ms": 1125,
+                  "report_present": true,
+                  "tests": 1,
+                  "passed": 1,
+                  "failed": 0,
+                  "notrun": 0,
+                  "detail": {
+                    "per_test": [
+                      {
+                        "name": "smoke_rust_rxarray",
+                        "status": "passed",
+                        "message": ""
+                      }
+                    ],
+                    "failures": [],
+                    "ktap": "KTAP version 1\n1..1\n    KTAP version 1\n    # Subtest: rust_rxarray\n    1..1\n    ok 1 smoke_rust_rxarray\nok 1 rust_rxarray\n"
+                  }
+                },
+                {
+                  "suite": "rust_doctests_kernel",
+                  "vm_name": "",
+                  "kernel_version": "6.12.fixture",
+                  "status": "passed",
+                  "result": "done",
+                  "exec_status": "",
+                  "crashed": false,
+                  "timed_out": false,
+                  "runtime": 0.125,
+                  "started_realtime_ms": 1000,
+                  "ended_realtime_ms": 1125,
+                  "report_present": true,
+                  "tests": 1,
+                  "passed": 1,
+                  "failed": 0,
+                  "notrun": 0,
+                  "detail": {
+                    "per_test": [
+                      {
+                        "name": "smoke_rust_doctests_kernel",
+                        "status": "passed",
+                        "message": ""
+                      }
+                    ],
+                    "failures": [],
+                    "ktap": "KTAP version 1\n1..1\n    KTAP version 1\n    # Subtest: rust_doctests_kernel\n    1..1\n    ok 1 smoke_rust_doctests_kernel\nok 1 rust_doctests_kernel\n"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "report",
+              "type": "Success",
+              "result": {
+                "render_all": [
+                  [
+                    {
+                      "testsuite": "kunit",
+                      "kernel": "6.12.fixture",
+                      "guest": "?",
+                      "time(s)": 0.25
+                    }
+                  ],
+                  [
+                    {
+                      "suite": "rust_rxarray",
+                      "tests": 1,
+                      "passed": 1,
+                      "failed": 0,
+                      "notrun": 0,
+                      "time(s)": 0.12,
+                      "status": "✅"
+                    },
+                    {
+                      "suite": "rust_doctests_kernel",
+                      "tests": 1,
+                      "passed": 1,
+                      "failed": 0,
+                      "notrun": 0,
+                      "time(s)": 0.12,
+                      "status": "✅"
+                    }
+                  ],
+                  [
+                    {
+                      "suite": "rust_doctests_kernel",
+                      "test": "smoke_rust_doctests_kernel",
+                      "status": "✅",
+                      "message": ""
+                    },
+                    {
+                      "suite": "rust_rxarray",
+                      "test": "smoke_rust_rxarray",
+                      "status": "✅",
+                      "message": ""
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "id": "annotate",
+              "type": "Success",
+              "result": null
+            },
+            {
+              "id": "judge",
+              "type": "Success",
+              "result": {
+                "render_all": [
+                  [
+                    {
+                      "testsuite": "kunit",
+                      "kernel": "6.12.fixture",
+                      "guest": "?",
+                      "time(s)": 0.25
+                    }
+                  ],
+                  [
+                    {
+                      "suite": "rust_rxarray",
+                      "tests": 1,
+                      "passed": 1,
+                      "failed": 0,
+                      "notrun": 0,
+                      "time(s)": 0.12,
+                      "status": "✅"
+                    },
+                    {
+                      "suite": "rust_doctests_kernel",
+                      "tests": 1,
+                      "passed": 1,
+                      "failed": 0,
+                      "notrun": 0,
+                      "time(s)": 0.12,
+                      "status": "✅"
+                    }
+                  ],
+                  [
+                    {
+                      "suite": "rust_doctests_kernel",
+                      "test": "smoke_rust_doctests_kernel",
+                      "status": "✅",
+                      "message": ""
+                    },
+                    {
+                      "suite": "rust_rxarray",
+                      "test": "smoke_rust_rxarray",
+                      "status": "✅",
+                      "message": ""
+                    }
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "stderr": ""
+  },
+  {
+    "project": "local-runtime-checks",
+    "path": "f/check/parent",
+    "args": [],
+    "seconds": 0.956,
+    "exit": 0,
+    "stdout": {
+      "ok": true,
+      "id": "ff3d906b-c4dd-4e92-b451-c8ac47b92091",
+      "output": {
+        "result": [
+          {
+            "label": "slow",
+            "read_only": true,
+            "network_routes": 0,
+            "ambient_token": false
+          },
+          {
+            "label": "fast",
+            "read_only": true,
+            "network_routes": 0,
+            "ambient_token": false
+          }
+        ],
+        "flow_status": {
+          "step": 0,
+          "modules": [
+            {
+              "id": "branches",
+              "type": "Success",
+              "result": [
+                {
+                  "label": "slow",
+                  "read_only": true,
+                  "network_routes": 0,
+                  "ambient_token": false
+                },
+                {
+                  "label": "fast",
+                  "read_only": true,
+                  "network_routes": 0,
+                  "ambient_token": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "stderr": ""
+  },
+  {
+    "project": "local-runtime-checks",
+    "path": "f/check/parent",
+    "args": [
+      "--fixtures",
+      "{\"f/check/peer\":{\"stub\":true}}"
+    ],
+    "seconds": 0.657,
+    "exit": 0,
+    "stdout": {
+      "ok": true,
+      "id": "3ad34fea-4d0c-4553-a245-41fb20c5e2f1",
+      "output": {
+        "result": [
+          {
+            "stub": true
+          },
+          {
+            "stub": true
+          }
+        ],
+        "flow_status": {
+          "step": 0,
+          "modules": [
+            {
+              "id": "branches",
+              "type": "Success",
+              "result": [
+                {
+                  "stub": true
+                },
+                {
+                  "stub": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "stderr": ""
+  },
+  {
+    "project": "local-runtime-checks",
+    "path": "f/check/parent",
+    "args": [
+      "--fixtures",
+      "{\"f/check/missing\":null}"
+    ],
+    "seconds": 0.615,
+    "exit": 1,
+    "stdout": {
+      "ok": false,
+      "error": {
+        "code": "unused_fixture",
+        "message": "No reachable script uses fixture f/check/missing"
+      }
+    },
+    "stderr": ""
+  },
+  {
+    "project": "local-runtime-checks",
+    "path": "f/check/parent",
+    "args": [
+      "--data",
+      "{\"resource\":\"$res:f/example/secret\"}"
+    ],
+    "seconds": 0.562,
+    "exit": 1,
+    "stdout": {
+      "ok": false,
+      "error": {
+        "code": "unresolved_binding",
+        "message": "Local preview requires explicit fixture values for Windmill resources and variables"
+      }
+    },
+    "stderr": ""
+  }
+]

@@ -1,0 +1,4511 @@
+diff --git a/backend/Cargo.lock b/backend/Cargo.lock
+index a86436b..1bb1813 100644
+--- a/backend/Cargo.lock
++++ b/backend/Cargo.lock
+@@ -87,7 +87,7 @@ dependencies = [
+  "once_cell",
+  "serde",
+  "version_check",
+- "zerocopy",
++ "zerocopy 0.8.66",
+ ]
+ 
+ [[package]]
+@@ -1568,13 +1568,47 @@ dependencies = [
+  "tracing",
+ ]
+ 
++[[package]]
++name = "axum"
++version = "0.7.9"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "edca88bc138befd0323b20752846e6587272d3b03b0343c8ea28a6f819e6e71f"
++dependencies = [
++ "async-trait",
++ "axum-core 0.4.5",
++ "bytes",
++ "futures-util",
++ "http 1.5.0",
++ "http-body 1.1.0",
++ "http-body-util",
++ "hyper 1.13.0",
++ "hyper-util",
++ "itoa",
++ "matchit 0.7.3",
++ "memchr",
++ "mime",
++ "percent-encoding",
++ "pin-project-lite",
++ "rustversion",
++ "serde",
++ "serde_json",
++ "serde_path_to_error",
++ "serde_urlencoded",
++ "sync_wrapper",
++ "tokio",
++ "tower 0.5.3",
++ "tower-layer",
++ "tower-service",
++ "tracing",
++]
++
+ [[package]]
+ name = "axum"
+ version = "0.8.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "31b698c5f9a010f6573133b09e0de5408834d0c82f8d7475a89fc1867a71cd90"
+ dependencies = [
+- "axum-core",
++ "axum-core 0.5.6",
+  "axum-macros",
+  "bytes",
+  "form_urlencoded",
+@@ -1603,6 +1637,27 @@ dependencies = [
+  "tracing",
+ ]
+ 
++[[package]]
++name = "axum-core"
++version = "0.4.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "09f2bd6146b97ae3359fa0cc6d6b376d9539582c7b4220f041a33ec24c226199"
++dependencies = [
++ "async-trait",
++ "bytes",
++ "futures-util",
++ "http 1.5.0",
++ "http-body 1.1.0",
++ "http-body-util",
++ "mime",
++ "pin-project-lite",
++ "rustversion",
++ "sync_wrapper",
++ "tower-layer",
++ "tower-service",
++ "tracing",
++]
++
+ [[package]]
+ name = "axum-core"
+ version = "0.5.6"
+@@ -1733,6 +1788,29 @@ dependencies = [
+  "serde",
+ ]
+ 
++[[package]]
++name = "bindgen"
++version = "0.66.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f2b84e06fc203107bfbad243f4aba2af864eb7db3b1cf46ea0a023b0b433d2a7"
++dependencies = [
++ "bitflags 2.13.2",
++ "cexpr",
++ "clang-sys",
++ "lazy_static",
++ "lazycell",
++ "log",
++ "peeking_take_while",
++ "prettyplease 0.2.37",
++ "proc-macro2",
++ "quote",
++ "regex",
++ "rustc-hash 1.1.0",
++ "shlex 1.3.0",
++ "syn 2.0.119",
++ "which 4.4.2",
++]
++
+ [[package]]
+ name = "bindgen"
+ version = "0.70.1"
+@@ -5346,6 +5424,12 @@ version = "0.2.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "4443176a9f2c162692bd3d352d745ef9413eec5782a80d8fd6f8a1ac692a07f7"
+ 
++[[package]]
++name = "fallible-iterator"
++version = "0.3.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2acce4a10f12dc2fb14a218589d4f1f62ef011b2d0cc4b3cb1bba8e94da14649"
++
+ [[package]]
+ name = "fancy-regex"
+ version = "0.14.0"
+@@ -6267,7 +6351,7 @@ dependencies = [
+  "num-traits",
+  "rand 0.9.5",
+  "rand_distr",
+- "zerocopy",
++ "zerocopy 0.8.66",
+ ]
+ 
+ [[package]]
+@@ -6747,6 +6831,24 @@ dependencies = [
+  "tokio-rustls 0.24.1",
+ ]
+ 
++[[package]]
++name = "hyper-rustls"
++version = "0.25.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "399c78f9338483cb7e630c8474b07268983c6bd5acee012e4211f9f7bb21b070"
++dependencies = [
++ "futures-util",
++ "http 0.2.12",
++ "hyper 0.14.32",
++ "log",
++ "rustls 0.22.4",
++ "rustls-native-certs 0.7.3",
++ "rustls-pki-types",
++ "tokio",
++ "tokio-rustls 0.25.0",
++ "webpki-roots 0.26.11",
++]
++
+ [[package]]
+ name = "hyper-rustls"
+ version = "0.26.0"
+@@ -7619,7 +7721,7 @@ dependencies = [
+  "tokio",
+  "tokio-util",
+  "tower 0.5.3",
+- "tower-http",
++ "tower-http 0.6.11",
+  "tracing",
+ ]
+ 
+@@ -7714,6 +7816,12 @@ dependencies = [
+  "spin 0.9.9",
+ ]
+ 
++[[package]]
++name = "lazycell"
++version = "1.3.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "830d08ce1d1d941e6b30645f1a0eb5643013d835ce3779a5fc208261dbe10f55"
++
+ [[package]]
+ name = "levenshtein_automata"
+ version = "0.2.1"
+@@ -7853,6 +7961,90 @@ dependencies = [
+  "redox_syscall 0.9.5",
+ ]
+ 
++[[package]]
++name = "libsql"
++version = "0.9.30"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "30fe980ac5693ed1f3db490559fb578885e913a018df64af8a1a46e1959a78df"
++dependencies = [
++ "async-stream",
++ "async-trait",
++ "base64 0.21.7",
++ "bitflags 2.13.2",
++ "bytes",
++ "fallible-iterator 0.3.0",
++ "futures",
++ "http 0.2.12",
++ "hyper 0.14.32",
++ "hyper-rustls 0.25.0",
++ "libsql-hrana",
++ "libsql-sqlite3-parser",
++ "libsql-sys",
++ "parking_lot",
++ "serde",
++ "serde_json",
++ "thiserror 1.0.69",
++ "tokio",
++ "tokio-util",
++ "tower 0.4.13",
++ "tracing",
++]
++
++[[package]]
++name = "libsql-ffi"
++version = "0.9.30"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "0be1da6f123ceb2cd23f469883415cab9ee963286a85d61e22afb8b12e15e681"
++dependencies = [
++ "bindgen 0.66.1",
++ "cc",
++ "cmake",
++ "glob",
++]
++
++[[package]]
++name = "libsql-hrana"
++version = "0.9.30"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d3358538b52cfcf9af4fe7aeb57d6843aafed2e8af80807bd636fd1448e94ea7"
++dependencies = [
++ "base64 0.21.7",
++ "bytes",
++ "prost 0.12.6",
++ "serde",
++]
++
++[[package]]
++name = "libsql-sqlite3-parser"
++version = "0.13.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "15a90128c708356af8f7d767c9ac2946692c9112b4f74f07b99a01a60680e413"
++dependencies = [
++ "bitflags 2.13.2",
++ "cc",
++ "fallible-iterator 0.3.0",
++ "indexmap 2.14.2",
++ "log",
++ "memchr",
++ "phf 0.11.3",
++ "phf_codegen",
++ "phf_shared 0.11.3",
++ "uncased",
++]
++
++[[package]]
++name = "libsql-sys"
++version = "0.9.30"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "90725458cc4461bc82f8f7983e80b002ea4f64b5184e1462f252d0dd74b122f5"
++dependencies = [
++ "bytes",
++ "libsql-ffi",
++ "once_cell",
++ "tracing",
++ "zerocopy 0.7.35",
++]
++
+ [[package]]
+ name = "libsqlite3-sys"
+ version = "0.30.1"
+@@ -9629,6 +9821,12 @@ dependencies = [
+  "hmac 0.12.1",
+ ]
+ 
++[[package]]
++name = "peeking_take_while"
++version = "0.1.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "19b17cddbe7ec3f8bc800887bab5e717348c95ea2ca0b1bf0837fb964dc67099"
++
+ [[package]]
+ name = "pem"
+ version = "3.0.6"
+@@ -9851,6 +10049,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "67eabc2ef2a60eb7faa00097bd1ffdb5bd28e62bf39990626a582201b7a754e5"
+ dependencies = [
+  "siphasher 1.0.4",
++ "uncased",
+ ]
+ 
+ [[package]]
+@@ -10099,7 +10298,7 @@ dependencies = [
+  "base64 0.22.1",
+  "byteorder",
+  "bytes",
+- "fallible-iterator",
++ "fallible-iterator 0.2.0",
+  "hmac 0.13.0",
+  "md-5 0.11.0",
+  "memchr",
+@@ -10117,7 +10316,7 @@ dependencies = [
+  "bit-vec 0.6.3",
+  "bytes",
+  "chrono",
+- "fallible-iterator",
++ "fallible-iterator 0.2.0",
+  "postgres-protocol",
+  "serde_core",
+  "serde_json",
+@@ -10147,7 +10346,7 @@ version = "0.2.21"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "85eae3c4ed2f50dcfe72643da4befc30deadb458a9b590d720cde2f2b1e97da9"
+ dependencies = [
+- "zerocopy",
++ "zerocopy 0.8.66",
+ ]
+ 
+ [[package]]
+@@ -10333,6 +10532,16 @@ dependencies = [
+  "unarray",
+ ]
+ 
++[[package]]
++name = "prost"
++version = "0.12.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "deb1435c188b76130da55f17a466d252ff7b1418b2ad3e037d127b94e3411f29"
++dependencies = [
++ "bytes",
++ "prost-derive 0.12.6",
++]
++
+ [[package]]
+ name = "prost"
+ version = "0.13.5"
+@@ -10353,6 +10562,19 @@ dependencies = [
+  "prost-derive 0.14.6",
+ ]
+ 
++[[package]]
++name = "prost-derive"
++version = "0.12.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "81bddcdb20abf9501610992b6759a4c888aef7d1a7247ef75e2404275ac24af1"
++dependencies = [
++ "anyhow",
++ "itertools 0.11.0",
++ "proc-macro2",
++ "quote",
++ "syn 2.0.119",
++]
++
+ [[package]]
+ name = "prost-derive"
+ version = "0.13.5"
+@@ -11034,7 +11256,7 @@ dependencies = [
+  "tokio-rustls 0.26.6",
+  "tokio-util",
+  "tower 0.5.3",
+- "tower-http",
++ "tower-http 0.6.11",
+  "tower-service",
+  "url",
+  "wasm-bindgen",
+@@ -11080,7 +11302,7 @@ dependencies = [
+  "tokio-rustls 0.26.6",
+  "tokio-util",
+  "tower 0.5.3",
+- "tower-http",
++ "tower-http 0.6.11",
+  "tower-service",
+  "url",
+  "wasm-bindgen",
+@@ -14263,7 +14485,7 @@ dependencies = [
+  "async-trait",
+  "byteorder",
+  "bytes",
+- "fallible-iterator",
++ "fallible-iterator 0.2.0",
+  "futures-channel",
+  "futures-util",
+  "log",
+@@ -14358,6 +14580,17 @@ dependencies = [
+  "tokio",
+ ]
+ 
++[[package]]
++name = "tokio-test"
++version = "0.4.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "12bc5db7778a8e08ee255090861e0e7aac55e784300077e7ed293c7be36168b2"
++dependencies = [
++ "futures-core",
++ "tokio",
++ "tokio-stream",
++]
++
+ [[package]]
+ name = "tokio-tungstenite"
+ version = "0.21.0"
+@@ -14541,7 +14774,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "7e581ba15a835f4d9ea06c55ab1bd4dce26fc53752c69a04aac00703bfb49ba9"
+ dependencies = [
+  "async-trait",
+- "axum",
++ "axum 0.8.9",
+  "base64 0.22.1",
+  "bytes",
+  "flate2",
+@@ -14612,7 +14845,7 @@ version = "0.11.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "151b5a3e3c45df17466454bb74e9ecedecc955269bdedbf4d150dfa393b55a36"
+ dependencies = [
+- "axum-core",
++ "axum-core 0.5.6",
+  "cookie",
+  "futures-util",
+  "http 1.5.0",
+@@ -14622,6 +14855,23 @@ dependencies = [
+  "tower-service",
+ ]
+ 
++[[package]]
++name = "tower-http"
++version = "0.5.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1e9cd434a998747dd2c4276bc96ee2e0c7a2eadf3cae88e52be55a05fa9053f5"
++dependencies = [
++ "bitflags 2.13.2",
++ "bytes",
++ "http 1.5.0",
++ "http-body 1.1.0",
++ "http-body-util",
++ "pin-project-lite",
++ "tower-layer",
++ "tower-service",
++ "tracing",
++]
++
+ [[package]]
+ name = "tower-http"
+ version = "0.6.11"
+@@ -14972,6 +15222,15 @@ version = "0.1.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "eaea85b334db583fe3274d12b4cd1880032beab409c0d774be044d4480ab9a94"
+ 
++[[package]]
++name = "uncased"
++version = "0.9.10"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e1b88fcfe09e89d3866a5c11019378088af2d24c3fbd4f0543f96b479ec90697"
++dependencies = [
++ "version_check",
++]
++
+ [[package]]
+ name = "unic-char-property"
+ version = "0.9.0"
+@@ -15664,7 +15923,7 @@ dependencies = [
+  "aws-config",
+  "aws-credential-types",
+  "aws-sdk-sqs",
+- "axum",
++ "axum 0.8.9",
+  "base64 0.22.1",
+  "chrono",
+  "constant_time_eq 0.3.1",
+@@ -15784,7 +16043,7 @@ dependencies = [
+ name = "windmill-alerting"
+ version = "1.890.0"
+ dependencies = [
+- "axum",
++ "axum 0.8.9",
+  "chrono",
+  "serde",
+  "serde_json",
+@@ -15806,7 +16065,7 @@ dependencies = [
+  "async_zip",
+  "aws-sdk-config",
+  "aws-sigv4",
+- "axum",
++ "axum 0.8.9",
+  "base32",
+  "base64 0.22.1",
+  "bytes",
+@@ -15870,7 +16129,7 @@ dependencies = [
+  "tokio-util",
+  "tower 0.5.3",
+  "tower-cookies",
+- "tower-http",
++ "tower-http 0.6.11",
+  "tracing",
+  "tracing-subscriber",
+  "ulid",
+@@ -15939,7 +16198,7 @@ dependencies = [
+ name = "windmill-api-agent-workers"
+ version = "1.890.0"
+ dependencies = [
+- "axum",
++ "axum 0.8.9",
+  "chrono",
+  "http 1.5.0",
+  "hyper 1.13.0",
+@@ -15963,7 +16222,7 @@ dependencies = [
+ name = "windmill-api-assets"
+ version = "1.890.0"
+ dependencies = [
+- "axum",
++ "axum 0.8.9",
+  "chrono",
+  "serde",
+  "serde_json",
+@@ -15981,7 +16240,7 @@ name = "windmill-api-auth"
+ version = "1.890.0"
+ dependencies = [
+  "anyhow",
+- "axum",
++ "axum 0.8.9",
+  "chrono",
+  "http 1.5.0",
+  "itertools 0.14.0",
+@@ -16018,7 +16277,7 @@ dependencies = [
+ name = "windmill-api-configs"
+ version = "1.890.0"
+ dependencies = [
+- "axum",
++ "axum 0.8.9",
+  "chrono",
+  "itertools 0.14.0",
+  "serde",
+@@ -16035,7 +16294,7 @@ dependencies = [
+ name = "windmill-api-debug"
+ version = "1.890.0"
+ dependencies = [
+- "axum",
++ "axum 0.8.9",
+  "base64 0.22.1",
+  "chrono",
+  "ed25519-dalek 2.2.0",
+@@ -16058,7 +16317,7 @@ name = "windmill-api-embeddings"
+ version = "1.890.0"
+ dependencies = [
+  "anyhow",
+- "axum",
++ "axum 0.8.9",
+  "candle-core",
+  "candle-nn",
+  "candle-transformers",
+@@ -16080,7 +16339,7 @@ dependencies = [
+ name = "windmill-api-flow-conversations"
+ version = "1.890.0"
+ dependencies = [
+- "axum",
++ "axum 0.8.9",
+  "chrono",
+  "serde",
+  "sql-builder",
+@@ -16096,7 +16355,7 @@ dependencies = [
+ name = "windmill-api-flows"
+ version = "1.890.0"
+ dependencies = [
+- "axum",
++ "axum 0.8.9",
+  "chrono",
+  "hyper 1.13.0",
+  "serde",
+@@ -16118,7 +16377,7 @@ dependencies = [
+ name = "windmill-api-groups"
+ version = "1.890.0"
+ dependencies = [
+- "axum",
++ "axum 0.8.9",
+  "chrono",
+  "globset",
+  "lazy_static",
+@@ -16140,7 +16399,7 @@ dependencies = [
+ name = "windmill-api-inputs"
+ version = "1.890.0"
+ dependencies = [
+- "axum",
++ "axum 0.8.9",
+  "chrono",
+  "serde",
+  "serde_json",
+@@ -16159,7 +16418,7 @@ dependencies = [
+  "aws-config",
+  "aws-credential-types",
+  "aws-sdk-sqs",
+- "axum",
++ "axum 0.8.9",
+  "base64 0.22.1",
+  "futures",
+  "hex",
+@@ -16191,7 +16450,7 @@ name = "windmill-api-jobs"
+ version = "1.890.0"
+ dependencies = [
+  "anyhow",
+- "axum",
++ "axum 0.8.9",
+  "base64 0.22.1",
+  "chrono",
+  "http 1.5.0",
+@@ -16202,7 +16461,7 @@ dependencies = [
+  "sql-builder",
+  "sqlx",
+  "tokio",
+- "tower-http",
++ "tower-http 0.6.11",
+  "tracing",
+  "uuid",
+  "windmill-api-auth",
+@@ -16216,7 +16475,7 @@ dependencies = [
+ name = "windmill-api-npm-proxy"
+ version = "1.890.0"
+ dependencies = [
+- "axum",
++ "axum 0.8.9",
+  "chrono",
+  "flate2",
+  "futures",
+@@ -16231,7 +16490,7 @@ dependencies = [
+  "sqlx",
+  "tar",
+  "tokio",
+- "tower-http",
++ "tower-http 0.6.11",
+  "tracing",
+  "url",
+  "uuid",
+@@ -16245,7 +16504,7 @@ name = "windmill-api-openapi"
+ version = "1.890.0"
+ dependencies = [
+  "anyhow",
+- "axum",
++ "axum 0.8.9",
+  "http 1.5.0",
+  "indexmap 2.14.2",
+  "itertools 0.14.0",
+@@ -16266,7 +16525,7 @@ dependencies = [
+ name = "windmill-api-schedule"
+ version = "1.890.0"
+ dependencies = [
+- "axum",
++ "axum 0.8.9",
+  "chrono",
+  "serde",
+  "serde_json",
+@@ -16286,7 +16545,7 @@ name = "windmill-api-scripts"
+ version = "1.890.0"
+ dependencies = [
+  "anyhow",
+- "axum",
++ "axum 0.8.9",
+  "chrono",
+  "futures",
+  "http 1.5.0",
+@@ -16328,7 +16587,7 @@ name = "windmill-api-settings"
+ version = "1.890.0"
+ dependencies = [
+  "anyhow",
+- "axum",
++ "axum 0.8.9",
+  "base64 0.22.1",
+  "bytes",
+  "chrono",
+@@ -16371,7 +16630,7 @@ name = "windmill-api-users"
+ version = "1.890.0"
+ dependencies = [
+  "argon2",
+- "axum",
++ "axum 0.8.9",
+  "base32",
+  "chrono",
+  "hmac 0.12.1",
+@@ -16398,7 +16657,7 @@ dependencies = [
+ name = "windmill-api-workers"
+ version = "1.890.0"
+ dependencies = [
+- "axum",
++ "axum 0.8.9",
+  "chrono",
+  "serde",
+  "serde_json",
+@@ -16413,7 +16672,7 @@ dependencies = [
+ name = "windmill-api-workspaces"
+ version = "1.890.0"
+ dependencies = [
+- "axum",
++ "axum 0.8.9",
+  "chrono",
+  "constant_time_eq 0.3.1",
+  "futures",
+@@ -16468,7 +16727,7 @@ name = "windmill-autoscaling"
+ version = "1.890.0"
+ dependencies = [
+  "anyhow",
+- "axum",
++ "axum 0.8.9",
+  "k8s-openapi",
+  "kube",
+  "serde",
+@@ -16498,7 +16757,7 @@ dependencies = [
+  "aws-sdk-secretsmanager",
+  "aws-sdk-sts",
+  "aws-smithy-types-convert",
+- "axum",
++ "axum 0.8.9",
+  "backon",
+  "base64 0.22.1",
+  "bitflags 2.13.2",
+@@ -16684,6 +16943,30 @@ dependencies = [
+  "windmill-common",
+ ]
+ 
++[[package]]
++name = "windmill-local"
++version = "0.1.0"
++dependencies = [
++ "anyhow",
++ "async-recursion",
++ "axum 0.7.9",
++ "chrono",
++ "futures",
++ "libsql",
++ "rquickjs",
++ "serde",
++ "serde_json",
++ "thiserror 1.0.69",
++ "tokio",
++ "tokio-test",
++ "tower 0.5.3",
++ "tower-http 0.5.2",
++ "tracing",
++ "tracing-subscriber",
++ "uuid",
++ "windmill-types",
++]
++
+ [[package]]
+ name = "windmill-macros"
+ version = "1.890.0"
+@@ -16728,7 +17011,7 @@ version = "1.890.0"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+- "axum",
++ "axum 0.8.9",
+  "backon",
+  "base64 0.22.1",
+  "chrono",
+@@ -16761,7 +17044,7 @@ dependencies = [
+  "anyhow",
+  "arc-swap",
+  "async-oauth2",
+- "axum",
++ "axum 0.8.9",
+  "base64 0.22.1",
+  "chrono",
+  "hex",
+@@ -16790,7 +17073,7 @@ dependencies = [
+  "aws-credential-types",
+  "aws-sdk-sts",
+  "aws-smithy-types-convert",
+- "axum",
++ "axum 0.8.9",
+  "bytes",
+  "chrono",
+  "datafusion",
+@@ -17110,7 +17393,7 @@ version = "1.890.0"
+ dependencies = [
+  "anyhow",
+  "async-recursion",
+- "axum",
++ "axum 0.8.9",
+  "backon",
+  "chrono",
+  "cron",
+@@ -17197,7 +17480,7 @@ version = "1.890.0"
+ dependencies = [
+  "anyhow",
+  "async-recursion",
+- "axum",
++ "axum 0.8.9",
+  "base64 0.22.1",
+  "chrono",
+  "dashmap",
+@@ -17232,7 +17515,7 @@ version = "1.890.0"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+- "axum",
++ "axum 0.8.9",
+  "chrono",
+  "futures",
+  "serde",
+@@ -17256,7 +17539,7 @@ version = "1.890.0"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+- "axum",
++ "axum 0.8.9",
+  "chrono",
+  "http 1.5.0",
+  "hyper 1.13.0",
+@@ -17289,7 +17572,7 @@ version = "1.890.0"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+- "axum",
++ "axum 0.8.9",
+  "base64 0.22.1",
+  "futures",
+  "itertools 0.14.0",
+@@ -17316,7 +17599,7 @@ version = "1.890.0"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+- "axum",
++ "axum 0.8.9",
+  "base64 0.22.1",
+  "bytes",
+  "chrono",
+@@ -17349,7 +17632,7 @@ version = "1.890.0"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+- "axum",
++ "axum 0.8.9",
+  "base64 0.22.1",
+  "lazy_static",
+  "regex",
+@@ -17369,7 +17652,7 @@ version = "1.890.0"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+- "axum",
++ "axum 0.8.9",
+  "base64 0.22.1",
+  "bytes",
+  "chrono",
+@@ -17388,7 +17671,7 @@ dependencies = [
+  "tokio",
+  "tokio-util",
+  "tonic 0.13.1",
+- "tower-http",
++ "tower-http 0.6.11",
+  "tracing",
+  "windmill-api-auth",
+  "windmill-common",
+@@ -17403,7 +17686,7 @@ version = "1.890.0"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+- "axum",
++ "axum 0.8.9",
+  "base64 0.22.1",
+  "chrono",
+  "constant_time_eq 0.3.1",
+@@ -17440,7 +17723,7 @@ version = "1.890.0"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+- "axum",
++ "axum 0.8.9",
+  "base64 0.22.1",
+  "itertools 0.14.0",
+  "rdkafka",
+@@ -17463,7 +17746,7 @@ version = "1.890.0"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+- "axum",
++ "axum 0.8.9",
+  "base64 0.22.1",
+  "bytes",
+  "itertools 0.14.0",
+@@ -17488,7 +17771,7 @@ dependencies = [
+  "anyhow",
+  "async-nats",
+  "async-trait",
+- "axum",
++ "axum 0.8.9",
+  "base64 0.22.1",
+  "itertools 0.14.0",
+  "nkeys",
+@@ -17511,7 +17794,7 @@ version = "1.890.0"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+- "axum",
++ "axum 0.8.9",
+  "byteorder",
+  "bytes",
+  "chrono",
+@@ -17551,7 +17834,7 @@ dependencies = [
+  "aws-sdk-sqs",
+  "aws-sdk-sts",
+  "aws-smithy-types",
+- "axum",
++ "axum 0.8.9",
+  "backon",
+  "chrono",
+  "itertools 0.14.0",
+@@ -17574,7 +17857,7 @@ version = "1.890.0"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+- "axum",
++ "axum 0.8.9",
+  "base64 0.22.1",
+  "chrono",
+  "futures",
+@@ -17623,7 +17906,7 @@ dependencies = [
+  "async-recursion",
+  "async-stream",
+  "async-trait",
+- "axum",
++ "axum 0.8.9",
+  "backon",
+  "base64 0.22.1",
+  "bit-vec 0.6.3",
+@@ -18530,13 +18813,34 @@ dependencies = [
+  "synstructure 0.14.0",
+ ]
+ 
++[[package]]
++name = "zerocopy"
++version = "0.7.35"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1b9b4fd18abc82b8136838da5d50bae7bdea537c574d8dc1a34ed098d6c166f0"
++dependencies = [
++ "byteorder",
++ "zerocopy-derive 0.7.35",
++]
++
+ [[package]]
+ name = "zerocopy"
+ version = "0.8.66"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "cba8a86aee14fc8cc6c208af60854b3d4ab7185a9a369a12c648faa2716ff42a"
+ dependencies = [
+- "zerocopy-derive",
++ "zerocopy-derive 0.8.66",
++]
++
++[[package]]
++name = "zerocopy-derive"
++version = "0.7.35"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "fa4f8080344d4671fb4e831a13ad1e68092748387dfc4f55e356242fae12ce3e"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn 2.0.119",
+ ]
+ 
+ [[package]]
+diff --git a/backend/Cargo.toml b/backend/Cargo.toml
+index 65a3a1a..e3a5ec5 100644
+--- a/backend/Cargo.toml
++++ b/backend/Cargo.toml
+@@ -49,6 +49,7 @@ members = [
+     "./windmill-worker",
+     "./windmill-dep-map",
+     "./windmill-types",
++    "./windmill-local",
+     "./windmill-common",
+     "./windmill-jseval",
+     "./windmill-runtime-nativets",
+diff --git a/backend/windmill-local/Cargo.toml b/backend/windmill-local/Cargo.toml
+new file mode 100644
+index 0000000..4a6e364
+--- /dev/null
++++ b/backend/windmill-local/Cargo.toml
+@@ -0,0 +1,56 @@
++[package]
++name = "windmill-local"
++version = "0.1.0"
++edition = "2021"
++description = "Windmill local mode with libSQL/Turso support for preview execution"
++
++[features]
++turso = ["libsql/remote", "libsql/tls"]
++
++[dependencies]
++# libSQL - Turso's SQLite fork (used for local and remote Turso connections)
++# Note: libsql IS the Turso database driver - Turso is built on libSQL
++libsql = { version = "0.9", default-features = false, features = ["core"] }
++
++# Async runtime
++tokio = { version = "1", features = ["full", "sync", "macros"] }
++
++# Serialization
++serde = { version = "1", features = ["derive"] }
++serde_json = "1"
++
++# Error handling
++anyhow = "1"
++thiserror = "1"
++
++# UUID for job IDs
++uuid = { version = "1", features = ["v4", "serde"] }
++
++# Timestamps
++chrono = { version = "0.4", features = ["serde"] }
++
++# Tracing
++tracing = "0.1"
++
++# HTTP server
++axum = "0.7"
++tower-http = { version = "0.5", features = ["cors", "trace"] }
++
++# Windmill types (flows, scripts, etc.)
++windmill-types.workspace = true
++
++# For input transforms (JavaScript evaluation)
++rquickjs.workspace = true
++futures.workspace = true
++
++# For recursive async functions
++async-recursion = "1"
++
++[dev-dependencies]
++tower = { version = "0.5", features = ["util"] }
++tokio-test = "0.4"
++tracing-subscriber = { version = "0.3", features = ["env-filter"] }
++
++[[example]]
++name = "local_server"
++path = "examples/local_server.rs"
+diff --git a/backend/windmill-local/examples/local_server.rs b/backend/windmill-local/examples/local_server.rs
+new file mode 100644
+index 0000000..3bfa6d5
+--- /dev/null
++++ b/backend/windmill-local/examples/local_server.rs
+@@ -0,0 +1,67 @@
++//! Example: Run the Windmill local server
++//!
++//! This demonstrates running a local Windmill server with libSQL/SQLite backend.
++//!
++//! Run with:
++//!     cargo run -p windmill-local --example local_server
++//!
++//! Test with:
++//!     # Health check
++//!     curl http://localhost:8000/health
++//!
++//!     # Run a bash preview (async)
++//!     curl -X POST http://localhost:8000/api/w/local/jobs/run/preview \
++//!       -H "Content-Type: application/json" \
++//!       -d '{"content": "echo Hello World", "language": "bash"}'
++//!
++//!     # Run a bash preview and wait for result
++//!     curl -X POST http://localhost:8000/api/w/local/jobs/run_wait_result/preview \
++//!       -H "Content-Type: application/json" \
++//!       -d '{"content": "echo 42", "language": "bash"}'
++//!
++//!     # Run a Python preview
++//!     curl -X POST http://localhost:8000/api/w/local/jobs/run_wait_result/preview \
++//!       -H "Content-Type: application/json" \
++//!       -d '{"content": "def main(x=1): return x * 2", "language": "python3", "args": {"x": 21}}'
++//!
++//!     # Run a flow preview (linear flow with two steps)
++//!     curl -X POST http://localhost:8000/api/w/local/jobs/run_wait_result/preview_flow \
++//!       -H "Content-Type: application/json" \
++//!       -d '{
++//!         "value": {
++//!           "modules": [
++//!             {"id": "step1", "value": {"type": "rawscript", "language": "bash", "content": "echo 10"}},
++//!             {"id": "step2", "value": {"type": "identity"}}
++//!           ]
++//!         },
++//!         "args": {}
++//!       }'
++
++use std::net::SocketAddr;
++use windmill_local::LocalServer;
++
++#[tokio::main]
++async fn main() {
++    // Initialize tracing
++    tracing_subscriber::fmt()
++        .with_env_filter(
++            tracing_subscriber::EnvFilter::from_default_env()
++                .add_directive("windmill_local=info".parse().unwrap()),
++        )
++        .init();
++
++    let addr: SocketAddr = "127.0.0.1:8000".parse().unwrap();
++    println!("Starting Windmill Local Server on {}", addr);
++    println!();
++    println!("Test endpoints:");
++    println!("  Health:    curl http://localhost:8000/health");
++    println!("  Preview:   curl -X POST http://localhost:8000/api/w/local/jobs/run_wait_result/preview \\");
++    println!("               -H 'Content-Type: application/json' \\");
++    println!("               -d '{{\"content\": \"echo Hello\", \"language\": \"bash\"}}'");
++    println!();
++
++    let server = LocalServer::new(addr)
++        .await
++        .expect("Failed to create server");
++    server.run().await.expect("Server error");
++}
+diff --git a/backend/windmill-local/src/bin/windmill-local.rs b/backend/windmill-local/src/bin/windmill-local.rs
+new file mode 100644
+index 0000000..34e84e6
+--- /dev/null
++++ b/backend/windmill-local/src/bin/windmill-local.rs
+@@ -0,0 +1,38 @@
++use std::io;
++use std::process::ExitCode;
++
++use windmill_local::{
++    jobs::{FlowPreviewRequest, JobStatus},
++    worker::run_local_preview,
++};
++
++#[tokio::main]
++async fn main() -> ExitCode {
++    match run().await {
++        Ok(ok) => {
++            if ok {
++                ExitCode::SUCCESS
++            } else {
++                ExitCode::FAILURE
++            }
++        }
++        Err(error) => {
++            println!(
++                "{}",
++                serde_json::json!({"ok": false, "error": {"code": "runtime_error", "message": error.to_string()}})
++            );
++            ExitCode::FAILURE
++        }
++    }
++}
++
++async fn run() -> anyhow::Result<bool> {
++    let request: FlowPreviewRequest = serde_json::from_reader(io::stdin().lock())?;
++    let job = run_local_preview(request).await?;
++    let ok = job.status == JobStatus::Success;
++    println!(
++        "{}",
++        serde_json::json!({"ok": ok, "id": job.id, "output": job.result})
++    );
++    Ok(ok)
++}
+diff --git a/backend/windmill-local/src/db.rs b/backend/windmill-local/src/db.rs
+new file mode 100644
+index 0000000..f8d79c6
+--- /dev/null
++++ b/backend/windmill-local/src/db.rs
+@@ -0,0 +1,150 @@
++//! Database connection and initialization for local mode
++
++use libsql::{Builder, Connection, Database};
++use std::sync::Arc;
++use tokio::sync::Mutex;
++
++use crate::error::Result;
++use crate::schema;
++
++/// Local database wrapper
++///
++/// For local mode, we use a single connection with in-process coordination.
++/// This simplifies the implementation since we don't need `FOR UPDATE SKIP LOCKED`.
++pub struct LocalDb {
++    #[allow(dead_code)]
++    db: Database,
++    /// Single connection for all operations (simplifies transaction handling)
++    conn: Arc<Mutex<Connection>>,
++}
++
++impl LocalDb {
++    /// Create an in-memory database (for testing/ephemeral use)
++    pub async fn in_memory() -> Result<Self> {
++        let db = Builder::new_local(":memory:").build().await?;
++        let conn = db.connect()?;
++        let local_db = Self { db, conn: Arc::new(Mutex::new(conn)) };
++        local_db.init_schema().await?;
++        Ok(local_db)
++    }
++
++    /// Create a file-based database
++    pub async fn file(path: &str) -> Result<Self> {
++        let db = Builder::new_local(path).build().await?;
++        let conn = db.connect()?;
++        let local_db = Self { db, conn: Arc::new(Mutex::new(conn)) };
++        local_db.init_schema().await?;
++        Ok(local_db)
++    }
++
++    /// Create a Turso remote database connection
++    /// This would be used for the multi-writer scenario
++    #[cfg(feature = "turso")]
++    pub async fn turso_remote(url: &str, auth_token: &str) -> Result<Self> {
++        let db = Builder::new_remote(url.to_string(), auth_token.to_string())
++            .build()
++            .await?;
++        let conn = db.connect()?;
++        let local_db = Self { db, conn: Arc::new(Mutex::new(conn)) };
++        local_db.init_schema().await?;
++        Ok(local_db)
++    }
++
++    /// Initialize the schema
++    async fn init_schema(&self) -> Result<()> {
++        let conn = self.conn.lock().await;
++        // Execute schema as multiple statements
++        conn.execute_batch(schema::SCHEMA).await?;
++        Ok(())
++    }
++
++    /// Reset the database (drop and recreate all tables)
++    pub async fn reset(&self) -> Result<()> {
++        let conn = self.conn.lock().await;
++        conn.execute_batch(schema::DROP_SCHEMA).await?;
++        conn.execute_batch(schema::SCHEMA).await?;
++        Ok(())
++    }
++
++    /// Get a reference to the connection (locked)
++    pub async fn conn(&self) -> tokio::sync::MutexGuard<'_, Connection> {
++        self.conn.lock().await
++    }
++
++    /// Execute a simple query that returns no rows
++    pub async fn execute(&self, sql: &str, params: impl libsql::params::IntoParams) -> Result<u64> {
++        let conn = self.conn.lock().await;
++        let rows_affected = conn.execute(sql, params).await?;
++        Ok(rows_affected)
++    }
++
++    /// Execute a query and return all rows
++    pub async fn query(
++        &self,
++        sql: &str,
++        params: impl libsql::params::IntoParams,
++    ) -> Result<libsql::Rows> {
++        let conn = self.conn.lock().await;
++        let rows = conn.query(sql, params).await?;
++        Ok(rows)
++    }
++
++    /// Execute a batch of statements (for transactions)
++    pub async fn execute_batch(&self, sql: &str) -> Result<()> {
++        let conn = self.conn.lock().await;
++        conn.execute_batch(sql).await?;
++        Ok(())
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[tokio::test]
++    async fn test_in_memory_db() {
++        let db = LocalDb::in_memory().await.unwrap();
++
++        // Verify tables exist
++        let rows = db
++            .query(
++                "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name",
++                (),
++            )
++            .await
++            .unwrap();
++
++        let mut tables = Vec::new();
++        let mut rows = rows;
++        while let Some(row) = rows.next().await.unwrap() {
++            let name: String = row.get(0).unwrap();
++            tables.push(name);
++        }
++
++        assert!(tables.contains(&"v2_job".to_string()));
++        assert!(tables.contains(&"v2_job_queue".to_string()));
++        assert!(tables.contains(&"v2_job_completed".to_string()));
++    }
++
++    #[tokio::test]
++    async fn test_reset_db() {
++        let db = LocalDb::in_memory().await.unwrap();
++
++        // Insert a job
++        db.execute(
++            "INSERT INTO v2_job (id, kind) VALUES ('test-uuid', 'preview')",
++            (),
++        )
++        .await
++        .unwrap();
++
++        // Reset
++        db.reset().await.unwrap();
++
++        // Verify job is gone
++        let mut rows = db.query("SELECT COUNT(*) FROM v2_job", ()).await.unwrap();
++        let row = rows.next().await.unwrap().unwrap();
++        let count: i64 = row.get(0).unwrap();
++        assert_eq!(count, 0);
++    }
++}
+diff --git a/backend/windmill-local/src/error.rs b/backend/windmill-local/src/error.rs
+new file mode 100644
+index 0000000..315c4ff
+--- /dev/null
++++ b/backend/windmill-local/src/error.rs
+@@ -0,0 +1,29 @@
++//! Error types for local mode
++
++use thiserror::Error;
++
++#[derive(Error, Debug)]
++pub enum LocalError {
++    #[error("Database error: {0}")]
++    Database(#[from] libsql::Error),
++
++    #[error("Serialization error: {0}")]
++    Serialization(#[from] serde_json::Error),
++
++    #[error("Job not found: {0}")]
++    JobNotFound(uuid::Uuid),
++
++    #[error("Invalid job state: {0}")]
++    InvalidJobState(String),
++
++    #[error("Queue is empty")]
++    QueueEmpty,
++
++    #[error("Execution error: {0}")]
++    Execution(String),
++
++    #[error("Timeout")]
++    Timeout,
++}
++
++pub type Result<T> = std::result::Result<T, LocalError>;
+diff --git a/backend/windmill-local/src/executor.rs b/backend/windmill-local/src/executor.rs
+new file mode 100644
+index 0000000..19de44e
+--- /dev/null
++++ b/backend/windmill-local/src/executor.rs
+@@ -0,0 +1,319 @@
++//! Simple script executor for local mode
++//!
++//! This is a minimal executor that supports a few languages for demonstration.
++//! A full implementation would integrate with windmill-worker's execution logic.
++
++use std::process::Stdio;
++use tokio::io::{AsyncReadExt, AsyncWriteExt};
++use tokio::process::Command;
++
++use crate::error::{LocalError, Result};
++use crate::jobs::ScriptLang;
++
++/// Result of script execution
++#[derive(Debug)]
++pub struct ExecutionResult {
++    pub success: bool,
++    pub result: serde_json::Value,
++    pub logs: String,
++}
++
++/// Execute a script with the given language and arguments
++pub async fn execute_script(
++    language: ScriptLang,
++    code: &str,
++    args: &serde_json::Value,
++) -> Result<ExecutionResult> {
++    execute_script_at(language, code, args, None).await
++}
++
++pub async fn execute_script_at(
++    language: ScriptLang,
++    code: &str,
++    args: &serde_json::Value,
++    source_path: Option<&str>,
++) -> Result<ExecutionResult> {
++    match language {
++        ScriptLang::Bash => execute_bash(code, args).await,
++        ScriptLang::Python3 => execute_python(code, args, source_path).await,
++        ScriptLang::Deno => execute_deno(code, args).await,
++        ScriptLang::Bun => execute_bun(code, args).await,
++        _ => Ok(ExecutionResult {
++            success: false,
++            result: serde_json::json!({
++                "error": format!("Language {:?} not supported in local mode yet", language)
++            }),
++            logs: format!("Language {:?} not supported in local mode", language),
++        }),
++    }
++}
++
++/// Execute a bash script
++async fn execute_bash(code: &str, args: &serde_json::Value) -> Result<ExecutionResult> {
++    // Create environment variables from args
++    let mut env_vars = Vec::new();
++    if let serde_json::Value::Object(map) = args {
++        for (key, value) in map {
++            let val_str = match value {
++                serde_json::Value::String(s) => s.clone(),
++                _ => value.to_string(),
++            };
++            env_vars.push((key.to_uppercase(), val_str));
++        }
++    }
++
++    let mut child = Command::new("bash")
++        .arg("-c")
++        .arg(code)
++        .envs(env_vars)
++        .stdout(Stdio::piped())
++        .stderr(Stdio::piped())
++        .spawn()
++        .map_err(|e| LocalError::Execution(format!("Failed to spawn bash: {}", e)))?;
++
++    let status = child
++        .wait()
++        .await
++        .map_err(|e| LocalError::Execution(format!("Failed to wait for bash: {}", e)))?;
++
++    let mut stdout = String::new();
++    let mut stderr = String::new();
++
++    if let Some(mut out) = child.stdout.take() {
++        out.read_to_string(&mut stdout).await.ok();
++    }
++    if let Some(mut err) = child.stderr.take() {
++        err.read_to_string(&mut stderr).await.ok();
++    }
++
++    let logs = format!("{}{}", stdout, stderr);
++    let success = status.success();
++
++    // Try to parse stdout as JSON, otherwise use as string
++    let result = if success {
++        let trimmed = stdout.trim();
++        serde_json::from_str(trimmed).unwrap_or_else(|_| serde_json::json!(trimmed))
++    } else {
++        serde_json::json!({ "error": stderr.trim() })
++    };
++
++    Ok(ExecutionResult { success, result, logs })
++}
++
++/// Execute a Python script
++async fn execute_python(
++    code: &str,
++    args: &serde_json::Value,
++    source_path: Option<&str>,
++) -> Result<ExecutionResult> {
++    const WRAPPER: &str = r#"
++import asyncio, contextlib, inspect, json, sys, traceback
++request = json.load(sys.stdin)
++source = request['path']
++namespace = {'__name__': '__main__', '__file__': source}
++try:
++    with contextlib.redirect_stdout(sys.stderr):
++        exec(compile(request['source'], source, 'exec'), namespace)
++        result = namespace['main'](**request['args'])
++        if inspect.isawaitable(result):
++            result = asyncio.run(result)
++    print(json.dumps(result, allow_nan=False))
++except Exception as error:
++    print(json.dumps({'error': {'name': type(error).__name__, 'message': str(error), 'stack': traceback.format_exc()}}))
++    sys.exit(1)
++"#;
++    let input = serde_json::to_vec(&serde_json::json!({
++        "source": code,
++        "args": args,
++        "path": source_path.map(|path| format!("{path}.py")).unwrap_or_else(|| "<inline>.py".to_string()),
++    }))?;
++    let mut child = Command::new("python3")
++        .arg("-c")
++        .arg(WRAPPER)
++        .stdin(Stdio::piped())
++        .stdout(Stdio::piped())
++        .stderr(Stdio::piped())
++        .kill_on_drop(true)
++        .spawn()
++        .map_err(|e| LocalError::Execution(format!("Failed to spawn python3: {}", e)))?;
++    let mut stdin = child
++        .stdin
++        .take()
++        .ok_or_else(|| LocalError::Execution("Missing script stdin".into()))?;
++    let output = tokio::time::timeout(std::time::Duration::from_secs(30), async move {
++        let send = async move { stdin.write_all(&input).await };
++        let (output, _) = tokio::join!(child.wait_with_output(), send);
++        output
++    })
++    .await
++    .map_err(|_| LocalError::Execution("Python script timed out after 30 seconds".into()))?
++    .map_err(|e| LocalError::Execution(format!("Failed to read Python output: {e}")))?;
++    let logs = String::from_utf8_lossy(&output.stderr).into_owned();
++    let success = output.status.success();
++    let result = match serde_json::from_slice(&output.stdout) {
++        Ok(result) => result,
++        Err(error) if success => return Err(error.into()),
++        Err(_) => {
++            serde_json::json!({"error": {"name": "ExecutionErr", "message": logs.lines().last().unwrap_or("Python script failed")}})
++        }
++    };
++
++    Ok(ExecutionResult { success, result, logs })
++}
++
++/// Execute a Deno/TypeScript script
++async fn execute_deno(code: &str, args: &serde_json::Value) -> Result<ExecutionResult> {
++    // Wrap the code to handle args and return JSON result
++    let wrapped_code = format!(
++        r#"
++const args = {};
++
++{}
++
++// Call main if it exists
++if (typeof main === 'function') {{
++    const result = await main(args);
++    console.log(JSON.stringify(result));
++}}
++"#,
++        serde_json::to_string(args)?,
++        code
++    );
++
++    let mut child = Command::new("deno")
++        .arg("eval")
++        .arg("--unstable")
++        .arg(&wrapped_code)
++        .stdout(Stdio::piped())
++        .stderr(Stdio::piped())
++        .spawn()
++        .map_err(|e| LocalError::Execution(format!("Failed to spawn deno: {}", e)))?;
++
++    let status = child
++        .wait()
++        .await
++        .map_err(|e| LocalError::Execution(format!("Failed to wait for deno: {}", e)))?;
++
++    let mut stdout = String::new();
++    let mut stderr = String::new();
++
++    if let Some(mut out) = child.stdout.take() {
++        out.read_to_string(&mut stdout).await.ok();
++    }
++    if let Some(mut err) = child.stderr.take() {
++        err.read_to_string(&mut stderr).await.ok();
++    }
++
++    let logs = format!("{}{}", stdout, stderr);
++    let success = status.success();
++
++    let result = if success {
++        let trimmed = stdout.trim();
++        let last_line = trimmed.lines().last().unwrap_or("");
++        serde_json::from_str(last_line).unwrap_or_else(|_| serde_json::json!(trimmed))
++    } else {
++        serde_json::json!({ "error": stderr.trim() })
++    };
++
++    Ok(ExecutionResult { success, result, logs })
++}
++
++/// Execute a Bun/TypeScript script
++async fn execute_bun(code: &str, args: &serde_json::Value) -> Result<ExecutionResult> {
++    // Similar to Deno but using Bun
++    let wrapped_code = format!(
++        r#"
++const args = {};
++
++{}
++
++// Call main if it exists
++if (typeof main === 'function') {{
++    const result = await main(args);
++    console.log(JSON.stringify(result));
++}}
++"#,
++        serde_json::to_string(args)?,
++        code
++    );
++
++    let mut child = Command::new("bun")
++        .arg("eval")
++        .arg(&wrapped_code)
++        .stdout(Stdio::piped())
++        .stderr(Stdio::piped())
++        .spawn()
++        .map_err(|e| LocalError::Execution(format!("Failed to spawn bun: {}", e)))?;
++
++    let status = child
++        .wait()
++        .await
++        .map_err(|e| LocalError::Execution(format!("Failed to wait for bun: {}", e)))?;
++
++    let mut stdout = String::new();
++    let mut stderr = String::new();
++
++    if let Some(mut out) = child.stdout.take() {
++        out.read_to_string(&mut stdout).await.ok();
++    }
++    if let Some(mut err) = child.stderr.take() {
++        err.read_to_string(&mut stderr).await.ok();
++    }
++
++    let logs = format!("{}{}", stdout, stderr);
++    let success = status.success();
++
++    let result = if success {
++        let trimmed = stdout.trim();
++        let last_line = trimmed.lines().last().unwrap_or("");
++        serde_json::from_str(last_line).unwrap_or_else(|_| serde_json::json!(trimmed))
++    } else {
++        serde_json::json!({ "error": stderr.trim() })
++    };
++
++    Ok(ExecutionResult { success, result, logs })
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[tokio::test]
++    async fn test_bash_execution() {
++        let result = execute_script(ScriptLang::Bash, "echo 42", &serde_json::json!({}))
++            .await
++            .unwrap();
++
++        assert!(result.success);
++        // Output "42" is parsed as JSON number
++        assert_eq!(result.result, serde_json::json!(42));
++    }
++
++    #[tokio::test]
++    async fn test_bash_with_args() {
++        let result = execute_script(
++            ScriptLang::Bash,
++            "echo $NAME",
++            &serde_json::json!({"name": "world"}),
++        )
++        .await
++        .unwrap();
++
++        assert!(result.success);
++        assert_eq!(result.result, serde_json::json!("world"));
++    }
++
++    #[tokio::test]
++    async fn test_bash_json_output() {
++        let result = execute_script(
++            ScriptLang::Bash,
++            r#"echo '{"key": "value"}'"#,
++            &serde_json::json!({}),
++        )
++        .await
++        .unwrap();
++
++        assert!(result.success);
++        assert_eq!(result.result, serde_json::json!({"key": "value"}));
++    }
++}
+diff --git a/backend/windmill-local/src/flow_executor.rs b/backend/windmill-local/src/flow_executor.rs
+new file mode 100644
+index 0000000..ee4af5b
+--- /dev/null
++++ b/backend/windmill-local/src/flow_executor.rs
+@@ -0,0 +1,812 @@
++//! Executes the supported project flows against the local job backend.
++
++use std::collections::HashMap;
++use std::sync::{Arc, Mutex};
++use std::time::{Duration, Instant};
++
++use futures::{stream, StreamExt};
++use serde::{Deserialize, Serialize};
++use serde_json::{json, Map, Value};
++use windmill_types::flows::{FlowModule, FlowModuleValue, FlowValue, InputTransform};
++use windmill_types::scripts::ScriptLang as WmScriptLang;
++
++use crate::db::LocalDb;
++use crate::error::{LocalError, Result};
++use crate::executor::execute_script_at;
++use crate::jobs::ScriptLang;
++
++/// Files and explicit fixture results for one project run.
++#[derive(Debug, Clone, Default, Serialize, Deserialize)]
++pub struct ProjectDefinitions {
++    #[serde(default)]
++    pub scripts: HashMap<String, ProjectScript>,
++    #[serde(default)]
++    pub flows: HashMap<String, FlowValue>,
++    #[serde(default)]
++    pub fixtures: HashMap<String, Value>,
++}
++
++#[derive(Debug, Clone, Serialize, Deserialize)]
++pub struct ProjectScript {
++    pub language: ScriptLang,
++    pub content: String,
++}
++
++#[derive(Debug, Clone, Serialize, Deserialize)]
++pub struct FlowStatus {
++    pub step: usize,
++    pub modules: Vec<ModuleStatus>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    pub failure_module: Option<FailureModule>,
++    #[serde(skip_serializing_if = "Vec::is_empty", default)]
++    pub handled_errors: Vec<FailureModule>,
++}
++
++#[derive(Debug, Clone, Serialize, Deserialize)]
++pub struct ModuleStatus {
++    pub id: String,
++    #[serde(rename = "type")]
++    pub status_type: ModuleStatusType,
++    pub result: Value,
++}
++
++#[derive(Debug, Clone, Serialize, Deserialize)]
++pub enum ModuleStatusType {
++    Success,
++    Failure,
++    Skipped,
++}
++
++#[derive(Debug, Clone, Serialize, Deserialize)]
++pub struct FailureModule {
++    pub id: String,
++    pub error: String,
++    pub code: String,
++    pub step_path: Vec<String>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    pub reference: Option<String>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    pub details: Option<Value>,
++}
++
++type StepResult<T> = std::result::Result<T, FailureModule>;
++
++impl FailureModule {
++    fn at(path: &[String], code: &'static str, error: impl Into<String>) -> Self {
++        Self {
++            id: path.last().cloned().unwrap_or_default(),
++            error: error.into(),
++            code: code.to_owned(),
++            step_path: path.to_vec(),
++            reference: None,
++            details: None,
++        }
++    }
++
++    fn reference(mut self, reference: &str) -> Self {
++        self.reference = Some(reference.to_owned());
++        self
++    }
++
++    fn error_result(&self) -> Value {
++        if let Some(details) = &self.details {
++            if let Some(error) = details.get("error").filter(|value| value.is_object()) {
++                return json!({"error": error});
++            }
++        }
++        json!({"error": {"name": "ExecutionErr", "message": self.error}})
++    }
++}
++
++#[derive(Clone)]
++struct FlowContext {
++    flow_input: Value,
++    previous_result: Value,
++    results: Map<String, Value>,
++    prefix: Vec<String>,
++    subflows: Vec<String>,
++    handled_errors: Arc<Mutex<Vec<FailureModule>>>,
++}
++
++impl FlowContext {
++    fn new(input: Value) -> Self {
++        Self {
++            flow_input: input.clone(),
++            previous_result: input,
++            results: Map::new(),
++            prefix: vec![],
++            subflows: vec![],
++            handled_errors: Arc::default(),
++        }
++    }
++
++    fn eval_context(&self) -> Value {
++        json!({
++            "flow_input": self.flow_input,
++            "previous_result": self.previous_result,
++            "results": self.results,
++        })
++    }
++
++    fn record(&mut self, id: &str, value: Value) {
++        self.previous_result = value.clone();
++        self.results.insert(id.to_owned(), value);
++    }
++
++    fn child(&self, path: Vec<String>, segment: String) -> Self {
++        let mut child = self.clone();
++        child.prefix = path;
++        child.prefix.push(segment);
++        child.previous_result = child.flow_input.clone();
++        child
++    }
++
++    fn handled_errors(&self) -> Vec<FailureModule> {
++        let mut errors = self
++            .handled_errors
++            .lock()
++            .unwrap_or_else(|error| error.into_inner())
++            .clone();
++        errors.sort_by(|a, b| a.step_path.cmp(&b.step_path));
++        errors
++    }
++}
++
++pub async fn execute_flow(
++    db: &LocalDb,
++    flow: &FlowValue,
++    input: Value,
++) -> Result<(Value, FlowStatus)> {
++    execute_project_flow(db, flow, input, &ProjectDefinitions::default()).await
++}
++
++pub async fn execute_project_flow(
++    _db: &LocalDb,
++    flow: &FlowValue,
++    input: Value,
++    definitions: &ProjectDefinitions,
++) -> Result<(Value, FlowStatus)> {
++    let mut ctx = FlowContext::new(input);
++    let mut status =
++        FlowStatus { step: 0, modules: vec![], failure_module: None, handled_errors: vec![] };
++    if let Err(error) = validate_flow_options(flow, &ctx.prefix) {
++        let value = error.error_result();
++        status.failure_module = Some(error);
++        return Ok((value, status));
++    }
++
++    for (idx, module) in flow.modules.iter().enumerate() {
++        status.step = idx;
++        let (result, status_type) = match execute_module(definitions, module, &ctx).await {
++            Ok((result, true)) => (result, ModuleStatusType::Skipped),
++            Ok((result, false)) => (result, ModuleStatusType::Success),
++            Err(error) => {
++                let result = error.error_result();
++                status.modules.push(ModuleStatus {
++                    id: module.id.clone(),
++                    status_type: ModuleStatusType::Failure,
++                    result: result.clone(),
++                });
++                status.failure_module = Some(error);
++                status.handled_errors = ctx.handled_errors();
++                return Ok((result, status));
++            }
++        };
++        ctx.record(&module.id, result.clone());
++        status
++            .modules
++            .push(ModuleStatus { id: module.id.clone(), status_type, result });
++    }
++
++    status.handled_errors = ctx.handled_errors();
++    Ok((ctx.previous_result, status))
++}
++
++fn validate_flow_options(flow: &FlowValue, path: &[String]) -> StepResult<()> {
++    let value = serde_json::to_value(flow)
++        .map_err(|e| FailureModule::at(path, "invalid_flow", e.to_string()))?;
++    reject_options(
++        &value,
++        &[
++            "failure_module",
++            "preprocessor_module",
++            "same_worker",
++            "skip_expr",
++            "cache_ttl",
++            "cache_ignore_s3_path",
++            "early_return",
++            "concurrent_limit",
++            "concurrency_time_window_s",
++            "concurrency_key",
++            "debounce_delay_s",
++            "debounce_key",
++            "debounce_args_to_accumulate",
++            "max_total_debounces_amount",
++            "max_total_debouncing_time",
++            "flow_env",
++            "timeout",
++            "chat_input_enabled",
++            "preserve_step_tags",
++            "priority",
++            "delete_after_secs",
++        ],
++        path,
++    )
++}
++
++fn reject_options(value: &Value, keys: &[&str], path: &[String]) -> StepResult<()> {
++    for key in keys {
++        if let Some(option) = value.get(key) {
++            if !option.is_null() && option.as_bool() != Some(false) && option.as_i64() != Some(0) {
++                return Err(FailureModule::at(
++                    path,
++                    "unsupported_option",
++                    format!("Local runtime does not support {key}"),
++                ));
++            }
++        }
++    }
++    Ok(())
++}
++
++#[async_recursion::async_recursion]
++async fn execute_module(
++    definitions: &ProjectDefinitions,
++    module: &FlowModule,
++    ctx: &FlowContext,
++) -> StepResult<(Value, bool)> {
++    let mut path = ctx.prefix.clone();
++    path.push(module.id.clone());
++    let module_config = serde_json::to_value(module)
++        .map_err(|e| FailureModule::at(&path, "invalid_module", e.to_string()))?;
++    reject_options(
++        &module_config,
++        &[
++            "stop_after_if",
++            "stop_after_all_iters_if",
++            "suspend",
++            "retry",
++            "sleep",
++            "cache_ttl",
++            "cache_ignore_s3_path",
++            "timeout",
++            "priority",
++            "delete_after_use",
++            "apply_preprocessor",
++            "continue_on_error",
++            "pass_flow_input_directly",
++            "job_token_scopes",
++        ],
++        &path,
++    )?;
++    if module_config.pointer("/mock/enabled") == Some(&Value::Bool(true)) {
++        return Err(FailureModule::at(
++            &path,
++            "unsupported_option",
++            "Use an explicit local fixture for mocked scripts",
++        ));
++    }
++    if let Some(skip_if) = &module.skip_if {
++        let skip = eval_condition(&skip_if.expr, ctx)
++            .map_err(|e| FailureModule::at(&path, "expression_error", e.to_string()))?;
++        if skip {
++            return Ok((ctx.previous_result.clone(), true));
++        }
++    }
++
++    let raw: Value = serde_json::from_str(module.value.get())
++        .map_err(|e| FailureModule::at(&path, "invalid_module", e.to_string()))?;
++    reject_options(
++        &raw,
++        &[
++            "hash",
++            "modules_node",
++            "default_node",
++            "squash",
++            "pass_flow_input_directly",
++            "is_trigger",
++            "tag_override",
++            "failure_threshold",
++        ],
++        &path,
++    )?;
++    let value: FlowModuleValue = serde_json::from_value(raw.clone())
++        .map_err(|e| FailureModule::at(&path, "unsupported_module", e.to_string()))?;
++    let result = match value {
++        FlowModuleValue::Identity => ctx.previous_result.clone(),
++        FlowModuleValue::RawScript { content, language, input_transforms, .. } => {
++            let args = script_args(&input_transforms, ctx, &path, None)?;
++            let language = convert_script_lang(&language).ok_or_else(|| {
++                FailureModule::at(
++                    &path,
++                    "unsupported_language",
++                    format!("Local runtime does not support {language:?}"),
++                )
++            })?;
++            run_script(language, &content, &args, &path, None).await?
++        }
++        FlowModuleValue::Script { path: name, input_transforms, .. } => {
++            let args = script_args(&input_transforms, ctx, &path, Some(&name))?;
++            if let Some(result) = definitions.fixtures.get(&name) {
++                result.clone()
++            } else {
++                let script = definitions.scripts.get(&name).ok_or_else(|| {
++                    FailureModule::at(
++                        &path,
++                        "missing_reference",
++                        format!("No local script or fixture for {name}"),
++                    )
++                    .reference(&name)
++                })?;
++                run_script(script.language, &script.content, &args, &path, Some(&name)).await?
++            }
++        }
++        FlowModuleValue::Flow { path: name, input_transforms, .. } => {
++            let args = script_args(&input_transforms, ctx, &path, Some(&name))?;
++            let flow = definitions.flows.get(&name).ok_or_else(|| {
++                FailureModule::at(
++                    &path,
++                    "missing_reference",
++                    format!("No local flow for {name}"),
++                )
++                .reference(&name)
++            })?;
++            if ctx.subflows.contains(&name) {
++                return Err(FailureModule::at(
++                    &path,
++                    "cyclic_reference",
++                    format!("Recursive local subflow {name}"),
++                )
++                .reference(&name));
++            }
++            if ctx.subflows.len() == 32 {
++                return Err(FailureModule::at(
++                    &path,
++                    "unsupported_option",
++                    "Local subflow nesting exceeds 32 levels",
++                )
++                .reference(&name));
++            }
++            let mut child = FlowContext::new(args);
++            child.handled_errors = ctx.handled_errors.clone();
++            child.prefix = path;
++            child.subflows = ctx.subflows.clone();
++            child.subflows.push(name);
++            validate_flow_options(flow, &child.prefix)?;
++            execute_sequence(definitions, &flow.modules, child).await?
++        }
++        FlowModuleValue::ForloopFlow {
++            iterator,
++            modules,
++            skip_failures,
++            parallel,
++            parallelism,
++            ..
++        } => {
++            if !ctx.flow_input.is_object() {
++                return Err(FailureModule::at(
++                    &path,
++                    "invalid_input",
++                    "For loop requires object flow arguments",
++                ));
++            }
++            if modules.is_empty() {
++                return Err(FailureModule::at(
++                    &path,
++                    "unsupported_option",
++                    "Empty loop body is not supported locally",
++                ));
++            }
++            if !parallel && modules.len() == 1 && modules[0].value.get().contains("previous_result")
++            {
++                return Err(FailureModule::at(&path, "unsupported_option", "Previous-result input in an optimized sequential loop is not supported locally"));
++            }
++            let items = evaluate_input_transform(&iterator, ctx)
++                .map_err(|e| FailureModule::at(&path, "expression_error", e.to_string()))?;
++            let items = items.as_array().ok_or_else(|| {
++                FailureModule::at(
++                    &path,
++                    "invalid_iterator",
++                    "For loop iterator must return an array",
++                )
++            })?;
++            let width = parallel_width(parallel, parallelism.as_ref(), items.len(), ctx, &path)?;
++            let jobs = items.iter().enumerate().map(|(index, value)| {
++                let mut child = ctx.child(path.clone(), format!("iteration:{index}"));
++                if let Some(args) = child.flow_input.as_object_mut() {
++                    insert_iter_arg(args, json!({"index": index, "value": value}));
++                }
++                child.previous_result = child.flow_input.clone();
++                (&modules[..], child, skip_failures)
++            });
++            run_children(definitions, jobs.collect(), width).await?
++        }
++        FlowModuleValue::BranchOne { branches, default, .. } => {
++            if branches.iter().any(|branch| branch.modules_node.is_some()) {
++                return Err(FailureModule::at(
++                    &path,
++                    "unsupported_option",
++                    "Stored branch nodes are not supported locally",
++                ));
++            }
++            let mut selected = (&default[..], "default".to_string());
++            for (index, branch) in branches.iter().enumerate() {
++                if eval_condition(&branch.expr, ctx)
++                    .map_err(|e| FailureModule::at(&path, "expression_error", e.to_string()))?
++                {
++                    selected = (&branch.modules, format!("branch:{index}"));
++                    break;
++                }
++            }
++            if selected.0.is_empty() {
++                return Err(FailureModule::at(
++                    &path,
++                    "unsupported_option",
++                    "Selected branch is empty",
++                ));
++            }
++            execute_sequence(definitions, selected.0, ctx.child(path, selected.1)).await?
++        }
++        FlowModuleValue::BranchAll { branches, parallel, .. } => {
++            let width = parallel_width(parallel, None, branches.len(), ctx, &path)?;
++            if raw.get("parallelism").is_some_and(|v| !v.is_null()) {
++                return Err(FailureModule::at(
++                    &path,
++                    "unsupported_option",
++                    "Branch-all parallelism is not supported locally",
++                ));
++            }
++            if branches.is_empty()
++                || branches.iter().any(|branch| {
++                    branch.modules.is_empty()
++                        || branch.modules_node.is_some()
++                        || (parallel && !branch.parallel)
++                })
++            {
++                return Err(FailureModule::at(
++                    &path,
++                    "unsupported_option",
++                    "Empty branches, stored branch nodes and per-branch sequencing are not supported locally",
++                ));
++            }
++            let jobs = branches.iter().enumerate().map(|(index, branch)| {
++                (
++                    &branch.modules[..],
++                    ctx.child(path.clone(), format!("branch:{index}")),
++                    branch.skip_failure,
++                )
++            });
++            run_children(definitions, jobs.collect(), width).await?
++        }
++        _ => {
++            let kind = raw.get("type").and_then(Value::as_str).unwrap_or("unknown");
++            return Err(FailureModule::at(
++                &path,
++                "unsupported_module",
++                format!("Local runtime does not support {kind}"),
++            ));
++        }
++    };
++    Ok((result, false))
++}
++
++async fn execute_sequence(
++    definitions: &ProjectDefinitions,
++    modules: &[FlowModule],
++    mut ctx: FlowContext,
++) -> StepResult<Value> {
++    for module in modules {
++        let (value, _) = execute_module(definitions, module, &ctx).await?;
++        ctx.record(&module.id, value);
++    }
++    Ok(ctx.previous_result)
++}
++
++async fn run_children<'a>(
++    definitions: &'a ProjectDefinitions,
++    jobs: Vec<(&'a [FlowModule], FlowContext, bool)>,
++    width: usize,
++) -> StepResult<Value> {
++    let mut values = Vec::new();
++    let mut pending = Vec::with_capacity(jobs.len());
++    for (modules, child, skip) in jobs {
++        pending.push(run_child(definitions, modules, child, skip));
++    }
++    let results = stream::iter(pending).buffered(width);
++    futures::pin_mut!(results);
++    while let Some(result) = results.next().await {
++        values.push(result?);
++    }
++    Ok(Value::Array(values))
++}
++
++async fn run_child(
++    definitions: &ProjectDefinitions,
++    modules: &[FlowModule],
++    child: FlowContext,
++    skip: bool,
++) -> StepResult<Value> {
++    let errors = child.handled_errors.clone();
++    match execute_sequence(definitions, modules, child).await {
++        Err(error) if skip && error.code == "script_error" => {
++            let result = error.error_result();
++            errors
++                .lock()
++                .unwrap_or_else(|error| error.into_inner())
++                .push(error);
++            Ok(result)
++        }
++        result => result,
++    }
++}
++fn parallel_width(
++    parallel: bool,
++    parallelism: Option<&InputTransform>,
++    len: usize,
++    ctx: &FlowContext,
++    path: &[String],
++) -> StepResult<usize> {
++    const MAX_PARALLEL: usize = 64;
++    if !parallel {
++        if parallelism.is_some() {
++            return Err(FailureModule::at(
++                path,
++                "unsupported_option",
++                "Parallelism requires a parallel loop",
++            ));
++        }
++        return Ok(1);
++    }
++    let width = match parallelism {
++        Some(transform) => evaluate_input_transform(transform, ctx)
++            .map_err(|e| FailureModule::at(path, "expression_error", e.to_string()))?
++            .as_u64()
++            .filter(|&n| n > 0)
++            .and_then(|n| usize::try_from(n).ok())
++            .ok_or_else(|| {
++                FailureModule::at(
++                    path,
++                    "invalid_parallelism",
++                    "Parallelism must be a positive integer",
++                )
++            })?,
++        None => len.max(1),
++    }
++    .min(len.max(1));
++    if width > MAX_PARALLEL {
++        return Err(FailureModule::at(
++            path,
++            "unsupported_option",
++            format!("Local runtime supports at most {MAX_PARALLEL} parallel children"),
++        ));
++    }
++    Ok(width)
++}
++
++fn insert_iter_arg(args: &mut Map<String, Value>, value: Value) {
++    let mut key = "iter".to_owned();
++    let mut value = value;
++    while let Some(prior) = args.insert(key.clone(), value) {
++        key.push_str("_parent");
++        value = prior;
++    }
++}
++
++fn script_args(
++    transforms: &HashMap<String, InputTransform>,
++    ctx: &FlowContext,
++    path: &[String],
++    reference: Option<&str>,
++) -> StepResult<Value> {
++    let mut args = Map::new();
++    // A stable order makes the first invalid argument deterministic.
++    let mut keys: Vec<_> = transforms.keys().collect();
++    keys.sort_unstable();
++    for key in keys {
++        let transform = &transforms[key];
++        let value = evaluate_input_transform(transform, ctx).map_err(|e| {
++            let mut failure = FailureModule::at(path, "input_transform", format!("{key}: {e}"));
++            failure.reference = reference.map(str::to_owned);
++            failure
++        })?;
++        if contains_workspace_binding(&value) {
++            let mut failure = FailureModule::at(
++                path,
++                "unresolved_binding",
++                format!("{key}: supply a fixture value for this workspace resource or variable"),
++            );
++            failure.reference = reference.map(str::to_owned);
++            return Err(failure);
++        }
++        args.insert(key.to_owned(), value);
++    }
++    Ok(Value::Object(args))
++}
++
++fn contains_workspace_binding(value: &Value) -> bool {
++    match value {
++        Value::String(value) => value.starts_with("$res:") || value.starts_with("$var:"),
++        Value::Array(values) => values.iter().any(contains_workspace_binding),
++        Value::Object(values) => values.values().any(contains_workspace_binding),
++        _ => false,
++    }
++}
++
++async fn run_script(
++    language: ScriptLang,
++    content: &str,
++    args: &Value,
++    path: &[String],
++    reference: Option<&str>,
++) -> StepResult<Value> {
++    let failure = |message: String| {
++        let mut failure = FailureModule::at(path, "script_error", message);
++        failure.reference = reference.map(str::to_owned);
++        failure
++    };
++    if !matches!(
++        language,
++        ScriptLang::Bash | ScriptLang::Python3 | ScriptLang::Deno | ScriptLang::Bun
++    ) {
++        let mut error = failure(format!("Local runtime does not support {language:?}"));
++        error.code = "unsupported_language".to_string();
++        return Err(error);
++    }
++    let result = execute_script_at(language, content, args, reference)
++        .await
++        .map_err(|e| failure(e.to_string()))?;
++    if result.success {
++        return Ok(result.result);
++    }
++    let message = result
++        .result
++        .pointer("/error/message")
++        .or_else(|| result.result.get("error"))
++        .and_then(Value::as_str)
++        .map(str::to_owned)
++        .unwrap_or_else(|| result.result.to_string());
++    let mut error = failure(message);
++    error.details = Some(result.result);
++    Err(error)
++}
++
++fn evaluate_input_transform(transform: &InputTransform, ctx: &FlowContext) -> Result<Value> {
++    match transform {
++        InputTransform::Static { value } => Ok(serde_json::from_str(value.get())?),
++        InputTransform::Javascript { expr } => evaluate_expr(expr, &ctx.eval_context()),
++        _ => Err(LocalError::Execution(
++            "AI input transforms are not supported locally".to_string(),
++        )),
++    }
++}
++
++fn eval_condition(expr: &str, ctx: &FlowContext) -> Result<bool> {
++    match evaluate_expr(expr, &ctx.eval_context())? {
++        Value::Bool(value) => Ok(value),
++        _ => Err(LocalError::Execution(
++            "Condition must return a boolean".to_string(),
++        )),
++    }
++}
++
++fn evaluate_expr(expr: &str, context: &Value) -> Result<Value> {
++    let error = |e: rquickjs::Error| LocalError::Execution(e.to_string());
++    let runtime = rquickjs::Runtime::new().map_err(error)?;
++    runtime.set_memory_limit(32 * 1024 * 1024);
++    let deadline = Instant::now() + Duration::from_millis(200);
++    runtime.set_interrupt_handler(Some(Box::new(move || Instant::now() >= deadline)));
++    let context_json = serde_json::to_string(&context.to_string())?;
++    let program = format!(
++        "const {{flow_input, previous_result, results}} = JSON.parse({context_json}); JSON.stringify(({expr}\n));",
++    );
++    rquickjs::Context::full(&runtime)
++        .map_err(error)?
++        .with(|js| {
++            let evaluated = match js.eval::<Option<String>, _>(program) {
++                Ok(value) => value,
++                Err(rquickjs::Error::Exception) => {
++                    let thrown = js.catch();
++                    let message = thrown
++                        .as_exception()
++                        .and_then(|error| error.message())
++                        .unwrap_or_else(|| "JavaScript expression threw".to_string());
++                    return Err(LocalError::Execution(message));
++                }
++                Err(e) => return Err(error(e)),
++            };
++            let encoded = evaluated.ok_or_else(|| {
++                LocalError::Execution("Expression returned undefined".to_string())
++            })?;
++            Ok(serde_json::from_str(&encoded)?)
++        })
++}
++
++fn convert_script_lang(lang: &WmScriptLang) -> Option<ScriptLang> {
++    match lang {
++        WmScriptLang::Deno => Some(ScriptLang::Deno),
++        WmScriptLang::Python3 => Some(ScriptLang::Python3),
++        WmScriptLang::Bash => Some(ScriptLang::Bash),
++        WmScriptLang::Bun => Some(ScriptLang::Bun),
++        _ => None,
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn expressions_are_javascript() {
++        let vars = json!({"flow_input": {"xs": [1, 2]}, "results": {"count": 3}});
++        assert_eq!(
++            evaluate_expr(
++                "({sum: flow_input.xs.reduce((a, b) => a + b), ok: results.count === 3})",
++                &vars
++            )
++            .unwrap(),
++            json!({"sum": 3, "ok": true})
++        );
++        assert!(evaluate_expr("flow_input.missing", &vars).is_err());
++        assert!(evaluate_expr("(() => { while (true) {} })()", &vars).is_err());
++    }
++
++    #[tokio::test]
++    async fn subflow_resolves_its_own_scope_and_fixture() {
++        let flow: FlowValue = serde_json::from_value(json!({"modules": [
++            {"id": "read", "value": {"type": "script", "path": "f/mock/read"}},
++            {"id": "child", "value": {"type": "flow", "path": "f/mock/child", "input_transforms": {
++                "xs": {"type": "javascript", "expr": "results.read"}
++            }}}
++        ]}))
++        .unwrap();
++        let child: FlowValue = serde_json::from_value(json!({"modules": [
++            {"id": "loop", "value": {"type": "forloopflow", "iterator": {"type": "javascript", "expr": "flow_input.xs"}, "parallel": true, "modules": [
++                {"id": "item", "value": {"type": "script", "path": "f/mock/item",
++                    "input_transforms": {"value": {"type": "javascript", "expr": "flow_input.iter.value"}}
++                }}
++            ]}}
++        ]})).unwrap();
++        let defs = ProjectDefinitions {
++            flows: HashMap::from([("f/mock/child".to_string(), child)]),
++            fixtures: HashMap::from([
++                ("f/mock/read".to_string(), json!([1, 2])),
++                ("f/mock/item".to_string(), json!("fixture")),
++            ]),
++            ..ProjectDefinitions::default()
++        };
++        let result = execute_sequence(&defs, &flow.modules, FlowContext::new(json!({})))
++            .await
++            .unwrap();
++        assert_eq!(result, json!(["fixture", "fixture"]));
++    }
++
++    #[tokio::test]
++    async fn fanout_preserves_order_and_reports_missing_reference() {
++        let flow: FlowValue = serde_json::from_value(json!({"modules": [
++            {"id": "fanout", "value": {"type": "branchall", "parallel": true, "branches": [
++                {"modules": [{"id": "first", "value": {"type": "script", "path": "f/mock/first"}}]},
++                {"modules": [{"id": "second", "value": {"type": "script", "path": "f/mock/second"}}]}
++            ]}}
++        ]}))
++        .unwrap();
++        let mut defs = ProjectDefinitions {
++            fixtures: HashMap::from([
++                ("f/mock/first".to_string(), json!("first")),
++                ("f/mock/second".to_string(), json!("second")),
++            ]),
++            ..ProjectDefinitions::default()
++        };
++        let result = execute_sequence(&defs, &flow.modules, FlowContext::new(json!({})))
++            .await
++            .unwrap();
++        assert_eq!(result, json!(["first", "second"]));
++
++        defs.fixtures.remove("f/mock/second");
++        let error = execute_sequence(&defs, &flow.modules, FlowContext::new(json!({})))
++            .await
++            .unwrap_err();
++        assert_eq!(error.code, "missing_reference");
++        assert_eq!(error.step_path, ["fanout", "branch:1", "second"]);
++        assert_eq!(error.reference.as_deref(), Some("f/mock/second"));
++    }
++}
+diff --git a/backend/windmill-local/src/jobs.rs b/backend/windmill-local/src/jobs.rs
+new file mode 100644
+index 0000000..3b34c85
+--- /dev/null
++++ b/backend/windmill-local/src/jobs.rs
+@@ -0,0 +1,504 @@
++//! Job types and operations for local mode
++
++use chrono::{DateTime, Utc};
++use serde::{Deserialize, Serialize};
++use uuid::Uuid;
++
++use crate::db::LocalDb;
++use crate::error::{LocalError, Result};
++
++/// Job kind (mirrors windmill-common JobKind)
++#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
++#[serde(rename_all = "lowercase")]
++pub enum JobKind {
++    Script,
++    Preview,
++    Flow,
++    FlowPreview,
++    Dependencies,
++    FlowDependencies,
++    ScriptHub,
++    Identity,
++    Http,
++    Graphql,
++    Postgresql,
++    Noop,
++    AppDependencies,
++    DeploymentCallback,
++    SingleScriptFlow,
++    FlowScript,
++    FlowNode,
++    AppScript,
++}
++
++impl JobKind {
++    pub fn as_str(&self) -> &'static str {
++        match self {
++            JobKind::Script => "script",
++            JobKind::Preview => "preview",
++            JobKind::Flow => "flow",
++            JobKind::FlowPreview => "flowpreview",
++            JobKind::Dependencies => "dependencies",
++            JobKind::FlowDependencies => "flowdependencies",
++            JobKind::ScriptHub => "script_hub",
++            JobKind::Identity => "identity",
++            JobKind::Http => "http",
++            JobKind::Graphql => "graphql",
++            JobKind::Postgresql => "postgresql",
++            JobKind::Noop => "noop",
++            JobKind::AppDependencies => "appdependencies",
++            JobKind::DeploymentCallback => "deploymentcallback",
++            JobKind::SingleScriptFlow => "singlescriptflow",
++            JobKind::FlowScript => "flowscript",
++            JobKind::FlowNode => "flownode",
++            JobKind::AppScript => "appscript",
++        }
++    }
++}
++
++/// Script language
++#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
++#[serde(rename_all = "lowercase")]
++pub enum ScriptLang {
++    Python3,
++    Deno,
++    Go,
++    Bash,
++    Postgresql,
++    Nativets,
++    Bun,
++    Mysql,
++    Bigquery,
++    Snowflake,
++    Graphql,
++    Powershell,
++    Mssql,
++    Php,
++    Bunnative,
++    Rust,
++    Ansible,
++    Csharp,
++    Oracledb,
++    Nu,
++    Java,
++    Duckdb,
++}
++
++impl ScriptLang {
++    pub fn as_str(&self) -> &'static str {
++        match self {
++            ScriptLang::Python3 => "python3",
++            ScriptLang::Deno => "deno",
++            ScriptLang::Go => "go",
++            ScriptLang::Bash => "bash",
++            ScriptLang::Postgresql => "postgresql",
++            ScriptLang::Nativets => "nativets",
++            ScriptLang::Bun => "bun",
++            ScriptLang::Mysql => "mysql",
++            ScriptLang::Bigquery => "bigquery",
++            ScriptLang::Snowflake => "snowflake",
++            ScriptLang::Graphql => "graphql",
++            ScriptLang::Powershell => "powershell",
++            ScriptLang::Mssql => "mssql",
++            ScriptLang::Php => "php",
++            ScriptLang::Bunnative => "bunnative",
++            ScriptLang::Rust => "rust",
++            ScriptLang::Ansible => "ansible",
++            ScriptLang::Csharp => "csharp",
++            ScriptLang::Oracledb => "oracledb",
++            ScriptLang::Nu => "nu",
++            ScriptLang::Java => "java",
++            ScriptLang::Duckdb => "duckdb",
++        }
++    }
++
++    pub fn from_str(s: &str) -> Option<Self> {
++        match s {
++            "python3" => Some(ScriptLang::Python3),
++            "deno" => Some(ScriptLang::Deno),
++            "go" => Some(ScriptLang::Go),
++            "bash" => Some(ScriptLang::Bash),
++            "postgresql" => Some(ScriptLang::Postgresql),
++            "nativets" => Some(ScriptLang::Nativets),
++            "bun" => Some(ScriptLang::Bun),
++            "mysql" => Some(ScriptLang::Mysql),
++            "bigquery" => Some(ScriptLang::Bigquery),
++            "snowflake" => Some(ScriptLang::Snowflake),
++            "graphql" => Some(ScriptLang::Graphql),
++            "powershell" => Some(ScriptLang::Powershell),
++            "mssql" => Some(ScriptLang::Mssql),
++            "php" => Some(ScriptLang::Php),
++            "bunnative" => Some(ScriptLang::Bunnative),
++            "rust" => Some(ScriptLang::Rust),
++            "ansible" => Some(ScriptLang::Ansible),
++            "csharp" => Some(ScriptLang::Csharp),
++            "oracledb" => Some(ScriptLang::Oracledb),
++            "nu" => Some(ScriptLang::Nu),
++            "java" => Some(ScriptLang::Java),
++            "duckdb" => Some(ScriptLang::Duckdb),
++            _ => None,
++        }
++    }
++}
++
++/// Job status for completed jobs
++#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
++#[serde(rename_all = "lowercase")]
++pub enum JobStatus {
++    Success,
++    Failure,
++    Canceled,
++    Skipped,
++}
++
++impl JobStatus {
++    pub fn as_str(&self) -> &'static str {
++        match self {
++            JobStatus::Success => "success",
++            JobStatus::Failure => "failure",
++            JobStatus::Canceled => "canceled",
++            JobStatus::Skipped => "skipped",
++        }
++    }
++
++    pub fn from_str(s: &str) -> Option<Self> {
++        match s {
++            "success" => Some(JobStatus::Success),
++            "failure" => Some(JobStatus::Failure),
++            "canceled" => Some(JobStatus::Canceled),
++            "skipped" => Some(JobStatus::Skipped),
++            _ => None,
++        }
++    }
++}
++
++/// Preview job request (simplified from windmill-api Preview struct)
++#[derive(Debug, Clone, Serialize, Deserialize)]
++pub struct PreviewRequest {
++    pub content: String,
++    pub language: ScriptLang,
++    #[serde(default)]
++    pub args: serde_json::Value,
++    pub lock: Option<String>,
++    pub tag: Option<String>,
++}
++
++/// Flow preview request
++#[derive(Debug, Clone, Serialize, Deserialize)]
++pub struct FlowPreviewRequest {
++    pub value: serde_json::Value, // FlowValue as JSON
++    #[serde(default)]
++    pub args: serde_json::Value,
++    pub tag: Option<String>,
++    #[serde(default)]
++    pub project: Option<serde_json::Value>,
++}
++
++/// A queued job (combines v2_job and v2_job_queue)
++#[derive(Debug, Clone, Serialize, Deserialize)]
++pub struct QueuedJob {
++    pub id: Uuid,
++    pub workspace_id: String,
++    pub kind: JobKind,
++    pub script_lang: Option<ScriptLang>,
++    pub raw_code: Option<String>,
++    pub raw_lock: Option<String>,
++    pub raw_flow: Option<serde_json::Value>,
++    pub args: serde_json::Value,
++    pub tag: String,
++    pub created_at: DateTime<Utc>,
++    pub scheduled_for: DateTime<Utc>,
++    pub running: bool,
++    pub parent_job: Option<Uuid>,
++    pub root_job: Option<Uuid>,
++    pub flow_step_id: Option<String>,
++}
++
++/// A completed job
++#[derive(Debug, Clone, Serialize, Deserialize)]
++pub struct CompletedJob {
++    pub id: Uuid,
++    pub workspace_id: String,
++    pub status: JobStatus,
++    pub result: serde_json::Value,
++    pub started_at: Option<DateTime<Utc>>,
++    pub completed_at: DateTime<Utc>,
++    pub duration_ms: Option<i64>,
++}
++
++/// Push a preview job to the queue
++pub async fn push_preview(db: &LocalDb, req: PreviewRequest) -> Result<Uuid> {
++    let id = Uuid::new_v4();
++    let now = Utc::now().to_rfc3339();
++    let args_json = serde_json::to_string(&req.args)?;
++    let tag = req.tag.as_deref().unwrap_or("deno");
++
++    // Insert into v2_job
++    db.execute(
++        r#"
++        INSERT INTO v2_job (id, kind, script_lang, raw_code, raw_lock, args, tag, created_at)
++        VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)
++        "#,
++        libsql::params![
++            id.to_string(),
++            JobKind::Preview.as_str(),
++            req.language.as_str(),
++            req.content,
++            req.lock,
++            args_json,
++            tag,
++            now.clone(),
++        ],
++    )
++    .await?;
++
++    // Insert into v2_job_queue
++    db.execute(
++        r#"
++        INSERT INTO v2_job_queue (id, tag, created_at, scheduled_for, running)
++        VALUES (?1, ?2, ?3, ?4, 0)
++        "#,
++        libsql::params![id.to_string(), tag, now.clone(), now],
++    )
++    .await?;
++
++    // Insert into v2_job_runtime (for heartbeat tracking)
++    db.execute(
++        "INSERT INTO v2_job_runtime (id) VALUES (?1)",
++        libsql::params![id.to_string()],
++    )
++    .await?;
++
++    // Insert into job_perms (simplified)
++    db.execute(
++        "INSERT INTO job_perms (job_id) VALUES (?1)",
++        libsql::params![id.to_string()],
++    )
++    .await?;
++
++    tracing::info!("Pushed preview job: {}", id);
++    Ok(id)
++}
++
++/// Push a flow preview job to the queue
++pub async fn push_flow_preview(db: &LocalDb, req: FlowPreviewRequest) -> Result<Uuid> {
++    let id = Uuid::new_v4();
++    let now = Utc::now().to_rfc3339();
++    let args_json = serde_json::to_string(&req.args)?;
++    let mut flow = req.value;
++    if let Some(project) = req.project {
++        let definition = flow.as_object_mut().ok_or_else(|| {
++            LocalError::Execution("Expected an object for the flow definition".into())
++        })?;
++        definition.insert("_local_project".to_string(), project);
++    }
++    let flow_json = serde_json::to_string(&flow)?;
++    let tag = req.tag.as_deref().unwrap_or("flow");
++
++    // Insert into v2_job
++    db.execute(
++        r#"
++        INSERT INTO v2_job (id, kind, raw_flow, args, tag, created_at)
++        VALUES (?1, ?2, ?3, ?4, ?5, ?6)
++        "#,
++        libsql::params![
++            id.to_string(),
++            JobKind::FlowPreview.as_str(),
++            flow_json,
++            args_json,
++            tag,
++            now.clone(),
++        ],
++    )
++    .await?;
++
++    // Insert into v2_job_queue
++    db.execute(
++        r#"
++        INSERT INTO v2_job_queue (id, tag, created_at, scheduled_for, running)
++        VALUES (?1, ?2, ?3, ?4, 0)
++        "#,
++        libsql::params![id.to_string(), tag, now.clone(), now],
++    )
++    .await?;
++
++    // Insert into v2_job_runtime
++    db.execute(
++        "INSERT INTO v2_job_runtime (id) VALUES (?1)",
++        libsql::params![id.to_string()],
++    )
++    .await?;
++
++    // Insert into job_perms
++    db.execute(
++        "INSERT INTO job_perms (job_id) VALUES (?1)",
++        libsql::params![id.to_string()],
++    )
++    .await?;
++
++    // Insert initial flow status
++    db.execute(
++        "INSERT INTO v2_job_status (id, flow_status) VALUES (?1, '{}')",
++        libsql::params![id.to_string()],
++    )
++    .await?;
++
++    tracing::info!("Pushed flow preview job: {}", id);
++    Ok(id)
++}
++
++/// Get a completed job result (for polling)
++pub async fn get_completed_job(db: &LocalDb, id: Uuid) -> Result<Option<CompletedJob>> {
++    let mut rows = db
++        .query(
++            r#"
++            SELECT id, workspace_id, status, result, started_at, completed_at, duration_ms
++            FROM v2_job_completed
++            WHERE id = ?1
++            "#,
++            libsql::params![id.to_string()],
++        )
++        .await?;
++
++    if let Some(row) = rows.next().await? {
++        let status_str: String = row.get(2)?;
++        let status = JobStatus::from_str(&status_str)
++            .ok_or_else(|| LocalError::InvalidJobState(status_str))?;
++
++        let result_str: Option<String> = row.get(3)?;
++        let result: serde_json::Value = result_str
++            .map(|s| serde_json::from_str(&s))
++            .transpose()?
++            .unwrap_or(serde_json::Value::Null);
++
++        let started_at_str: Option<String> = row.get(4)?;
++        let started_at = started_at_str
++            .map(|s| DateTime::parse_from_rfc3339(&s).map(|dt| dt.with_timezone(&Utc)))
++            .transpose()
++            .ok()
++            .flatten();
++
++        let completed_at_str: String = row.get(5)?;
++        let completed_at = DateTime::parse_from_rfc3339(&completed_at_str)
++            .map(|dt| dt.with_timezone(&Utc))
++            .unwrap_or_else(|_| Utc::now());
++
++        let duration_ms: Option<i64> = row.get(6)?;
++
++        Ok(Some(CompletedJob {
++            id,
++            workspace_id: row.get(1)?,
++            status,
++            result,
++            started_at,
++            completed_at,
++            duration_ms,
++        }))
++    } else {
++        Ok(None)
++    }
++}
++
++/// Mark a job as completed with result
++pub async fn complete_job(
++    db: &LocalDb,
++    id: Uuid,
++    status: JobStatus,
++    result: serde_json::Value,
++    started_at: DateTime<Utc>,
++) -> Result<()> {
++    let now = Utc::now();
++    let duration_ms = (now - started_at).num_milliseconds();
++    let result_json = serde_json::to_string(&result)?;
++
++    db.execute(
++        r#"
++        INSERT INTO v2_job_completed (id, workspace_id, status, result, started_at, completed_at, duration_ms)
++        SELECT ?1, workspace_id, ?2, ?3, ?4, ?5, ?6
++        FROM v2_job WHERE id = ?1
++        "#,
++        libsql::params![
++            id.to_string(),
++            status.as_str(),
++            result_json,
++            started_at.to_rfc3339(),
++            now.to_rfc3339(),
++            duration_ms,
++        ],
++    )
++    .await?;
++
++    // Remove from queue
++    db.execute(
++        "DELETE FROM v2_job_queue WHERE id = ?1",
++        libsql::params![id.to_string()],
++    )
++    .await?;
++
++    tracing::info!("Completed job {}: {:?}", id, status);
++    Ok(())
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[tokio::test]
++    async fn test_push_preview() {
++        let db = LocalDb::in_memory().await.unwrap();
++
++        let req = PreviewRequest {
++            content: "export function main() { return 42; }".to_string(),
++            language: ScriptLang::Deno,
++            args: serde_json::json!({}),
++            lock: None,
++            tag: None,
++        };
++
++        let id = push_preview(&db, req).await.unwrap();
++
++        // Verify job exists in queue
++        let mut rows = db
++            .query(
++                "SELECT running FROM v2_job_queue WHERE id = ?1",
++                libsql::params![id.to_string()],
++            )
++            .await
++            .unwrap();
++
++        let row = rows.next().await.unwrap().unwrap();
++        let running: i64 = row.get(0).unwrap();
++        assert_eq!(running, 0);
++    }
++
++    #[tokio::test]
++    async fn test_complete_job() {
++        let db = LocalDb::in_memory().await.unwrap();
++
++        let req = PreviewRequest {
++            content: "export function main() { return 42; }".to_string(),
++            language: ScriptLang::Deno,
++            args: serde_json::json!({}),
++            lock: None,
++            tag: None,
++        };
++
++        let id = push_preview(&db, req).await.unwrap();
++        let started_at = Utc::now();
++
++        complete_job(
++            &db,
++            id,
++            JobStatus::Success,
++            serde_json::json!(42),
++            started_at,
++        )
++        .await
++        .unwrap();
++
++        // Verify job is in completed
++        let completed = get_completed_job(&db, id).await.unwrap().unwrap();
++        assert_eq!(completed.status, JobStatus::Success);
++        assert_eq!(completed.result, serde_json::json!(42));
++    }
++}
+diff --git a/backend/windmill-local/src/lib.rs b/backend/windmill-local/src/lib.rs
+new file mode 100644
+index 0000000..6caa456
+--- /dev/null
++++ b/backend/windmill-local/src/lib.rs
+@@ -0,0 +1,31 @@
++//! Windmill Local Mode
++//!
++//! This crate provides a minimal local mode for Windmill using libSQL (SQLite/Turso)
++//! instead of PostgreSQL. The goal is to support preview execution end-to-end
++//! with a lightweight, embedded database.
++//!
++//! ## Scope
++//! - Script preview execution
++//! - Flow preview execution
++//! - In-memory or file-based SQLite storage
++//! - Remote Turso database support for multi-writer scenarios
++//!
++//! ## Non-goals (for this experiment)
++//! - Full feature parity with PostgreSQL mode
++//! - Multi-worker support (single embedded worker)
++//! - Persistence of scripts/flows (only jobs)
++
++pub mod db;
++pub mod error;
++pub mod executor;
++pub mod flow_executor;
++pub mod jobs;
++pub mod queue;
++pub mod schema;
++pub mod server;
++pub mod worker;
++
++pub use db::LocalDb;
++pub use error::LocalError;
++pub use server::LocalServer;
++pub use worker::Worker;
+diff --git a/backend/windmill-local/src/queue.rs b/backend/windmill-local/src/queue.rs
+new file mode 100644
+index 0000000..99d51c6
+--- /dev/null
++++ b/backend/windmill-local/src/queue.rs
+@@ -0,0 +1,294 @@
++//! Queue operations for local mode
++//!
++//! Since local mode uses a single worker, we don't need the complex
++//! `FOR UPDATE SKIP LOCKED` mechanism. Instead, we use simple atomic
++//! operations with the database lock.
++
++use chrono::{DateTime, Utc};
++use uuid::Uuid;
++
++use crate::db::LocalDb;
++use crate::error::{LocalError, Result};
++use crate::jobs::{JobKind, QueuedJob, ScriptLang};
++
++/// Pull the next job from the queue
++///
++/// This is simplified from the PostgreSQL version since we have a single worker
++/// and use the connection mutex for coordination.
++pub async fn pull_job(db: &LocalDb) -> Result<Option<QueuedJob>> {
++    let now = Utc::now().to_rfc3339();
++
++    // Get the next job (ordered by priority, then scheduled_for)
++    // We use a transaction-like approach: SELECT then UPDATE
++    let mut rows = db
++        .query(
++            r#"
++            SELECT q.id, j.workspace_id, j.kind, j.script_lang, j.raw_code, j.raw_lock,
++                   j.raw_flow, j.args, q.tag, j.created_at, q.scheduled_for,
++                   j.parent_job, j.root_job, j.flow_step_id
++            FROM v2_job_queue q
++            JOIN v2_job j ON q.id = j.id
++            WHERE q.running = 0 AND q.scheduled_for <= ?1
++            ORDER BY q.priority DESC, q.scheduled_for ASC
++            LIMIT 1
++            "#,
++            libsql::params![now],
++        )
++        .await?;
++
++    let Some(row) = rows.next().await? else {
++        return Ok(None);
++    };
++
++    let id_str: String = row.get(0)?;
++    let id = Uuid::parse_str(&id_str).map_err(|e| LocalError::InvalidJobState(e.to_string()))?;
++
++    // Mark as running
++    let started_at = Utc::now().to_rfc3339();
++    db.execute(
++        "UPDATE v2_job_queue SET running = 1, started_at = ?2 WHERE id = ?1",
++        libsql::params![id_str.clone(), started_at],
++    )
++    .await?;
++
++    // Parse the job fields
++    let kind_str: String = row.get(2)?;
++    let kind = match kind_str.as_str() {
++        "preview" => JobKind::Preview,
++        "flowpreview" => JobKind::FlowPreview,
++        "script" => JobKind::Script,
++        "flow" => JobKind::Flow,
++        "flowscript" => JobKind::FlowScript,
++        "flownode" => JobKind::FlowNode,
++        _ => JobKind::Preview, // Default
++    };
++
++    let lang_str: Option<String> = row.get(3)?;
++    let script_lang = lang_str.and_then(|s| ScriptLang::from_str(&s));
++
++    let raw_code: Option<String> = row.get(4)?;
++    let raw_lock: Option<String> = row.get(5)?;
++
++    let raw_flow_str: Option<String> = row.get(6)?;
++    let raw_flow = raw_flow_str.map(|s| serde_json::from_str(&s)).transpose()?;
++
++    let args_str: Option<String> = row.get(7)?;
++    let args: serde_json::Value = args_str
++        .map(|s| serde_json::from_str(&s))
++        .transpose()?
++        .unwrap_or(serde_json::Value::Object(serde_json::Map::new()));
++
++    let tag: String = row.get(8)?;
++
++    let created_at_str: String = row.get(9)?;
++    let created_at = DateTime::parse_from_rfc3339(&created_at_str)
++        .map(|dt| dt.with_timezone(&Utc))
++        .unwrap_or_else(|_| Utc::now());
++
++    let scheduled_for_str: String = row.get(10)?;
++    let scheduled_for = DateTime::parse_from_rfc3339(&scheduled_for_str)
++        .map(|dt| dt.with_timezone(&Utc))
++        .unwrap_or_else(|_| Utc::now());
++
++    let parent_job_str: Option<String> = row.get(11)?;
++    let parent_job = parent_job_str.and_then(|s| Uuid::parse_str(&s).ok());
++
++    let root_job_str: Option<String> = row.get(12)?;
++    let root_job = root_job_str.and_then(|s| Uuid::parse_str(&s).ok());
++
++    let flow_step_id: Option<String> = row.get(13)?;
++
++    Ok(Some(QueuedJob {
++        id,
++        workspace_id: row.get(1)?,
++        kind,
++        script_lang,
++        raw_code,
++        raw_lock,
++        raw_flow,
++        args,
++        tag,
++        created_at,
++        scheduled_for,
++        running: true,
++        parent_job,
++        root_job,
++        flow_step_id,
++    }))
++}
++
++/// Get queue statistics
++pub async fn queue_stats(db: &LocalDb) -> Result<QueueStats> {
++    let mut rows = db
++        .query(
++            r#"
++            SELECT
++                COUNT(*) as total,
++                SUM(CASE WHEN running = 1 THEN 1 ELSE 0 END) as running,
++                SUM(CASE WHEN running = 0 THEN 1 ELSE 0 END) as pending
++            FROM v2_job_queue
++            "#,
++            (),
++        )
++        .await?;
++
++    let row = rows.next().await?.ok_or(LocalError::QueueEmpty)?;
++
++    Ok(QueueStats {
++        total: row.get::<i64>(0)? as u64,
++        running: row.get::<i64>(1).unwrap_or(0) as u64,
++        pending: row.get::<i64>(2).unwrap_or(0) as u64,
++    })
++}
++
++#[derive(Debug, Clone)]
++pub struct QueueStats {
++    pub total: u64,
++    pub running: u64,
++    pub pending: u64,
++}
++
++/// Update job heartbeat (ping)
++pub async fn ping_job(db: &LocalDb, id: Uuid) -> Result<()> {
++    let now = Utc::now().to_rfc3339();
++    db.execute(
++        "UPDATE v2_job_runtime SET ping = ?2 WHERE id = ?1",
++        libsql::params![id.to_string(), now],
++    )
++    .await?;
++    Ok(())
++}
++
++/// Update flow status for a running flow job
++pub async fn update_flow_status(
++    db: &LocalDb,
++    id: Uuid,
++    flow_status: &serde_json::Value,
++) -> Result<()> {
++    let status_json = serde_json::to_string(flow_status)?;
++    db.execute(
++        "UPDATE v2_job_status SET flow_status = ?2 WHERE id = ?1",
++        libsql::params![id.to_string(), status_json],
++    )
++    .await?;
++    Ok(())
++}
++
++/// Push a child job for flow execution
++pub async fn push_flow_child_job(
++    db: &LocalDb,
++    parent_id: Uuid,
++    root_id: Uuid,
++    step_id: &str,
++    kind: JobKind,
++    script_lang: Option<ScriptLang>,
++    raw_code: Option<&str>,
++    args: &serde_json::Value,
++) -> Result<Uuid> {
++    let id = Uuid::new_v4();
++    let now = Utc::now().to_rfc3339();
++    let args_json = serde_json::to_string(args)?;
++
++    // Insert into v2_job
++    db.execute(
++        r#"
++        INSERT INTO v2_job (id, kind, script_lang, raw_code, args, parent_job, root_job, flow_step_id, created_at)
++        VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
++        "#,
++        libsql::params![
++            id.to_string(),
++            kind.as_str(),
++            script_lang.map(|l| l.as_str()),
++            raw_code,
++            args_json,
++            parent_id.to_string(),
++            root_id.to_string(),
++            step_id,
++            now.clone(),
++        ],
++    )
++    .await?;
++
++    // Insert into v2_job_queue
++    db.execute(
++        r#"
++        INSERT INTO v2_job_queue (id, tag, created_at, scheduled_for, running)
++        VALUES (?1, 'flow', ?2, ?3, 0)
++        "#,
++        libsql::params![id.to_string(), now.clone(), now],
++    )
++    .await?;
++
++    // Insert into v2_job_runtime
++    db.execute(
++        "INSERT INTO v2_job_runtime (id) VALUES (?1)",
++        libsql::params![id.to_string()],
++    )
++    .await?;
++
++    Ok(id)
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::jobs::{push_preview, PreviewRequest};
++
++    #[tokio::test]
++    async fn test_pull_job() {
++        let db = LocalDb::in_memory().await.unwrap();
++
++        // Push a job
++        let req = PreviewRequest {
++            content: "export function main() { return 42; }".to_string(),
++            language: ScriptLang::Deno,
++            args: serde_json::json!({}),
++            lock: None,
++            tag: None,
++        };
++        let pushed_id = push_preview(&db, req).await.unwrap();
++
++        // Pull it
++        let job = pull_job(&db).await.unwrap().unwrap();
++        assert_eq!(job.id, pushed_id);
++        assert!(job.running);
++        assert_eq!(job.kind, JobKind::Preview);
++
++        // Queue should now be empty (job is running)
++        let job2 = pull_job(&db).await.unwrap();
++        assert!(job2.is_none());
++    }
++
++    #[tokio::test]
++    async fn test_queue_stats() {
++        let db = LocalDb::in_memory().await.unwrap();
++
++        // Initially empty
++        let stats = queue_stats(&db).await.unwrap();
++        assert_eq!(stats.total, 0);
++
++        // Push two jobs
++        let req = PreviewRequest {
++            content: "test".to_string(),
++            language: ScriptLang::Deno,
++            args: serde_json::json!({}),
++            lock: None,
++            tag: None,
++        };
++        push_preview(&db, req.clone()).await.unwrap();
++        push_preview(&db, req).await.unwrap();
++
++        let stats = queue_stats(&db).await.unwrap();
++        assert_eq!(stats.total, 2);
++        assert_eq!(stats.pending, 2);
++        assert_eq!(stats.running, 0);
++
++        // Pull one
++        pull_job(&db).await.unwrap();
++
++        let stats = queue_stats(&db).await.unwrap();
++        assert_eq!(stats.total, 2);
++        assert_eq!(stats.pending, 1);
++        assert_eq!(stats.running, 1);
++    }
++}
+diff --git a/backend/windmill-local/src/schema.rs b/backend/windmill-local/src/schema.rs
+new file mode 100644
+index 0000000..8d2a61c
+--- /dev/null
++++ b/backend/windmill-local/src/schema.rs
+@@ -0,0 +1,218 @@
++//! SQLite schema for local mode
++//!
++//! This is a minimal schema supporting preview job execution.
++//! Key differences from PostgreSQL:
++//! - ENUMs are TEXT with CHECK constraints
++//! - JSONB is JSON (stored as TEXT in SQLite)
++//! - Arrays are JSON arrays
++//! - No FOR UPDATE SKIP LOCKED (single worker, in-process coordination)
++
++/// SQL to create the minimal schema for local mode preview execution
++pub const SCHEMA: &str = r#"
++-- Job kinds (equivalent to PostgreSQL ENUM)
++-- Values: script, preview, flow, flowpreview, dependencies, flowdependencies,
++--         script_hub, identity, http, graphql, postgresql, noop, appdependencies,
++--         deploymentcallback, singlescriptflow, flowscript, flownode, appscript
++
++-- Job status (equivalent to PostgreSQL ENUM)
++-- Values: success, failure, canceled, skipped
++
++-- Script languages (equivalent to PostgreSQL ENUM)
++-- Values: python3, deno, go, bash, postgresql, nativets, bun, mysql, bigquery,
++--         snowflake, graphql, powershell, mssql, php, bunnative, rust, ansible,
++--         csharp, oracledb, nu, java, duckdb
++
++-- Main job table (minimal for preview)
++CREATE TABLE IF NOT EXISTS v2_job (
++    id TEXT PRIMARY KEY,  -- UUID as TEXT
++    workspace_id TEXT NOT NULL DEFAULT 'local',
++
++    -- Raw code for preview jobs
++    raw_code TEXT,
++    raw_lock TEXT,
++    raw_flow TEXT,  -- JSON for flow definitions
++
++    -- Job metadata
++    tag TEXT DEFAULT 'deno',
++    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
++    created_by TEXT NOT NULL DEFAULT 'local_user',
++
++    -- Permission context (simplified for local mode)
++    permissioned_as TEXT NOT NULL DEFAULT 'u/local_user',
++    permissioned_as_email TEXT DEFAULT 'local@windmill.local',
++
++    -- Job type info
++    kind TEXT NOT NULL DEFAULT 'preview' CHECK (kind IN (
++        'script', 'preview', 'flow', 'flowpreview', 'dependencies',
++        'flowdependencies', 'script_hub', 'identity', 'http', 'graphql',
++        'postgresql', 'noop', 'appdependencies', 'deploymentcallback',
++        'singlescriptflow', 'flowscript', 'flownode', 'appscript'
++    )),
++
++    -- Script execution details
++    script_lang TEXT CHECK (script_lang IN (
++        'python3', 'deno', 'go', 'bash', 'postgresql', 'nativets', 'bun',
++        'mysql', 'bigquery', 'snowflake', 'graphql', 'powershell', 'mssql',
++        'php', 'bunnative', 'rust', 'ansible', 'csharp', 'oracledb', 'nu',
++        'java', 'duckdb'
++    )),
++
++    -- Flow execution details
++    parent_job TEXT,  -- UUID reference
++    root_job TEXT,    -- UUID reference
++    flow_step INTEGER,
++    flow_step_id TEXT,
++    flow_innermost_root_job TEXT,
++
++    -- Execution settings
++    timeout INTEGER,
++    priority INTEGER DEFAULT 0,
++    same_worker INTEGER DEFAULT 0,  -- BOOLEAN as INTEGER
++    visible_to_owner INTEGER DEFAULT 1,
++
++    -- Arguments (JSON)
++    args TEXT,  -- JSON object
++
++    -- Pre-run error if validation failed
++    pre_run_error TEXT
++);
++
++-- Job queue table
++CREATE TABLE IF NOT EXISTS v2_job_queue (
++    id TEXT PRIMARY KEY,  -- UUID, references v2_job.id
++    workspace_id TEXT NOT NULL DEFAULT 'local',
++
++    -- Timestamps
++    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
++    started_at TEXT,
++    scheduled_for TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
++
++    -- Queue state
++    running INTEGER NOT NULL DEFAULT 0,  -- BOOLEAN
++    canceled_by TEXT,
++    canceled_reason TEXT,
++
++    -- Suspend state (for approval flows)
++    suspend INTEGER DEFAULT 0,
++    suspend_until TEXT,
++
++    -- Execution settings
++    tag TEXT DEFAULT 'deno',
++    priority INTEGER DEFAULT 0,
++    worker TEXT,
++
++    FOREIGN KEY (id) REFERENCES v2_job(id)
++);
++
++-- Index for queue ordering (simulates queue_sort_v2)
++CREATE INDEX IF NOT EXISTS idx_queue_sort ON v2_job_queue (
++    priority DESC, scheduled_for ASC, tag
++) WHERE running = 0;
++
++-- Job runtime tracking (heartbeat/ping)
++CREATE TABLE IF NOT EXISTS v2_job_runtime (
++    id TEXT PRIMARY KEY,  -- UUID, references v2_job.id
++    ping TEXT,  -- Timestamp
++    memory_peak INTEGER,
++
++    FOREIGN KEY (id) REFERENCES v2_job(id)
++);
++
++-- Completed jobs with results
++CREATE TABLE IF NOT EXISTS v2_job_completed (
++    id TEXT PRIMARY KEY,  -- UUID, references v2_job.id
++    workspace_id TEXT NOT NULL DEFAULT 'local',
++
++    -- Timing
++    started_at TEXT,
++    completed_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
++    duration_ms INTEGER,
++
++    -- Result
++    result TEXT,  -- JSON
++    result_columns TEXT,  -- JSON array of column names
++
++    -- Status
++    status TEXT NOT NULL DEFAULT 'success' CHECK (status IN (
++        'success', 'failure', 'canceled', 'skipped'
++    )),
++
++    -- Cancellation details
++    canceled_by TEXT,
++    canceled_reason TEXT,
++
++    -- Flow status (for flow jobs)
++    flow_status TEXT,  -- JSON
++
++    -- Execution details
++    memory_peak INTEGER,
++    worker TEXT,
++    deleted INTEGER DEFAULT 0,  -- BOOLEAN
++
++    FOREIGN KEY (id) REFERENCES v2_job(id)
++);
++
++-- Index for completed job lookup by workspace and time
++CREATE INDEX IF NOT EXISTS idx_completed_workspace_time ON v2_job_completed (
++    workspace_id, completed_at DESC
++);
++
++-- Flow status tracking (separate from completed to allow updates during execution)
++CREATE TABLE IF NOT EXISTS v2_job_status (
++    id TEXT PRIMARY KEY,  -- UUID, references v2_job.id
++    flow_status TEXT,  -- JSON object tracking flow module execution
++    flow_leaf_jobs TEXT,  -- JSON object
++    workflow_as_code_status TEXT,  -- JSON object
++
++    FOREIGN KEY (id) REFERENCES v2_job(id)
++);
++
++-- Simplified job permissions (for local mode, mostly unused)
++CREATE TABLE IF NOT EXISTS job_perms (
++    job_id TEXT PRIMARY KEY,
++    email TEXT DEFAULT 'local@windmill.local',
++    username TEXT DEFAULT 'local_user',
++    is_admin INTEGER DEFAULT 1,  -- BOOLEAN
++    is_operator INTEGER DEFAULT 0,  -- BOOLEAN
++    workspace_id TEXT DEFAULT 'local',
++    groups TEXT,  -- JSON array
++    folders TEXT,  -- JSON array of objects
++
++    FOREIGN KEY (job_id) REFERENCES v2_job(id)
++);
++
++-- Simple audit log (optional for local mode)
++CREATE TABLE IF NOT EXISTS audit (
++    id INTEGER PRIMARY KEY AUTOINCREMENT,
++    workspace_id TEXT DEFAULT 'local',
++    timestamp TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
++    username TEXT DEFAULT 'local_user',
++    operation TEXT NOT NULL,
++    action_kind TEXT CHECK (action_kind IN ('create', 'update', 'delete', 'execute')),
++    resource TEXT,
++    parameters TEXT  -- JSON
++);
++
++-- Job logs storage
++CREATE TABLE IF NOT EXISTS job_logs (
++    job_id TEXT PRIMARY KEY,
++    workspace_id TEXT DEFAULT 'local',
++    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
++    logs TEXT,
++    log_offset INTEGER DEFAULT 0,
++
++    FOREIGN KEY (job_id) REFERENCES v2_job(id)
++);
++"#;
++
++/// SQL to drop all tables (for testing/reset)
++pub const DROP_SCHEMA: &str = r#"
++DROP TABLE IF EXISTS job_logs;
++DROP TABLE IF EXISTS audit;
++DROP TABLE IF EXISTS job_perms;
++DROP TABLE IF EXISTS v2_job_status;
++DROP TABLE IF EXISTS v2_job_completed;
++DROP TABLE IF EXISTS v2_job_runtime;
++DROP TABLE IF EXISTS v2_job_queue;
++DROP TABLE IF EXISTS v2_job;
++"#;
+diff --git a/backend/windmill-local/src/server.rs b/backend/windmill-local/src/server.rs
+new file mode 100644
+index 0000000..ed3b73a
+--- /dev/null
++++ b/backend/windmill-local/src/server.rs
+@@ -0,0 +1,419 @@
++//! HTTP server for local mode
++//!
++//! Provides a minimal API compatible with Windmill's preview endpoints.
++
++use std::net::SocketAddr;
++use std::sync::Arc;
++use std::time::Duration;
++
++use axum::{
++    extract::{Path, State},
++    http::StatusCode,
++    response::IntoResponse,
++    routing::{get, post},
++    Json, Router,
++};
++use serde::{Deserialize, Serialize};
++use tokio::sync::watch;
++use tower_http::cors::{Any, CorsLayer};
++use tower_http::trace::TraceLayer;
++use uuid::Uuid;
++
++use crate::db::LocalDb;
++use crate::error::Result;
++use crate::jobs::{
++    get_completed_job, push_flow_preview, push_preview, FlowPreviewRequest, JobStatus,
++    PreviewRequest, ScriptLang,
++};
++use crate::worker::Worker;
++
++/// Application state shared across handlers
++pub struct AppState {
++    pub db: Arc<LocalDb>,
++}
++
++/// Local server that runs the API and embedded worker
++pub struct LocalServer {
++    db: Arc<LocalDb>,
++    addr: SocketAddr,
++}
++
++impl LocalServer {
++    /// Create a new local server
++    pub async fn new(addr: SocketAddr) -> Result<Self> {
++        let db = Arc::new(LocalDb::in_memory().await?);
++        Ok(Self { db, addr })
++    }
++
++    /// Create a local server with a file-based database
++    pub async fn with_file(addr: SocketAddr, db_path: &str) -> Result<Self> {
++        let db = Arc::new(LocalDb::file(db_path).await?);
++        Ok(Self { db, addr })
++    }
++
++    /// Create a local server connected to a remote Turso database
++    #[cfg(feature = "turso")]
++    pub async fn with_turso(addr: SocketAddr, url: &str, auth_token: &str) -> Result<Self> {
++        let db = Arc::new(LocalDb::turso_remote(url, auth_token).await?);
++        Ok(Self { db, addr })
++    }
++
++    /// Run the server
++    pub async fn run(self) -> Result<()> {
++        let (shutdown_tx, shutdown_rx) = watch::channel(false);
++
++        // Start the embedded worker
++        let worker_db = self.db.clone();
++        let worker_handle = tokio::spawn(async move {
++            let mut worker = Worker::new(worker_db, shutdown_rx);
++            if let Err(e) = worker.run().await {
++                tracing::error!("Worker error: {}", e);
++            }
++        });
++
++        // Build the router
++        let state = Arc::new(AppState { db: self.db });
++        let app = create_router(state);
++
++        // Run the server
++        tracing::info!("Local server listening on {}", self.addr);
++        let listener = tokio::net::TcpListener::bind(self.addr).await.unwrap();
++
++        // Handle graceful shutdown
++        let shutdown_signal = async move {
++            tokio::signal::ctrl_c()
++                .await
++                .expect("Failed to install CTRL+C signal handler");
++            tracing::info!("Shutdown signal received");
++            shutdown_tx.send(true).ok();
++        };
++
++        axum::serve(listener, app)
++            .with_graceful_shutdown(shutdown_signal)
++            .await
++            .unwrap();
++
++        // Wait for worker to finish
++        worker_handle.await.ok();
++
++        Ok(())
++    }
++}
++
++/// Create the API router
++fn create_router(state: Arc<AppState>) -> Router {
++    let cors = CorsLayer::new()
++        .allow_origin(Any)
++        .allow_methods(Any)
++        .allow_headers(Any);
++
++    Router::new()
++        // Health check
++        .route("/health", get(health_check))
++        // Preview endpoints (mimics windmill-api)
++        .route("/api/w/:workspace/jobs/run/preview", post(run_preview))
++        .route(
++            "/api/w/:workspace/jobs/run_wait_result/preview",
++            post(run_wait_result_preview),
++        )
++        .route(
++            "/api/w/:workspace/jobs/run/preview_flow",
++            post(run_preview_flow),
++        )
++        .route(
++            "/api/w/:workspace/jobs/run_wait_result/preview_flow",
++            post(run_wait_result_preview_flow),
++        )
++        // Get job result
++        .route(
++            "/api/w/:workspace/jobs_u/completed/get_result/:job_id",
++            get(get_job_result),
++        )
++        .layer(TraceLayer::new_for_http())
++        .layer(cors)
++        .with_state(state)
++}
++
++// === Request/Response Types ===
++
++#[derive(Debug, Deserialize)]
++struct PreviewPayload {
++    content: String,
++    language: String,
++    #[serde(default)]
++    args: serde_json::Value,
++    lock: Option<String>,
++    tag: Option<String>,
++}
++
++#[derive(Debug, Deserialize)]
++struct FlowPreviewPayload {
++    value: serde_json::Value,
++    #[serde(default)]
++    args: serde_json::Value,
++    tag: Option<String>,
++}
++
++#[derive(Debug, Serialize)]
++struct JobCreatedResponse {
++    job_id: String,
++}
++
++#[derive(Debug, Serialize)]
++struct ErrorResponse {
++    error: String,
++}
++
++// === Handlers ===
++
++async fn health_check() -> &'static str {
++    "OK"
++}
++
++/// Run a preview job (async - returns job ID)
++async fn run_preview(
++    State(state): State<Arc<AppState>>,
++    Path(_workspace): Path<String>,
++    Json(payload): Json<PreviewPayload>,
++) -> impl IntoResponse {
++    let lang = match ScriptLang::from_str(&payload.language) {
++        Some(l) => l,
++        None => {
++            return (
++                StatusCode::BAD_REQUEST,
++                Json(ErrorResponse { error: format!("Unknown language: {}", payload.language) }),
++            )
++                .into_response();
++        }
++    };
++
++    let req = PreviewRequest {
++        content: payload.content,
++        language: lang,
++        args: payload.args,
++        lock: payload.lock,
++        tag: payload.tag,
++    };
++
++    match push_preview(&state.db, req).await {
++        Ok(job_id) => (
++            StatusCode::CREATED,
++            Json(JobCreatedResponse { job_id: job_id.to_string() }),
++        )
++            .into_response(),
++        Err(e) => (
++            StatusCode::INTERNAL_SERVER_ERROR,
++            Json(ErrorResponse { error: e.to_string() }),
++        )
++            .into_response(),
++    }
++}
++
++/// Run a preview job and wait for result
++async fn run_wait_result_preview(
++    State(state): State<Arc<AppState>>,
++    Path(_workspace): Path<String>,
++    Json(payload): Json<PreviewPayload>,
++) -> impl IntoResponse {
++    let lang = match ScriptLang::from_str(&payload.language) {
++        Some(l) => l,
++        None => {
++            return (
++                StatusCode::BAD_REQUEST,
++                Json(
++                    serde_json::json!({"error": format!("Unknown language: {}", payload.language)}),
++                ),
++            )
++                .into_response();
++        }
++    };
++
++    let req = PreviewRequest {
++        content: payload.content,
++        language: lang,
++        args: payload.args,
++        lock: payload.lock,
++        tag: payload.tag,
++    };
++
++    let job_id = match push_preview(&state.db, req).await {
++        Ok(id) => id,
++        Err(e) => {
++            return (
++                StatusCode::INTERNAL_SERVER_ERROR,
++                Json(serde_json::json!({"error": e.to_string()})),
++            )
++                .into_response();
++        }
++    };
++
++    // Poll for result with timeout
++    wait_for_result(&state.db, job_id, Duration::from_secs(60)).await
++}
++
++/// Run a flow preview job (async - returns job ID)
++async fn run_preview_flow(
++    State(state): State<Arc<AppState>>,
++    Path(_workspace): Path<String>,
++    Json(payload): Json<FlowPreviewPayload>,
++) -> impl IntoResponse {
++    let req = FlowPreviewRequest {
++        value: payload.value,
++        args: payload.args,
++        tag: payload.tag,
++        project: None,
++    };
++
++    match push_flow_preview(&state.db, req).await {
++        Ok(job_id) => (
++            StatusCode::CREATED,
++            Json(JobCreatedResponse { job_id: job_id.to_string() }),
++        )
++            .into_response(),
++        Err(e) => (
++            StatusCode::INTERNAL_SERVER_ERROR,
++            Json(ErrorResponse { error: e.to_string() }),
++        )
++            .into_response(),
++    }
++}
++
++/// Run a flow preview job and wait for result
++async fn run_wait_result_preview_flow(
++    State(state): State<Arc<AppState>>,
++    Path(_workspace): Path<String>,
++    Json(payload): Json<FlowPreviewPayload>,
++) -> impl IntoResponse {
++    let req = FlowPreviewRequest {
++        value: payload.value,
++        args: payload.args,
++        tag: payload.tag,
++        project: None,
++    };
++
++    let job_id = match push_flow_preview(&state.db, req).await {
++        Ok(id) => id,
++        Err(e) => {
++            return (
++                StatusCode::INTERNAL_SERVER_ERROR,
++                Json(serde_json::json!({"error": e.to_string()})),
++            )
++                .into_response();
++        }
++    };
++
++    // Poll for result with timeout
++    wait_for_result(&state.db, job_id, Duration::from_secs(120)).await
++}
++
++/// Get the result of a completed job
++async fn get_job_result(
++    State(state): State<Arc<AppState>>,
++    Path((_workspace, job_id)): Path<(String, String)>,
++) -> impl IntoResponse {
++    let job_id = match Uuid::parse_str(&job_id) {
++        Ok(id) => id,
++        Err(_) => {
++            return (
++                StatusCode::BAD_REQUEST,
++                Json(serde_json::json!({"error": "Invalid job ID"})),
++            )
++                .into_response();
++        }
++    };
++
++    match get_completed_job(&state.db, job_id).await {
++        Ok(Some(job)) => {
++            if job.status == JobStatus::Success {
++                (StatusCode::OK, Json(job.result)).into_response()
++            } else {
++                (StatusCode::INTERNAL_SERVER_ERROR, Json(job.result)).into_response()
++            }
++        }
++        Ok(None) => (
++            StatusCode::NOT_FOUND,
++            Json(serde_json::json!({"error": "Job not found or not completed"})),
++        )
++            .into_response(),
++        Err(e) => (
++            StatusCode::INTERNAL_SERVER_ERROR,
++            Json(serde_json::json!({"error": e.to_string()})),
++        )
++            .into_response(),
++    }
++}
++
++/// Poll for job completion with timeout
++async fn wait_for_result(
++    db: &LocalDb,
++    job_id: Uuid,
++    timeout: Duration,
++) -> axum::response::Response {
++    let start = std::time::Instant::now();
++    let fast_poll_duration = Duration::from_secs(2);
++    let fast_poll_interval = Duration::from_millis(50);
++    let slow_poll_interval = Duration::from_millis(200);
++
++    loop {
++        if start.elapsed() > timeout {
++            return (
++                StatusCode::REQUEST_TIMEOUT,
++                Json(serde_json::json!({"error": "Timeout waiting for job result"})),
++            )
++                .into_response();
++        }
++
++        match get_completed_job(db, job_id).await {
++            Ok(Some(job)) => {
++                if job.status == JobStatus::Success {
++                    return (StatusCode::OK, Json(job.result)).into_response();
++                } else {
++                    return (StatusCode::INTERNAL_SERVER_ERROR, Json(job.result)).into_response();
++                }
++            }
++            Ok(None) => {
++                // Job not completed yet, keep polling
++                let interval = if start.elapsed() < fast_poll_duration {
++                    fast_poll_interval
++                } else {
++                    slow_poll_interval
++                };
++                tokio::time::sleep(interval).await;
++            }
++            Err(e) => {
++                return (
++                    StatusCode::INTERNAL_SERVER_ERROR,
++                    Json(serde_json::json!({"error": e.to_string()})),
++                )
++                    .into_response();
++            }
++        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use axum::body::Body;
++    use axum::http::Request;
++    use tower::ServiceExt;
++
++    #[tokio::test]
++    async fn test_health_check() {
++        let db = Arc::new(LocalDb::in_memory().await.unwrap());
++        let state = Arc::new(AppState { db });
++        let app = create_router(state);
++
++        let response = app
++            .oneshot(
++                Request::builder()
++                    .uri("/health")
++                    .body(Body::empty())
++                    .unwrap(),
++            )
++            .await
++            .unwrap();
++
++        assert_eq!(response.status(), StatusCode::OK);
++    }
++}
+diff --git a/backend/windmill-local/src/worker.rs b/backend/windmill-local/src/worker.rs
+new file mode 100644
+index 0000000..b91f86f
+--- /dev/null
++++ b/backend/windmill-local/src/worker.rs
+@@ -0,0 +1,299 @@
++//! Worker for local mode
++//!
++//! A single embedded worker that pulls jobs from the queue and executes them.
++
++use chrono::Utc;
++use std::sync::Arc;
++use std::time::Duration;
++use tokio::sync::watch;
++
++use crate::db::LocalDb;
++use crate::error::Result;
++use crate::executor::{execute_script, ExecutionResult};
++use crate::flow_executor;
++use crate::jobs::{
++    complete_job, get_completed_job, push_flow_preview, CompletedJob, FlowPreviewRequest, JobKind,
++    JobStatus, QueuedJob,
++};
++use crate::queue::pull_job;
++use windmill_types::flows::FlowValue;
++
++/// Run one checked-out flow in a fresh database with no HTTP listener.
++pub async fn run_local_preview(request: FlowPreviewRequest) -> Result<CompletedJob> {
++    let db = Arc::new(LocalDb::in_memory().await?);
++    let id = push_flow_preview(&db, request).await?;
++    let job = pull_job(&db)
++        .await?
++        .ok_or_else(|| crate::error::LocalError::Execution("No preview job was queued".into()))?;
++    let (_sender, receiver) = watch::channel(false);
++    Worker::new(db.clone(), receiver).process_job(job).await?;
++    get_completed_job(&db, id).await?.ok_or_else(|| {
++        crate::error::LocalError::Execution("Preview result was not recorded".into())
++    })
++}
++
++/// Worker that processes jobs from the queue
++pub struct Worker {
++    db: Arc<LocalDb>,
++    /// Channel to signal shutdown
++    shutdown_rx: watch::Receiver<bool>,
++}
++
++impl Worker {
++    /// Create a new worker
++    pub fn new(db: Arc<LocalDb>, shutdown_rx: watch::Receiver<bool>) -> Self {
++        Self { db, shutdown_rx }
++    }
++
++    /// Run the worker loop
++    pub async fn run(&mut self) -> Result<()> {
++        tracing::info!("Worker started");
++
++        loop {
++            // Check for shutdown signal
++            if *self.shutdown_rx.borrow() {
++                tracing::info!("Worker received shutdown signal");
++                break;
++            }
++
++            // Try to pull a job
++            match pull_job(&self.db).await {
++                Ok(Some(job)) => {
++                    tracing::info!("Processing job: {} (kind: {:?})", job.id, job.kind);
++                    if let Err(e) = self.process_job(job).await {
++                        tracing::error!("Error processing job: {}", e);
++                    }
++                }
++                Ok(None) => {
++                    // No jobs available, wait a bit before polling again
++                    tokio::select! {
++                        _ = tokio::time::sleep(Duration::from_millis(100)) => {}
++                        _ = self.shutdown_rx.changed() => {}
++                    }
++                }
++                Err(e) => {
++                    tracing::error!("Error pulling job: {}", e);
++                    tokio::time::sleep(Duration::from_millis(500)).await;
++                }
++            }
++        }
++
++        tracing::info!("Worker stopped");
++        Ok(())
++    }
++
++    /// Process a single job
++    async fn process_job(&self, job: QueuedJob) -> Result<()> {
++        let started_at = Utc::now();
++
++        match job.kind {
++            JobKind::Preview => self.process_preview_job(job, started_at).await,
++            JobKind::FlowPreview => self.process_flow_preview_job(job, started_at).await,
++            _ => {
++                // Unsupported job kind
++                let error_result = serde_json::json!({
++                    "error": format!("Unsupported job kind in local mode: {:?}", job.kind)
++                });
++                complete_job(
++                    &self.db,
++                    job.id,
++                    JobStatus::Failure,
++                    error_result,
++                    started_at,
++                )
++                .await
++            }
++        }
++    }
++
++    /// Process a script preview job
++    async fn process_preview_job(
++        &self,
++        job: QueuedJob,
++        started_at: chrono::DateTime<Utc>,
++    ) -> Result<()> {
++        let Some(code) = &job.raw_code else {
++            let error_result = serde_json::json!({"error": "No code provided for preview"});
++            return complete_job(
++                &self.db,
++                job.id,
++                JobStatus::Failure,
++                error_result,
++                started_at,
++            )
++            .await;
++        };
++
++        let Some(lang) = job.script_lang else {
++            let error_result = serde_json::json!({"error": "No language specified for preview"});
++            return complete_job(
++                &self.db,
++                job.id,
++                JobStatus::Failure,
++                error_result,
++                started_at,
++            )
++            .await;
++        };
++
++        // Execute the script
++        let exec_result = execute_script(lang, code, &job.args).await;
++
++        match exec_result {
++            Ok(ExecutionResult { success, result, logs }) => {
++                tracing::debug!("Job {} logs:\n{}", job.id, logs);
++                let status = if success {
++                    JobStatus::Success
++                } else {
++                    JobStatus::Failure
++                };
++                complete_job(&self.db, job.id, status, result, started_at).await
++            }
++            Err(e) => {
++                let error_result = serde_json::json!({"error": e.to_string()});
++                complete_job(
++                    &self.db,
++                    job.id,
++                    JobStatus::Failure,
++                    error_result,
++                    started_at,
++                )
++                .await
++            }
++        }
++    }
++
++    /// Process a flow preview job using the full flow executor
++    async fn process_flow_preview_job(
++        &self,
++        job: QueuedJob,
++        started_at: chrono::DateTime<Utc>,
++    ) -> Result<()> {
++        let Some(mut flow_json) = job.raw_flow else {
++            let error_result = serde_json::json!({"error": "No flow definition provided"});
++            return complete_job(
++                &self.db,
++                job.id,
++                JobStatus::Failure,
++                error_result,
++                started_at,
++            )
++            .await;
++        };
++
++        // Parse the flow value using windmill-common types
++        let project = flow_json
++            .as_object_mut()
++            .and_then(|value| value.remove("_local_project"));
++        let project: flow_executor::ProjectDefinitions =
++            match project.map(serde_json::from_value).transpose() {
++                Ok(project) => project.unwrap_or_default(),
++                Err(error) => {
++                    let result =
++                        serde_json::json!({"error": format!("Invalid local project: {error}")});
++                    return complete_job(&self.db, job.id, JobStatus::Failure, result, started_at)
++                        .await;
++                }
++            };
++        let flow_value: FlowValue = match serde_json::from_value(flow_json) {
++            Ok(fv) => fv,
++            Err(e) => {
++                let error_result =
++                    serde_json::json!({"error": format!("Failed to parse flow: {}", e)});
++                return complete_job(
++                    &self.db,
++                    job.id,
++                    JobStatus::Failure,
++                    error_result,
++                    started_at,
++                )
++                .await;
++            }
++        };
++
++        if flow_value.modules.is_empty() {
++            let error_result = serde_json::json!({"error": "Flow has no modules"});
++            return complete_job(
++                &self.db,
++                job.id,
++                JobStatus::Failure,
++                error_result,
++                started_at,
++            )
++            .await;
++        }
++
++        tracing::info!("Executing flow with {} modules", flow_value.modules.len());
++
++        // Execute the flow using the full flow executor
++        match flow_executor::execute_project_flow(&self.db, &flow_value, job.args, &project).await {
++            Ok((result, status)) => {
++                let is_failure = status.failure_module.is_some();
++                let final_result = serde_json::json!({
++                    "result": result,
++                    "flow_status": status
++                });
++
++                let job_status = if is_failure {
++                    JobStatus::Failure
++                } else {
++                    JobStatus::Success
++                };
++
++                complete_job(&self.db, job.id, job_status, final_result, started_at).await
++            }
++            Err(e) => {
++                let error_result = serde_json::json!({"error": e.to_string()});
++                complete_job(
++                    &self.db,
++                    job.id,
++                    JobStatus::Failure,
++                    error_result,
++                    started_at,
++                )
++                .await
++            }
++        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::jobs::{get_completed_job, push_preview, PreviewRequest, ScriptLang};
++
++    #[tokio::test]
++    async fn test_worker_processes_bash_preview() {
++        let db = Arc::new(LocalDb::in_memory().await.unwrap());
++        let (shutdown_tx, shutdown_rx) = watch::channel(false);
++
++        // Push a bash preview job
++        let req = PreviewRequest {
++            content: "echo 42".to_string(),
++            language: ScriptLang::Bash,
++            args: serde_json::json!({}),
++            lock: None,
++            tag: None,
++        };
++        let job_id = push_preview(&db, req).await.unwrap();
++
++        // Create and run worker for one iteration
++        let mut worker = Worker::new(db.clone(), shutdown_rx);
++
++        // Process one job then shutdown
++        tokio::spawn(async move {
++            tokio::time::sleep(Duration::from_millis(500)).await;
++            shutdown_tx.send(true).unwrap();
++        });
++
++        worker.run().await.unwrap();
++
++        // Check the job completed
++        let completed = get_completed_job(&db, job_id).await.unwrap();
++        assert!(completed.is_some());
++        let completed = completed.unwrap();
++        assert_eq!(completed.status, JobStatus::Success);
++        // Output "42" is parsed as JSON number
++        assert_eq!(completed.result, serde_json::json!(42));
++    }
++}
+diff --git a/cli/src/commands/flow/flow.ts b/cli/src/commands/flow/flow.ts
+index 8d419e3..c19539a 100644
+--- a/cli/src/commands/flow/flow.ts
++++ b/cli/src/commands/flow/flow.ts
+@@ -1,6 +1,7 @@
+ import { GlobalOptions, isSuperset } from "../../types.ts";
+ import { colors } from "@cliffy/ansi/colors";
+ import { Command } from "@cliffy/command";
++import { runLocalFlow } from "./local.ts";
+ import { Confirm } from "@cliffy/prompt/confirm";
+ import { Table } from "@cliffy/table";
+ import * as log from "../../core/log.ts";
+@@ -1269,6 +1270,14 @@ const command = new Command()
+     "Run the preview as this user or group (an email, u/<username> or g/<group>) instead of yourself, e.g. to reproduce a run_on_behalf_of identity. Requires being an admin or a member of wm_deployers."
+   )
+   .action(preview as any)
++  .command("local", "Preview a checked-out flow with the embedded local runtime")
++  .arguments("<flow_path:string>")
++  .option("--data <value:string>", "JSON arguments or @path in the checkout")
++  .option("--fixtures <value:string>", "JSON mapping of script paths to fixture results, or @path")
++  .option("--runtime <path:string>", "Path to the windmill-local executable")
++  .option("--sandbox <path:string>", "Path to the Bubblewrap executable")
++  .option("--python-path <path:string>", "Explicit directory of preinstalled Python dependencies")
++  .action(runLocalFlow)
+   .command(
+     "generate-locks",
+     'DEPRECATED: re-generate flow lock files. Use "wmill generate-metadata" instead.'
+diff --git a/cli/src/commands/flow/local.ts b/cli/src/commands/flow/local.ts
+new file mode 100644
+index 0000000..d7673e1
+--- /dev/null
++++ b/cli/src/commands/flow/local.ts
+@@ -0,0 +1,185 @@
++import { spawn } from "node:child_process";
++import { constants } from "node:fs";
++import { access, readFile, realpath } from "node:fs/promises";
++import { delimiter, isAbsolute, relative, resolve, sep } from "node:path";
++import { readLocalFlow, resolveFlowFolderArg } from "./flow.ts";
++
++type LocalOptions = { data?: string; fixtures?: string; runtime?: string; sandbox?: string; pythonPath?: string };
++type LocalFlow = Awaited<ReturnType<typeof readLocalFlow>>["flow"]["value"];
++type Step = { id: string; value: Module; };
++type Module = {
++  type: string; path?: string; language?: string; hash?: string;
++  modules?: Step[]; default?: Step[]; branches?: { modules: Step[] }[];
++};
++
++class LocalPreviewError extends Error {
++  constructor(readonly code: string, message: string) { super(message); }
++}
++
++function assertProjectPath(path: string): void {
++  if (!/^(f|u)\/[A-Za-z0-9_/-]+$/.test(path) || path.split("/").some((part) => part.length === 0)) {
++    throw new LocalPreviewError("unsupported_reference", `Expected a checkout script or flow path, got ${path}`);
++  }
++}
++
++async function checkoutPath(root: string, path: string): Promise<string> {
++  const file = await realpath(resolve(root, path));
++  const rel = relative(root, file);
++  if (isAbsolute(rel) || rel === ".." || rel.startsWith(".." + sep)) {
++    throw new LocalPreviewError("outside_checkout", `Path escapes the checkout: ${path}`);
++  }
++  return file;
++}
++
++async function readObject(root: string, input?: string): Promise<Record<string, unknown>> {
++  const data = input?.startsWith("@") ? await readFile(await checkoutPath(root, input.slice(1)), "utf8") : input ?? "{}";
++  const value = JSON.parse(data);
++  if (value === null || Array.isArray(value) || typeof value !== "object") {
++    throw new LocalPreviewError("invalid_input", "Expected a JSON object");
++  }
++  const values = [value];
++  while (values.length) {
++    const item = values.pop();
++    if (typeof item === "string" && /^\$(res|var):/.test(item)) {
++      throw new LocalPreviewError("unresolved_binding", "Local preview requires explicit fixture values for Windmill resources and variables");
++    }
++    if (item !== null && typeof item === "object") values.push(...Object.values(item));
++  }
++  return value;
++}
++
++async function loadProject(root: string, entry: string, fixtures: Record<string, unknown>) {
++  const scripts = new Map<string, { content: string; language: string }>();
++  const flows = new Map<string, LocalFlow>();
++  const inProgress = new Set<string>();
++  const usedFixtures = new Set<string>();
++
++  async function loadFlow(path: string): Promise<LocalFlow> {
++    assertProjectPath(path);
++    if (inProgress.has(path)) throw new LocalPreviewError("recursive_flow", `Cyclic flow reference: ${path}`);
++    const cached = flows.get(path);
++    if (cached) return cached;
++    inProgress.add(path);
++    let folder: string;
++    try {
++      folder = resolveFlowFolderArg(resolve(root, path));
++    } catch {
++      throw new LocalPreviewError("missing_local_flow", `No local flow definition for ${path}`);
++    }
++    try {
++      await checkoutPath(root, resolve(folder, "flow.yaml"));
++    } catch (error) {
++      if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
++      throw new LocalPreviewError("missing_local_flow", `No local flow definition for ${path}`);
++    }
++    const { flow, missingFiles } = await readLocalFlow(folder);
++    if (missingFiles.length) throw new LocalPreviewError("missing_inline_file", `${path}: ${missingFiles.join(", ")}`);
++    if (flow.value.failure_module || flow.value.preprocessor_module) {
++      throw new LocalPreviewError("unsupported_flow", `${path}: preprocessors and failure modules require the full runtime`);
++    }
++    await visit(flow.value.modules as Step[], path);
++    inProgress.delete(path);
++    flows.set(path, flow.value);
++    return flow.value;
++  }
++
++  async function visit(steps: Step[], owner: string): Promise<void> {
++    for (const { id, value } of steps) {
++      switch (value.type) {
++        case "script": {
++          const path = value.path ?? "";
++          assertProjectPath(path);
++          if (value.hash) throw new LocalPreviewError("pinned_script", `${owner}/${id}: version-pinned script requires the full runtime`);
++          if (Object.hasOwn(fixtures, path)) { usedFixtures.add(path); break; }
++          if (scripts.has(path)) break;
++          let source: string;
++          try { source = await checkoutPath(root, path + ".py"); }
++          catch (error) {
++            if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
++            throw new LocalPreviewError("missing_local_script", `${owner}/${id}: ${path} has no local Python source. Provide a fixture or use the full runtime.`);
++          }
++          scripts.set(path, { content: await readFile(source, "utf8"), language: "python3" });
++          break;
++        }
++        case "flow": await loadFlow(value.path ?? ""); break;
++        case "rawscript":
++          if (value.language !== "python3") throw new LocalPreviewError("unsupported_script", `${owner}/${id}: only inline Python is supported`);
++          break;
++        case "identity": break;
++        case "forloopflow": await visit(value.modules ?? [], `${owner}/${id}`); break;
++        case "branchone":
++        case "branchall":
++          for (const branch of value.branches ?? []) await visit(branch.modules, `${owner}/${id}`);
++          await visit(value.default ?? [], `${owner}/${id}`);
++          break;
++        default: throw new LocalPreviewError("unsupported_module", `${owner}/${id}: ${value.type} requires the full runtime`);
++      }
++    }
++  }
++
++  const value = await loadFlow(entry);
++  for (const path of Object.keys(fixtures)) {
++    if (!usedFixtures.has(path)) throw new LocalPreviewError("unused_fixture", `No reachable script uses fixture ${path}`);
++  }
++  return { value, project: { scripts: Object.fromEntries(scripts), flows: Object.fromEntries(flows), fixtures } };
++}
++
++async function executable(name: string, override?: string): Promise<string | undefined> {
++  if (override) return resolve(override);
++  for (const directory of (process.env.PATH ?? "").split(delimiter).filter(Boolean)) {
++    const candidate = resolve(directory, name);
++    try {
++      await access(candidate, constants.X_OK);
++      return candidate;
++    } catch {
++      // Try the next PATH entry.
++    }
++  }
++}
++
++function runSandbox(argv: string[], request: string): Promise<{ output: string; stderr: string; code: number | null }> {
++  const [command, ...args] = argv;
++  return new Promise((resolve, reject) => {
++    const child = spawn(command, args, { env: {}, signal: AbortSignal.timeout(90_000) });
++    let output = "";
++    let stderr = "";
++    child.stdout.setEncoding("utf8").on("data", (chunk) => { output += chunk; });
++    child.stderr.setEncoding("utf8").on("data", (chunk) => { stderr += chunk; });
++    child.on("error", reject);
++    child.on("close", (code) => resolve({ output, stderr, code }));
++    // The runtime can reject input before reading the whole request.
++    child.stdin.on("error", (error: NodeJS.ErrnoException) => {
++      if (error.code !== "EPIPE") reject(error);
++    });
++    child.stdin.end(request);
++  });
++}
++export async function runLocalFlow(options: LocalOptions, path: string): Promise<void> {
++  try {
++    if (process.platform !== "linux") throw new LocalPreviewError("unsupported_platform", "Local preview requires Linux or WSL with Bubblewrap");
++    const root = await realpath(process.cwd());
++    const runtime = await executable("windmill-local", options.runtime);
++    const sandbox = await executable("bwrap", options.sandbox);
++    if (!runtime || !sandbox) throw new LocalPreviewError("missing_runtime", "Install windmill-local and Bubblewrap, or pass --runtime and --sandbox");
++
++    const args = await readObject(root, options.data);
++    const fixtures = await readObject(root, options.fixtures);
++    const request = await loadProject(root, path, fixtures);
++    const sandboxArgs = [sandbox, "--unshare-all", "--die-with-parent", "--new-session", "--clearenv",
++      "--ro-bind", "/usr", "/usr", "--symlink", "usr/bin", "/bin",
++      "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64",
++      "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp",
++      "--ro-bind", root, "/project", "--ro-bind", runtime, "/runtime",
++      "--chdir", "/project", "--setenv", "HOME", "/tmp", "--setenv", "PATH", "/usr/bin",
++      "--setenv", "PYTHONDONTWRITEBYTECODE", "1"];
++    if (options.pythonPath) sandboxArgs.push("--ro-bind", await realpath(options.pythonPath), "/python-deps", "--setenv", "PYTHONPATH", "/python-deps");
++    sandboxArgs.push("--", "/runtime");
++    const { output, stderr, code } = await runSandbox(sandboxArgs, JSON.stringify({ ...request, args }));
++    if (!output) throw new LocalPreviewError("local_runtime_failed", stderr.trim() || `Runtime exited with status ${code}`);
++    process.stdout.write(output);
++    if (code !== 0) process.exitCode = 1;
++  } catch (error) {
++    process.stdout.write(JSON.stringify({ ok: false, error: { code: error instanceof LocalPreviewError ? error.code : "local_preview", message: error instanceof Error ? error.message : String(error) } }) + "\n");
++    process.exitCode = 1;
++  }
++}

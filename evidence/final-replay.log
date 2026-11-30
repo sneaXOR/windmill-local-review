@@ -1,0 +1,4 @@
+suites/iteration:0/collect 'dict' object has no attribute 'splitlines'
+suites/iteration:1/collect 'dict' object has no attribute 'splitlines'
+suite_count=2, both suites passed
+Parallel subflows and isolation, missing and cyclic references, fixtures, bindings and Bun boundary passed.

@@ -1,0 +1,243 @@
+{
+  "cli": "CLI version: 1.890.0",
+  "mode": "one sync, then full flow preview on project files",
+  "runs": [
+    {
+      "project": "kunit-broken",
+      "phase": "synced",
+      "command": [
+        "sync",
+        "push",
+        "--yes",
+        "--skip-branch-validation",
+        "--keep-deleted"
+      ],
+      "seconds": 2.463,
+      "exit": 0,
+      "stdout": "\u001b[34m\u001b[90mComputing the files to update on the remote to match local (taking wmill.yaml includes/excludes into account)\u001b[39m\u001b[39m\n\u001b[34m\u001b[33m--keep-deleted: keeping 7 item(s) that exist only on the remote instead of deleting them from the workspace\u001b[39m\u001b[39m\n\u001b[34m\u001b[39m\n\u001b[33mStale scripts metadata found, you may want to update them using 'wmill generate-metadata' before pushing:\u001b[39m\n\u001b[33mf/common/remote (python3)\u001b[39m\n\u001b[33mf/kunit/collect (python3)\u001b[39m\n\u001b[33mf/kunit/common (python3)\u001b[39m\n\u001b[33mf/kunit/discover (python3)\u001b[39m\n\u001b[33mf/kunit/judge (python3)\u001b[39m\n\u001b[33mf/kunit/report (python3)\u001b[39m\n\u001b[33mf/kunit/start (python3)\u001b[39m\n\u001b[33mf/kunit/wait (python3)\u001b[39m\n\u001b[33mf/monitoring/annotate (python3)\u001b[39m\n\u001b[34m\u001b[39m\n\u001b[34m\u001b[90mCLI version: 1.890.0\u001b[39m\u001b[39m\n\u001b[34m\u001b[90mRemote version: CE v1.890.0\u001b[39m\u001b[39m\n\u001b[34mremote (admins) <- local: 28 changes to apply\u001b[39m\n\u001b[33mWarning: Missing folder.meta.yaml for:\n  - common\n  - kunit\n  - monitoring\nRun 'wmill folder add-missing' to create them locally, then push again.\u001b[39m\n\u001b[34m\u001b[32m+ script f/common/remote.py\u001b[90m\u001b[32m\u001b[39m\u001b[39m\n\u001b[34m\u001b[32m+ script f/common/remote.script.lock\u001b[90m\u001b[32m\u001b[39m\u001b[39m\n\u001b[34m\u001b[32m+ script f/common/remote.script.yaml\u001b[90m\u001b[32m\u001b[39m\u001b[39m\n\u001b[34m\u001b[32m+ script f/kunit/collect.py\u001b[90m\u001b[32m\u001b[39m\u001b[39m\n\u001b[34m\u001b[32m+ script f/kunit/collect.script.lock\u001b[90m\u001b[32m\u001b[39m\u001b[39m\n\u001b[34m\u001b[32m+ script f/kunit/collect.script.yaml\u001b[90m\u001b[32m\u001b[39m\u001b[39m\n\u001b[34m\u001b[32m+ script f/kunit/common.py\u001b[90m\u001b[32m\u001b[39m\u001b[39m\n\u001b[34m\u001b[32m+ script f/kunit/common.script.lock\u001b[90m\u001b[32m\u001b[39m\u001b[39m\n\u001b[34m\u001b[32m+ script f/kunit/common.script.yaml\u001b[90m\u001b[32m\u001b[39m\u001b[39m\n\u001b[34m\u001b[32m+ script f/kunit/discover.py\u001b[90m\u001b[32m\u001b[39m\u001b[39m\n\u001b[34m\u001b[32m+ script f/kunit/discover.script.lock\u001b[90m\u001b[32m\u001b[39m\u001b[39m\n\u001b[34m\u001b[32m+ script f/kunit/discover.script.yaml\u001b[90m\u001b[32m\u001b[39m\u001b[39m\n\u001b[34m\u001b[32m+ script f/kunit/judge.py\u001b[90m\u001b[32m\u001b[39m\u001b[39m\n\u001b[34m\u001b[32m+ script f/kunit/judge.script.lock\u001b[90m\u001b[32m\u001b[39m\u001b[39m\n\u001b[34m\u001b[32m+ script f/kunit/judge.script.yaml\u001b[90m\u001b[32m\u001b[39m\u001b[39m\n\u001b[34m\u001b[32m+ script f/kunit/report.py\u001b[90m\u001b[32m\u001b[39m\u001b[39m\n\u001b[34m\u001b[32m+ script f/kunit/report.script.lock\u001b[90m\u001b[32m\u001b[39m\u001b[39m\n\u001b[34m\u001b[32m+ script f/kunit/report.script.yaml\u001b[90m\u001b[32m\u001b[39m\u001b[39m\n\u001b[34m\u001b[32m+ script f/kunit/start.py\u001b[90m\u001b[32m\u001b[39m\u001b[39m\n\u001b[34m\u001b[32m+ script f/kunit/start.script.lock\u001b[90m\u001b[32m\u001b[39m\u001b[39m\n\u001b[34m\u001b[32m+ script f/kunit/start.script.yaml\u001b[90m\u001b[32m\u001b[39m\u001b[39m\n\u001b[34m\u001b[32m+ script f/kunit/wait.py\u001b[90m\u001b[32m\u001b[39m\u001b[39m\n\u001b[34m\u001b[32m+ script f/kunit/wait.script.lock\u001b[90m\u001b[32m\u001b[39m\u001b[39m\n\u001b[34m\u001b[32m+ script f/kunit/wait.script.yaml\u001b[90m\u001b[32m\u001b[39m\u001b[39m\n\u001b[34m\u001b[32m+ script f/monitoring/annotate.py\u001b[90m\u001b[32m\u001b[39m\u001b[39m\n\u001b[34m\u001b[32m+ script f/monitoring/annotate.script.lock\u001b[90m\u001b[32m\u001b[39m\u001b[39m\n\u001b[34m\u001b[32m+ script f/monitoring/annotate.script.yaml\u001b[90m\u001b[32m\u001b[39m\u001b[39m\n\u001b[34m\u001b[32m+ flow f/kunit/run.flow/flow.yaml\u001b[90m\u001b[32m\u001b[39m\u001b[39m\n\u001b[34m\u001b[90mApplying changes to files ...\u001b[39m\u001b[39m\n\u001b[34mfound changes for 10 items with a total of 28 files to process\u001b[39m\n\u001b[34mCreating new script f/common/remote ...\u001b[39m\n\u001b[34m\u001b[1m\u001b[33mCreated new script f/common/remote (62ms)\u001b[39m\u001b[22m\u001b[39m\n\u001b[34mCreating new script f/kunit/collect ...\u001b[39m\n\u001b[34m\u001b[1m\u001b[33mCreated new script f/kunit/collect (23ms)\u001b[39m\u001b[22m\u001b[39m\n\u001b[34mCreating new script f/kunit/common ...\u001b[39m\n\u001b[34m\u001b[1m\u001b[33mCreated new script f/kunit/common (25ms)\u001b[39m\u001b[22m\u001b[39m\n\u001b[34mCreating new script f/kunit/discover ...\u001b[39m\n\u001b[34m\u001b[1m\u001b[33mCreated new script f/kunit/discover (22ms)\u001b[39m\u001b[22m\u001b[39m\n\u001b[34mCreating new script f/kunit/judge ...\u001b[39m\n\u001b[34m\u001b[1m\u001b[33mCreated new script f/kunit/judge (9ms)\u001b[39m\u001b[22m\u001b[39m\n\u001b[34mCreating new script f/kunit/report ...\u001b[39m\n\u001b[34m\u001b[1m\u001b[33mCreated new script f/kunit/report (9ms)\u001b[39m\u001b[22m\u001b[39m\n\u001b[34mCreating new script f/kunit/start ...\u001b[39m\n\u001b[34m\u001b[1m\u001b[33mCreated new script f/kunit/start (8ms)\u001b[39m\u001b[22m\u001b[39m\n\u001b[34mCreating new script f/kunit/wait ...\u001b[39m\n\u001b[34m\u001b[1m\u001b[33mCreated new script f/kunit/wait (7ms)\u001b[39m\u001b[22m\u001b[39m\n\u001b[34mCreating new script f/monitoring/annotate ...\u001b[39m\n\u001b[34m\u001b[1m\u001b[33mCreated new script f/monitoring/annotate (8ms)\u001b[39m\u001b[22m\u001b[39m\n\u001b[34m\u001b[33m\u001b[1mCreating new flow...\u001b[22m\u001b[39m\u001b[39m\n\u001b[34m\u001b[4m\u001b[32m\u001b[1m\nDone! All 28 changes pushed to the remote workspace admins named admins (701ms)\u001b[22m\u001b[39m\u001b[24m\u001b[39m\n",
+      "stderr": "\u001b[34mUsing workspace id 'admins' on http://127.0.0.1:18000/ (--base-url given)\u001b[39m\n",
+      "deployed_ktap_transform": {
+        "expr": "results.wait",
+        "type": "javascript"
+      }
+    },
+    {
+      "project": "kunit-broken",
+      "phase": "synced",
+      "command": [
+        "flow",
+        "preview",
+        "f/kunit/run",
+        "--silent",
+        "--data",
+        "@input.json"
+      ],
+      "seconds": 3.38,
+      "exit": 1,
+      "stdout": "{\"error\":{\"name\":\"RuntimeError\",\"stack\":\"  File \\\"/tmp/windmill/wk-default-lab-k1nLZ/01a2292d-26fb-a2fd-81e7-7d27dd389b60/f/kunit/judge.py\\\", line 29, in main\\n    raise RuntimeError(\\n\",\"job_id\":\"01a2292d-26fb-a2fd-81e7-7d27dd389b60\",\"message\":\"kunit run failed: 2/2 suite(s) not passed: None (None: 0 failed, 0 passed), None (None: 0 failed, 0 passed)\",\"step_id\":\"judge\",\"flow_path\":\"f/kunit/run\"}}\n",
+      "stderr": "",
+      "recent_jobs": [
+        {
+          "id": "01a2292d-26fb-a2fd-81e7-7d27dd389b60",
+          "type": "CompletedJob",
+          "job_kind": "preview",
+          "script_path": "f/kunit/judge",
+          "success": false,
+          "tag": "python3",
+          "result": {
+            "error": {
+              "name": "RuntimeError",
+              "stack": "  File \"/tmp/windmill/wk-default-lab-k1nLZ/01a2292d-26fb-a2fd-81e7-7d27dd389b60/f/kunit/judge.py\", line 29, in main\n    raise RuntimeError(\n",
+              "job_id": "01a2292d-26fb-a2fd-81e7-7d27dd389b60",
+              "message": "kunit run failed: 2/2 suite(s) not passed: None (None: 0 failed, 0 passed), None (None: 0 failed, 0 passed)",
+              "step_id": "judge",
+              "flow_path": "f/kunit/run"
+            }
+          }
+        },
+        {
+          "id": "01a2292d-26a6-1f39-311d-3867452d990a",
+          "type": "CompletedJob",
+          "job_kind": "preview",
+          "script_path": "f/monitoring/annotate",
+          "success": true,
+          "tag": "python3"
+        },
+        {
+          "id": "01a2292d-261a-bf03-3a1d-cd56a38a65f0",
+          "type": "CompletedJob",
+          "job_kind": "preview",
+          "script_path": "f/kunit/report",
+          "success": true,
+          "tag": "python3"
+        },
+        {
+          "id": "01a2292d-2593-f2ed-8469-4098804ce377",
+          "type": "CompletedJob",
+          "job_kind": "preview",
+          "script_path": "f/kunit/collect",
+          "success": false,
+          "tag": "python3",
+          "result": {
+            "error": {
+              "name": "AttributeError",
+              "stack": "  File \"/tmp/windmill/wk-default-lab-k1nLZ/01a2292d-2593-f2ed-8469-4098804ce377/f/kunit/collect.py\", line 44, in main\n    summary = parse_ktap(ktap or \"\", suite)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/tmp/windmill/wk-default-lab-k1nLZ/01a2292d-2593-f2ed-8469-4098804ce377/tmp/f/kunit/common.py\", line 88, in parse_ktap\n    lines = (text or \"\").splitlines()\n            ^^^^^^^^^^^^^^^^^^^^^^^\n",
+              "job_id": "01a2292d-2593-f2ed-8469-4098804ce377",
+              "message": "'dict' object has no attribute 'splitlines'",
+              "step_id": "collect",
+              "flow_path": "f/kunit/run/loop-1"
+            }
+          }
+        },
+        {
+          "id": "01a2292d-2539-78dd-9324-070fcda0418a",
+          "type": "CompletedJob",
+          "job_kind": "preview",
+          "script_path": "f/kunit/wait",
+          "success": true,
+          "tag": "python3"
+        },
+        {
+          "id": "01a2292d-250a-6b50-09d0-46a172d4fe3c",
+          "type": "CompletedJob",
+          "job_kind": "preview",
+          "script_path": "f/kunit/start",
+          "success": true,
+          "tag": "python3"
+        },
+        {
+          "id": "01a2292d-24db-5ec3-8a3b-f5aa002539ac",
+          "type": "CompletedJob",
+          "job_kind": "flowpreview",
+          "script_path": "f/kunit/run/loop-1",
+          "success": false,
+          "tag": "flow",
+          "result": {
+            "error": {
+              "name": "AttributeError",
+              "stack": "  File \"/tmp/windmill/wk-default-lab-k1nLZ/01a2292d-2593-f2ed-8469-4098804ce377/f/kunit/collect.py\", line 44, in main\n    summary = parse_ktap(ktap or \"\", suite)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/tmp/windmill/wk-default-lab-k1nLZ/01a2292d-2593-f2ed-8469-4098804ce377/tmp/f/kunit/common.py\", line 88, in parse_ktap\n    lines = (text or \"\").splitlines()\n            ^^^^^^^^^^^^^^^^^^^^^^^\n",
+              "job_id": "01a2292d-2593-f2ed-8469-4098804ce377",
+              "message": "'dict' object has no attribute 'splitlines'",
+              "step_id": "collect",
+              "flow_path": "f/kunit/run/loop-1"
+            }
+          }
+        },
+        {
+          "id": "01a2292d-23a4-e935-4b96-3eabd07b4244",
+          "type": "CompletedJob",
+          "job_kind": "preview",
+          "script_path": "f/kunit/collect",
+          "success": false,
+          "tag": "python3",
+          "result": {
+            "error": {
+              "name": "AttributeError",
+              "stack": "  File \"/tmp/windmill/wk-default-lab-k1nLZ/01a2292d-23a4-e935-4b96-3eabd07b4244/f/kunit/collect.py\", line 44, in main\n    summary = parse_ktap(ktap or \"\", suite)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/tmp/windmill/wk-default-lab-k1nLZ/01a2292d-23a4-e935-4b96-3eabd07b4244/tmp/f/kunit/common.py\", line 88, in parse_ktap\n    lines = (text or \"\").splitlines()\n            ^^^^^^^^^^^^^^^^^^^^^^^\n",
+              "job_id": "01a2292d-23a4-e935-4b96-3eabd07b4244",
+              "message": "'dict' object has no attribute 'splitlines'",
+              "step_id": "collect",
+              "flow_path": "f/kunit/run/loop-0"
+            }
+          }
+        },
+        {
+          "id": "01a2292d-234e-c62b-bc45-3be7badf3a44",
+          "type": "CompletedJob",
+          "job_kind": "preview",
+          "script_path": "f/kunit/wait",
+          "success": true,
+          "tag": "python3"
+        },
+        {
+          "id": "01a2292d-2310-4c7b-9bc7-c8a2dd17b3ed",
+          "type": "CompletedJob",
+          "job_kind": "preview",
+          "script_path": "f/kunit/start",
+          "success": true,
+          "tag": "python3"
+        },
+        {
+          "id": "01a2292d-22c1-18ed-2fad-76c58e203527",
+          "type": "CompletedJob",
+          "job_kind": "flowpreview",
+          "script_path": "f/kunit/run/loop-0",
+          "success": false,
+          "tag": "flow",
+          "result": {
+            "error": {
+              "name": "AttributeError",
+              "stack": "  File \"/tmp/windmill/wk-default-lab-k1nLZ/01a2292d-23a4-e935-4b96-3eabd07b4244/f/kunit/collect.py\", line 44, in main\n    summary = parse_ktap(ktap or \"\", suite)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/tmp/windmill/wk-default-lab-k1nLZ/01a2292d-23a4-e935-4b96-3eabd07b4244/tmp/f/kunit/common.py\", line 88, in parse_ktap\n    lines = (text or \"\").splitlines()\n            ^^^^^^^^^^^^^^^^^^^^^^^\n",
+              "job_id": "01a2292d-23a4-e935-4b96-3eabd07b4244",
+              "message": "'dict' object has no attribute 'splitlines'",
+              "step_id": "collect",
+              "flow_path": "f/kunit/run/loop-0"
+            }
+          }
+        },
+        {
+          "id": "01a2292d-20de-74ae-b457-0385f9a8e7a8",
+          "type": "CompletedJob",
+          "job_kind": "preview",
+          "script_path": "f/kunit/discover",
+          "success": true,
+          "tag": "python3"
+        }
+      ]
+    },
+    {
+      "project": "kunit-fixed",
+      "phase": "synced",
+      "command": [
+        "flow",
+        "preview",
+        "f/kunit/run",
+        "--silent",
+        "--data",
+        "@input.json"
+      ],
+      "seconds": 2.649,
+      "exit": 0,
+      "stdout": "{\"render_all\":[[{\"guest\":\"?\",\"kernel\":\"6.12.fixture\",\"time(s)\":0.25,\"testsuite\":\"kunit\"}],[{\"suite\":\"rust_rxarray\",\"tests\":1,\"failed\":0,\"notrun\":0,\"passed\":1,\"status\":\"\u2705\",\"time(s)\":0.12},{\"suite\":\"rust_doctests_kernel\",\"tests\":1,\"failed\":0,\"notrun\":0,\"passed\":1,\"status\":\"\u2705\",\"time(s)\":0.12}],[{\"test\":\"smoke_rust_doctests_kernel\",\"suite\":\"rust_doctests_kernel\",\"status\":\"\u2705\",\"message\":\"\"},{\"test\":\"smoke_rust_rxarray\",\"suite\":\"rust_rxarray\",\"status\":\"\u2705\",\"message\":\"\"}]]}\n",
+      "stderr": ""
+    },
+    {
+      "project": "kunit-fixed",
+      "phase": "synced",
+      "command": [
+        "flow",
+        "preview",
+        "f/kunit/run",
+        "--silent",
+        "--data",
+        "@input.json"
+      ],
+      "seconds": 3.068,
+      "exit": 0,
+      "stdout": "{\"render_all\":[[{\"guest\":\"?\",\"kernel\":\"6.12.fixture\",\"time(s)\":0.25,\"testsuite\":\"kunit\"}],[{\"suite\":\"rust_rxarray\",\"tests\":1,\"failed\":0,\"notrun\":0,\"passed\":1,\"status\":\"\u2705\",\"time(s)\":0.12},{\"suite\":\"rust_doctests_kernel\",\"tests\":1,\"failed\":0,\"notrun\":0,\"passed\":1,\"status\":\"\u2705\",\"time(s)\":0.12}],[{\"test\":\"smoke_rust_doctests_kernel\",\"suite\":\"rust_doctests_kernel\",\"status\":\"\u2705\",\"message\":\"\"},{\"test\":\"smoke_rust_rxarray\",\"suite\":\"rust_rxarray\",\"status\":\"\u2705\",\"message\":\"\"}]]}\n",
+      "stderr": ""
+    },
+    {
+      "project": "kunit-fixed",
+      "phase": "synced",
+      "command": [
+        "flow",
+        "preview",
+        "f/kunit/run",
+        "--silent",
+        "--data",
+        "@input.json"
+      ],
+      "seconds": 2.906,
+      "exit": 0,
+      "stdout": "{\"render_all\":[[{\"guest\":\"?\",\"kernel\":\"6.12.fixture\",\"time(s)\":0.25,\"testsuite\":\"kunit\"}],[{\"suite\":\"rust_rxarray\",\"tests\":1,\"failed\":0,\"notrun\":0,\"passed\":1,\"status\":\"\u2705\",\"time(s)\":0.12},{\"suite\":\"rust_doctests_kernel\",\"tests\":1,\"failed\":0,\"notrun\":0,\"passed\":1,\"status\":\"\u2705\",\"time(s)\":0.12}],[{\"test\":\"smoke_rust_doctests_kernel\",\"suite\":\"rust_doctests_kernel\",\"status\":\"\u2705\",\"message\":\"\"},{\"test\":\"smoke_rust_rxarray\",\"suite\":\"rust_rxarray\",\"status\":\"\u2705\",\"message\":\"\"}]]}\n",
+      "stderr": ""
+    }
+  ],
+  "seconds_to_ready": 8.818,
+  "seconds_to_runtime_cache_ready": 18.083,
+  "deployed_ktap_transform_after_preview": {
+    "expr": "results.wait",
+    "type": "javascript"
+  }
+}

@@ -1,0 +1,30 @@
+summary: Verify nested references and parallel execution
+value:
+  modules:
+    - id: branches
+      value:
+        type: branchall
+        parallel: true
+        branches:
+          - parallel: true
+            skip_failure: false
+            modules:
+              - id: slow_subflow
+                value:
+                  type: flow
+                  path: f/check/child
+                  input_transforms:
+                    label:
+                      type: static
+                      value: slow
+          - parallel: true
+            skip_failure: false
+            modules:
+              - id: fast_script
+                value:
+                  type: script
+                  path: f/check/peer
+                  input_transforms:
+                    label:
+                      type: static
+                      value: fast

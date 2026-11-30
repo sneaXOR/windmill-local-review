@@ -1,0 +1,11 @@
+summary: Run the slow peer
+value:
+  modules:
+    - id: peer
+      value:
+        type: script
+        path: f/check/peer
+        input_transforms:
+          label:
+            type: javascript
+            expr: flow_input.label

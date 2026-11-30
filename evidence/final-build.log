@@ -1,0 +1,797 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.25kB done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:24.04@sha256:fe81560990fae86dc4743202b2cb4d3df98d0bcf949173cecef15ce1127ef852
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 87B done
+#3 DONE 0.1s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/8] FROM docker.io/library/ubuntu:24.04@sha256:fe81560990fae86dc4743202b2cb4d3df98d0bcf949173cecef15ce1127ef852
+#5 resolve docker.io/library/ubuntu:24.04@sha256:fe81560990fae86dc4743202b2cb4d3df98d0bcf949173cecef15ce1127ef852 0.1s done
+#5 DONE 0.1s
+
+#4 [internal] load build context
+#4 transferring context: 139.39kB 0.0s done
+#4 DONE 0.1s
+
+#6 [2/8] RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends bash build-essential ca-certificates curl git libclang-dev libssl-dev pkg-config bubblewrap python3 iproute2 unzip xz-utils nodejs npm util-linux
+#6 CACHED
+
+#7 [3/8] RUN curl -fLsS https://static.rust-lang.org/rustup/dist/x86_64-unknown-linux-gnu/rustup-init -o /tmp/rustup-init && chmod +x /tmp/rustup-init && /tmp/rustup-init -y --profile minimal --default-toolchain 1.100.1
+#7 CACHED
+
+#8 [4/8] RUN npm install --prefix /opt/bun --no-audit --no-fund @oven/bun-linux-x64@1.4.5 && mkdir -p /opt/bun/bin && ln -s /opt/bun/node_modules/@oven/bun-linux-x64/bin/bun /opt/bun/bin/bun && bun --version && cargo --version
+#8 CACHED
+
+#9 [5/8] RUN apt-get install -y --no-install-recommends clang mold
+#9 CACHED
+
+#10 [6/8] RUN npm install --prefix /opt/node --no-audit --no-fund node@23.5.0
+#10 CACHED
+
+#11 [7/8] COPY build.sh windmill-local.patch /build/
+#11 DONE 2.3s
+
+#12 [8/8] RUN bash /build/build.sh /build/windmill-local.patch /opt/windmill-local
+#12 9.671 warning: unused workspace dependency `aws-sdk-sso`
+#12 9.671    --> Cargo.toml:698:1
+#12 9.671     |
+#12 9.671 698 | aws-sdk-sso = "=1.77.0"
+#12 9.671     | ^^^^^^^^^^^
+#12 9.671     |
+#12 9.671     = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+#12 9.671 help: consider removing the workspace dependency `aws-sdk-sso`
+#12 9.671 warning: unused workspace dependency `aws-sdk-ssooidc`
+#12 9.671    --> Cargo.toml:699:1
+#12 9.671     |
+#12 9.671 699 | aws-sdk-ssooidc = "=1.78.0"
+#12 9.671     | ^^^^^^^^^^^^^^^
+#12 9.671     |
+#12 9.671 help: consider removing the workspace dependency `aws-sdk-ssooidc`
+#12 9.671 warning: unused workspace dependency `bigdecimal`
+#12 9.671    --> Cargo.toml:601:1
+#12 9.671     |
+#12 9.671 601 | bigdecimal = {version = "^0"}
+#12 9.671     | ^^^^^^^^^^
+#12 9.671     |
+#12 9.671 help: consider removing the workspace dependency `bigdecimal`
+#12 9.671 warning: unused workspace dependency `getrandom`
+#12 9.671    --> Cargo.toml:632:1
+#12 9.671     |
+#12 9.671 632 | getrandom = "0.2"
+#12 9.671     | ^^^^^^^^^
+#12 9.671     |
+#12 9.671 help: consider removing the workspace dependency `getrandom`
+#12 9.671 warning: unused workspace dependency `headers`
+#12 9.671    --> Cargo.toml:463:1
+#12 9.671     |
+#12 9.671 463 | headers = "^0"
+#12 9.671     | ^^^^^^^
+#12 9.671     |
+#12 9.671 help: consider removing the workspace dependency `headers`
+#12 9.671 warning: unused workspace dependency `hyper-tls`
+#12 9.671    --> Cargo.toml:465:1
+#12 9.671     |
+#12 9.671 465 | hyper-tls = "^0.6"
+#12 9.671     | ^^^^^^^^^
+#12 9.671     |
+#12 9.671 help: consider removing the workspace dependency `hyper-tls`
+#12 9.672 warning: unused workspace dependency `json-pointer`
+#12 9.672    --> Cargo.toml:529:1
+#12 9.672     |
+#12 9.672 529 | json-pointer = "^0"
+#12 9.672     | ^^^^^^^^^^^^
+#12 9.672     |
+#12 9.672 help: consider removing the workspace dependency `json-pointer`
+#12 9.672 warning: unused workspace dependency `rand_core`
+#12 9.672    --> Cargo.toml:500:1
+#12 9.672     |
+#12 9.672 500 | rand_core = { version = "^0", features = ["std"] }
+#12 9.672     | ^^^^^^^^^
+#12 9.672     |
+#12 9.672 help: consider removing the workspace dependency `rand_core`
+#12 9.672 warning: unused workspace dependency `rdkafka-sys`
+#12 9.672    --> Cargo.toml:668:1
+#12 9.672     |
+#12 9.672 668 | rdkafka-sys = "=4.9.0"
+#12 9.672     | ^^^^^^^^^^^
+#12 9.672     |
+#12 9.672 help: consider removing the workspace dependency `rdkafka-sys`
+#12 9.673 warning: unused workspace dependency `windmill-parser-wac`
+#12 9.673    --> Cargo.toml:451:1
+#12 9.673     |
+#12 9.673 451 | windmill-parser-wac = { path = "./parsers/windmill-parser-wac" }
+#12 9.673     | ^^^^^^^^^^^^^^^^^^^
+#12 9.673     |
+#12 9.673 help: consider removing the workspace dependency `windmill-parser-wac`
+#12 9.674 warning: workspace (manifest) generated 10 warnings
+#12 9.835     Updating git repository `https://github.com/apache/arrow-rs-object-store`
+#12 11.29     Updating git repository `https://github.com/windmill-labs/rust-postgres`
+#12 12.91     Updating git repository `https://github.com/windmill-labs/sqlx`
+#12 19.59     Updating git repository `https://github.com/prisma/tiberius`
+#12 20.72     Updating crates.io index
+#12 20.73     Updating git repository `https://github.com/njaremko/samael`
+#12 21.66     Updating git repository `https://github.com/php-rust-tools/parser`
+#12 22.17     Updating git repository `https://github.com/windmill-labs/tinyvector`
+#12 22.80     Updating git repository `https://github.com/windmill-labs/tantivy`
+#12 36.22  Downloading crates ...
+#12 36.44   Downloaded ident_case v1.0.1
+#12 36.45   Downloaded byteorder v1.5.0
+#12 36.50   Downloaded http-body v1.1.0
+#12 36.51   Downloaded futures-io v0.3.34
+#12 36.52   Downloaded errno v0.3.15
+#12 36.53   Downloaded fnv v1.0.7
+#12 36.54   Downloaded futures-task v0.3.34
+#12 36.54   Downloaded futures-core v0.3.34
+#12 36.55   Downloaded atoi v2.0.0
+#12 36.55   Downloaded futures-macro v0.3.34
+#12 36.56   Downloaded cfg-if v1.0.5
+#12 36.56   Downloaded heck v0.5.0
+#12 36.57   Downloaded equivalent v1.0.3
+#12 36.65   Downloaded crypto-common v0.1.7
+#12 36.66   Downloaded form_urlencoded v1.2.3
+#12 36.66   Downloaded event-listener-strategy v0.5.4
+#12 36.67   Downloaded crc v3.4.0
+#12 36.68   Downloaded which v4.4.2
+#12 36.69   Downloaded yoke-derive v0.8.4
+#12 36.69   Downloaded cpufeatures v0.2.17
+#12 36.70   Downloaded webpki-roots v0.26.11
+#12 36.70   Downloaded itoa v1.0.19
+#12 36.72   Downloaded block-buffer v0.10.4
+#12 36.73   Downloaded atomic-waker v1.1.2
+#12 36.74   Downloaded untrusted v0.9.0
+#12 36.75   Downloaded potential_utf v0.1.6
+#12 36.75   Downloaded scopeguard v1.2.0
+#12 36.76   Downloaded lazycell v1.3.0
+#12 36.76   Downloaded serde_urlencoded v0.7.1
+#12 36.77   Downloaded home v0.5.12
+#12 36.77   Downloaded httpdate v1.0.3
+#12 36.78   Downloaded futures-sink v0.3.34
+#12 36.79   Downloaded hex v0.4.3
+#12 36.80   Downloaded idna_adapter v1.2.2
+#12 36.80   Downloaded parking v2.2.1
+#12 36.80   Downloaded num-iter v0.1.46
+#12 36.81   Downloaded utf8_iter v1.1.0
+#12 36.83   Downloaded zerofrom-derive v0.1.8
+#12 36.83   Downloaded tower-service v0.3.3
+#12 36.84   Downloaded zerofrom v0.1.8
+#12 36.84   Downloaded sha1 v0.10.7
+#12 36.85   Downloaded stable_deref_trait v1.2.1
+#12 36.85   Downloaded proc-macro-crate v3.5.0
+#12 36.86   Downloaded subtle v2.6.1
+#12 36.86   Downloaded digest v0.10.7
+#12 36.87   Downloaded lazy_static v1.5.1
+#12 36.88   Downloaded rand_chacha v0.3.1
+#12 36.88   Downloaded convert_case v0.6.0
+#12 36.89   Downloaded generic-array v0.14.7
+#12 36.90   Downloaded rustc-hash v1.1.0
+#12 36.90   Downloaded cexpr v0.6.0
+#12 36.91   Downloaded dotenvy v0.15.7
+#12 36.93   Downloaded md-5 v0.10.6
+#12 36.93   Downloaded http-body-util v0.1.5
+#12 36.94   Downloaded either v1.19.0
+#12 36.95   Downloaded percent-encoding v2.3.2
+#12 36.96   Downloaded libloading v0.8.9
+#12 36.97   Downloaded hashlink v0.10.0
+#12 36.98   Downloaded cmake v0.1.58
+#12 36.99   Downloaded matchers v0.2.0
+#12 37.00   Downloaded async-recursion v1.2.0
+#12 37.02   Downloaded async-trait v0.1.92
+#12 37.04   Downloaded autocfg v1.5.1
+#12 37.05   Downloaded axum-core v0.4.5
+#12 37.07   Downloaded crossbeam-queue v0.3.14
+#12 37.07   Downloaded foldhash v0.1.5
+#12 37.08   Downloaded futures-executor v0.3.34
+#12 37.08   Downloaded version_check v0.9.5
+#12 37.09   Downloaded writeable v0.6.4
+#12 37.10   Downloaded whoami v1.6.1
+#12 37.11   Downloaded displaydoc v0.2.7
+#12 37.12   Downloaded glob v0.3.4
+#12 37.13   Downloaded serde_path_to_error v0.1.20
+#12 37.14   Downloaded tower-layer v0.3.3
+#12 37.15   Downloaded zeroize v1.9.2
+#12 37.16   Downloaded async-lock v3.5.0
+#12 37.17   Downloaded convert_case v0.10.0
+#12 37.19   Downloaded foldhash v0.2.0
+#12 37.19   Downloaded futures-channel v0.3.34
+#12 37.20   Downloaded getrandom v0.2.17
+#12 37.21   Downloaded matchit v0.7.3
+#12 37.23   Downloaded mime v0.3.18
+#12 37.24   Downloaded shlex v2.0.1
+#12 37.24   Downloaded signature v2.2.0
+#12 37.25   Downloaded slab v0.4.12
+#12 37.26   Downloaded zerovec-derive v0.11.7
+#12 37.27   Downloaded thread_local v1.1.10
+#12 37.27   Downloaded pkcs8 v0.10.2
+#12 37.28   Downloaded rquickjs v0.11.0
+#12 37.30   Downloaded crossbeam-utils v0.8.23
+#12 37.32   Downloaded iana-time-zone v0.1.65
+#12 37.33   Downloaded rand_chacha v0.9.0
+#12 37.33   Downloaded synstructure v0.14.0
+#12 37.34   Downloaded zmij v1.0.23
+#12 37.35   Downloaded peeking_take_while v0.1.2
+#12 37.35   Downloaded nu-ansi-term v0.50.3
+#12 37.36   Downloaded rquickjs-macro v0.11.0
+#12 37.37   Downloaded crc-catalog v2.5.0
+#12 37.38   Downloaded find-msvc-tools v0.1.16
+#12 37.39   Downloaded ppv-lite86 v0.2.21
+#12 37.40   Downloaded quote v1.0.47
+#12 37.41   Downloaded rand_core v0.9.5
+#12 37.42   Downloaded base64ct v1.8.3
+#12 37.43   Downloaded clang-sys v1.9.1
+#12 37.44   Downloaded const-oid v0.9.6
+#12 37.45   Downloaded pkg-config v0.3.34
+#12 37.46   Downloaded rand_core v0.6.4
+#12 37.47   Downloaded anyhow v1.0.105
+#12 37.48   Downloaded lock_api v0.4.14
+#12 37.49   Downloaded rustversion v1.0.23
+#12 37.51   Downloaded unicode-ident v1.0.27
+#12 37.53   Downloaded unicode-properties v0.1.5
+#12 37.54   Downloaded yoke v0.8.4
+#12 37.55   Downloaded event-listener v5.4.2
+#12 37.56   Downloaded httparse v1.10.1
+#12 37.58   Downloaded tinystr v0.8.5
+#12 37.59   Downloaded tokio-macros v2.7.2
+#12 37.59   Downloaded toml_datetime v1.1.3+spec-1.1.0
+#12 37.60   Downloaded utf_types v1.0.0
+#12 37.60   Downloaded strum v0.27.2
+#12 37.61   Downloaded thiserror-impl v2.0.21
+#12 37.62   Downloaded sync_wrapper v1.0.2
+#12 37.62   Downloaded zerocopy-derive v0.7.35
+#12 37.65   Downloaded rustls-pki-types v1.16.0
+#12 37.67   Downloaded icu_provider v2.4.0
+#12 37.68   Downloaded allocator-api2 v0.2.22
+#12 37.70   Downloaded hmac v0.12.1
+#12 37.71   Downloaded pin-project-lite v0.2.18
+#12 37.74   Downloaded once_cell v1.21.4
+#12 37.76   Downloaded signal-hook-registry v1.4.8
+#12 37.76   Downloaded strum_macros v0.27.2
+#12 37.77   Downloaded thiserror v1.0.69
+#12 37.79   Downloaded sha2 v0.10.9
+#12 37.81   Downloaded thiserror-impl v1.0.69
+#12 37.82   Downloaded stringprep v0.1.5
+#12 37.83   Downloaded parking_lot v0.12.5
+#12 37.84   Downloaded getrandom v0.4.3
+#12 37.85   Downloaded libsql-sys v0.9.30
+#12 37.86   Downloaded litemap v0.8.3
+#12 37.87   Downloaded num-integer v0.1.47
+#12 37.88   Downloaded parking_lot_core v0.9.12
+#12 37.89   Downloaded pkcs1 v0.7.5
+#12 37.90   Downloaded relative-path v2.0.4
+#12 37.92   Downloaded pem-rfc7468 v0.7.0
+#12 37.93   Downloaded bitflags v2.13.2
+#12 37.94   Downloaded getrandom v0.3.4
+#12 37.96   Downloaded unicode-bidi v0.3.18
+#12 37.98   Downloaded zerocopy v0.7.35
+#12 38.05   Downloaded shlex v1.3.0
+#12 38.06   Downloaded thiserror v2.0.21
+#12 38.10   Downloaded ryu v1.0.23
+#12 38.12   Downloaded num-traits v0.2.19
+#12 38.13   Downloaded tracing-log v0.2.0
+#12 38.14   Downloaded proc-macro2 v1.0.107
+#12 38.15   Downloaded log v0.4.35
+#12 38.16   Downloaded futures v0.3.34
+#12 38.18   Downloaded spki v0.7.3
+#12 38.19   Downloaded tokio-test v0.4.6
+#12 38.19   Downloaded serde_derive v1.0.229
+#12 38.21   Downloaded bytes v1.12.2
+#12 38.23   Downloaded uuid v1.29.3
+#12 38.24   Downloaded base64 v0.22.1
+#12 38.26   Downloaded sharded-slab v0.1.7
+#12 38.28   Downloaded toml_parser v1.1.7+spec-1.1.0
+#12 38.32   Downloaded flume v0.11.1
+#12 38.33   Downloaded icu_normalizer_data v2.4.0
+#12 38.34   Downloaded tinyvec v1.13.3
+#12 38.36   Downloaded tracing-core v0.1.36
+#12 38.40   Downloaded smallvec v1.16.6
+#12 38.41   Downloaded socket2 v0.6.5
+#12 38.42   Downloaded icu_locale_core v2.4.0
+#12 38.45   Downloaded futures-intrusive v0.5.0
+#12 38.48   Downloaded tracing-attributes v0.1.31
+#12 38.54   Downloaded prettyplease v0.2.37
+#12 38.55   Downloaded spin v0.9.9
+#12 38.56   Downloaded url v2.5.9
+#12 38.57   Downloaded rsa v0.9.10
+#12 38.59   Downloaded rustls-webpki v0.103.17
+#12 38.61   Downloaded tokio-stream v0.1.19
+#12 38.62   Downloaded serde_core v1.0.229
+#12 38.63   Downloaded http v1.5.0
+#12 38.64   Downloaded serde v1.0.229
+#12 38.65   Downloaded zerotrie v0.2.5
+#12 38.67   Downloaded minimal-lexical v0.2.1
+#12 38.68   Downloaded toml_edit v0.25.21+spec-1.1.0
+#12 38.70   Downloaded memchr v2.8.3
+#12 38.73   Downloaded indexmap v2.14.2
+#12 38.74   Downloaded rand v0.9.5
+#12 38.75   Downloaded der v0.7.10
+#12 38.77   Downloaded rand v0.8.5
+#12 38.78   Downloaded typenum v1.20.1
+#12 38.80   Downloaded aho-corasick v1.1.5
+#12 38.82   Downloaded icu_collections v2.4.0
+#12 38.85   Downloaded num-bigint v0.4.8
+#12 38.86   Downloaded tower v0.5.3
+#12 38.91   Downloaded bigdecimal v0.4.11
+#12 38.93   Downloaded nom v7.1.3
+#12 38.95   Downloaded libsql v0.9.30
+#12 38.98   Downloaded num-bigint-dig v0.8.6
+#12 39.00   Downloaded mio v1.2.5
+#12 39.02   Downloaded hashbrown v0.16.1
+#12 39.05   Downloaded hyper-util v0.1.21
+#12 39.07   Downloaded unicode-normalization v0.1.26
+#12 39.09   Downloaded unicode-segmentation v1.13.3
+#12 39.10   Downloaded zerovec v0.11.9
+#12 39.12   Downloaded tower-http v0.5.2
+#12 39.15   Downloaded hashbrown v0.15.5
+#12 39.17   Downloaded idna v1.1.0
+#12 39.18   Downloaded hashbrown v0.17.2
+#12 39.21   Downloaded icu_properties v2.4.0
+#12 39.23   Downloaded serde_json v1.0.154
+#12 39.26   Downloaded hyper v1.13.0
+#12 39.29   Downloaded rquickjs-core v0.11.0
+#12 39.31   Downloaded regex v1.13.2
+#12 39.34   Downloaded axum v0.7.9
+#12 39.37   Downloaded cc v1.12.0
+#12 39.39   Downloaded futures-util v0.3.34
+#12 39.43   Downloaded itertools v0.14.0
+#12 39.45   Downloaded winnow v1.0.5
+#12 39.49   Downloaded libm v0.2.16
+#12 39.53   Downloaded icu_properties_data v2.4.0
+#12 39.57   Downloaded hkdf v0.12.4
+#12 39.58   Downloaded chrono v0.4.45
+#12 39.62   Downloaded webpki-roots v1.0.12
+#12 39.63   Downloaded bindgen v0.66.1
+#12 39.66   Downloaded tracing-subscriber v0.3.23
+#12 39.69   Downloaded vcpkg v0.2.15
+#12 39.87   Downloaded syn v2.0.119
+#12 39.91   Downloaded syn v3.0.10
+#12 39.95   Downloaded icu_normalizer v2.4.0
+#12 39.99   Downloaded libc v0.2.191
+#12 40.28   Downloaded zerocopy v0.8.66
+#12 40.38   Downloaded rustix v0.38.44
+#12 40.50   Downloaded regex-syntax v0.8.12
+#12 40.53   Downloaded rustls v0.23.40
+#12 40.58   Downloaded tracing v0.1.44
+#12 40.68   Downloaded regex-automata v0.4.19
+#12 40.75   Downloaded rquickjs-sys v0.11.0
+#12 40.85   Downloaded tokio v1.53.2
+#12 41.03   Downloaded ring v0.17.14
+#12 41.20   Downloaded linux-raw-sys v0.4.15
+#12 41.37   Downloaded libsqlite3-sys v0.30.1
+#12 41.62   Downloaded libsql-ffi v0.9.30
+#12 42.80    Compiling proc-macro2 v1.0.107
+#12 42.80    Compiling quote v1.0.47
+#12 42.80    Compiling unicode-ident v1.0.27
+#12 42.81    Compiling serde_core v1.0.229
+#12 43.02    Compiling serde v1.0.229
+#12 43.23    Compiling libc v0.2.191
+#12 43.40    Compiling cfg-if v1.0.5
+#12 43.50    Compiling pin-project-lite v0.2.18
+#12 43.62    Compiling find-msvc-tools v0.1.16
+#12 43.83    Compiling shlex v2.0.1
+#12 44.12    Compiling cc v1.12.0
+#12 44.39    Compiling syn v3.0.10
+#12 45.40    Compiling syn v2.0.119
+#12 45.94    Compiling futures-core v0.3.34
+#12 46.06    Compiling memchr v2.8.3
+#12 46.17    Compiling stable_deref_trait v1.2.1
+#12 46.25    Compiling version_check v0.9.5
+#12 46.52    Compiling generic-array v0.14.7
+#12 46.67    Compiling parking_lot_core v0.9.12
+#12 46.76    Compiling typenum v1.20.1
+#12 46.91    Compiling once_cell v1.21.4
+#12 47.11    Compiling scopeguard v1.2.0
+#12 47.20    Compiling itoa v1.0.19
+#12 47.38    Compiling equivalent v1.0.3
+#12 47.48    Compiling lock_api v0.4.14
+#12 47.71    Compiling litemap v0.8.3
+#12 47.92    Compiling subtle v2.6.1
+#12 48.11    Compiling writeable v0.6.4
+#12 48.16    Compiling utf_types v1.0.0
+#12 48.36    Compiling autocfg v1.5.1
+#12 48.43    Compiling utf8_iter v1.1.0
+#12 48.63    Compiling block-buffer v0.10.4
+#12 48.81    Compiling synstructure v0.14.0
+#12 48.83    Compiling icu_normalizer_data v2.4.0
+#12 49.08    Compiling socket2 v0.6.5
+#12 49.46    Compiling mio v1.2.5
+#12 49.62    Compiling icu_properties_data v2.4.0
+#12 49.93    Compiling num-traits v0.2.19
+#12 49.95    Compiling slab v0.4.12
+#12 50.14    Compiling futures-task v0.3.34
+#12 50.16    Compiling hashbrown v0.17.2
+#12 50.32    Compiling futures-io v0.3.34
+#12 50.34    Compiling serde_derive v1.0.229
+#12 50.45    Compiling zerofrom-derive v0.1.8
+#12 50.27    Compiling yoke-derive v0.8.4
+#12 49.50    Compiling zerovec-derive v0.11.7
+#12 50.20    Compiling zerofrom v0.1.8
+#12 50.33    Compiling displaydoc v0.2.7
+#12 50.42    Compiling yoke v0.8.4
+#12 50.59    Compiling tracing-attributes v0.1.31
+#12 50.62    Compiling zerovec v0.11.9
+#12 51.02    Compiling zerotrie v0.2.5
+#12 51.36    Compiling tinystr v0.8.5
+#12 51.39    Compiling potential_utf v0.1.6
+#12 51.54    Compiling icu_collections v2.4.0
+#12 51.57    Compiling icu_locale_core v2.4.0
+#12 51.89    Compiling indexmap v2.14.2
+#12 52.49    Compiling allocator-api2 v0.2.22
+#12 52.72    Compiling icu_provider v2.4.0
+#12 52.88    Compiling smallvec v1.16.6
+#12 52.92    Compiling bytes v1.12.2
+#12 53.05    Compiling icu_properties v2.4.0
+#12 53.37    Compiling getrandom v0.2.17
+#12 53.57    Compiling percent-encoding v2.3.2
+#12 53.59    Compiling zmij v1.0.23
+#12 53.61    Compiling parking_lot v0.12.5
+#12 53.89    Compiling either v1.19.0
+#12 53.99    Compiling tracing-core v0.1.36
+#12 54.01    Compiling ring v0.17.14
+#12 54.24    Compiling home v0.5.12
+#12 54.39    Compiling parking v2.2.1
+#12 54.52    Compiling log v0.4.35
+#12 54.54    Compiling zeroize v1.9.2
+#12 54.67    Compiling bitflags v2.13.2
+#12 54.70    Compiling zerocopy v0.8.66
+#12 54.71    Compiling rustls-pki-types v1.16.0
+#12 54.85    Compiling event-listener v5.4.2
+#12 55.08    Compiling errno v0.3.15
+#12 55.12    Compiling foldhash v0.2.0
+#12 55.21    Compiling futures-sink v0.3.34
+#12 55.27    Compiling signal-hook-registry v1.4.8
+#12 55.31    Compiling futures-channel v0.3.34
+#12 55.51    Compiling tracing v0.1.44
+#12 55.53    Compiling futures-macro v0.3.34
+#12 55.76    Compiling tokio-macros v2.7.2
+#12 56.20    Compiling crypto-common v0.1.7
+#12 56.31    Compiling untrusted v0.9.0
+#12 56.34    Compiling crossbeam-utils v0.8.23
+#12 56.42    Compiling libm v0.2.16
+#12 56.59    Compiling tokio v1.53.2
+#12 56.70    Compiling digest v0.10.7
+#12 56.91    Compiling futures-util v0.3.34
+#12 59.57    Compiling num-integer v0.1.47
+#12 59.93    Compiling ppv-lite86 v0.2.21
+#12 59.95    Compiling bigdecimal v0.4.11
+#12 60.26    Compiling rustls v0.23.40
+#12 60.52    Compiling cpufeatures v0.2.17
+#12 60.55    Compiling foldhash v0.1.5
+#12 60.60    Compiling iana-time-zone v0.1.65
+#12 60.62    Compiling thiserror v2.0.21
+#12 60.72    Compiling glob v0.3.4
+#12 60.81    Compiling hashbrown v0.15.5
+#12 61.09    Compiling clang-sys v1.9.1
+#12 61.21    Compiling num-bigint v0.4.8
+#12 61.38    Compiling rustls-webpki v0.103.17
+#12 62.69    Compiling webpki-roots v1.0.12
+#12 62.72    Compiling icu_normalizer v2.4.0
+#12 62.81    Compiling thiserror-impl v2.0.21
+#12 62.94    Compiling byteorder v1.5.0
+#12 63.23    Compiling rustix v0.38.44
+#12 63.35    Compiling crc-catalog v2.5.0
+#12 63.45    Compiling prettyplease v0.2.37
+#12 63.61    Compiling crc v3.4.0
+#12 63.68    Compiling idna_adapter v1.2.2
+#12 63.82    Compiling webpki-roots v0.26.11
+#12 63.91    Compiling crossbeam-queue v0.3.14
+#12 64.10    Compiling hashlink v0.10.0
+#12 64.51    Compiling rand_core v0.6.4
+#12 64.59    Compiling lazy_static v1.5.1
+#12 64.74    Compiling serde_json v1.0.154
+#12 64.88    Compiling linux-raw-sys v0.4.15
+#12 65.24    Compiling tinyvec v1.13.3
+#12 65.26    Compiling base64 v0.22.1
+#12 65.57    Compiling regex-syntax v0.8.12
+#12 65.62    Compiling minimal-lexical v0.2.1
+#12 65.85    Compiling nom v7.1.3
+#12 67.88    Compiling regex-automata v0.4.19
+#12 68.51    Compiling unicode-normalization v0.1.26
+#12 70.45    Compiling rand_chacha v0.3.1
+#12 70.87    Compiling idna v1.1.0
+#12 70.98    Compiling form_urlencoded v1.2.3
+#12 71.33    Compiling http v1.5.0
+#12 72.02    Compiling libloading v0.8.9
+#12 72.11    Compiling unicode-properties v0.1.5
+#12 72.17    Compiling unicode-bidi v0.3.18
+#12 72.29    Compiling bindgen v0.66.1
+#12 72.35    Compiling getrandom v0.4.3
+#12 72.45    Compiling http-body v1.1.0
+#12 72.53    Compiling stringprep v0.1.5
+#12 72.78    Compiling tokio-stream v0.1.19
+#12 72.87    Compiling url v2.5.9
+#12 72.89    Compiling which v4.4.2
+#12 73.14    Compiling futures-intrusive v0.5.0
+#12 73.27    Compiling rand v0.8.5
+#12 73.92    Compiling regex v1.13.2
+#12 74.34    Compiling cexpr v0.6.0
+#12 75.02    Compiling chrono v0.4.45
+#12 75.81    Compiling sha2 v0.10.9
+#12 75.88    Compiling hmac v0.12.1
+#12 75.99    Compiling atoi v2.0.0
+#12 76.10    Compiling rquickjs-sys v0.11.0
+#12 76.14    Compiling getrandom v0.3.4
+#12 76.39    Compiling lazycell v1.3.0
+#12 76.40    Compiling unicode-segmentation v1.13.3
+#12 76.42    Compiling rustc-hash v1.1.0
+#12 76.48    Compiling peeking_take_while v0.1.2
+#12 76.51    Compiling shlex v1.3.0
+#12 76.56    Compiling hex v0.4.3
+#12 76.68    Compiling whoami v1.6.1
+#12 76.82    Compiling uuid v1.29.3
+#12 76.84    Compiling heck v0.5.0
+#12 76.96    Compiling dotenvy v0.15.7
+#12 77.30    Compiling hkdf v0.12.4
+#12 77.67    Compiling sqlx-core v0.8.6 (https://github.com/windmill-labs/sqlx?rev=ac66fd0c03daf6a0c0e307a1a86d2a7c6cafa459#ac66fd0c)
+#12 78.89    Compiling md-5 v0.10.6
+#12 79.26    Compiling cmake v0.1.58
+#12 78.22    Compiling winnow v1.0.5
+#12 79.39    Compiling tower-service v0.3.3
+#12 79.48    Compiling httparse v1.10.1
+#12 79.68    Compiling toml_parser v1.1.7+spec-1.1.0
+#12 79.82    Compiling sqlx-postgres v0.8.6 (https://github.com/windmill-labs/sqlx?rev=ac66fd0c03daf6a0c0e307a1a86d2a7c6cafa459#ac66fd0c)
+#12 81.27    Compiling libsql-ffi v0.9.30
+#12 82.13    Compiling hashbrown v0.16.1
+#12 83.46    Compiling tower-layer v0.3.3
+#12 83.64    Compiling rustversion v1.0.23
+#12 83.82    Compiling toml_datetime v1.1.3+spec-1.1.0
+#12 84.02    Compiling toml_edit v0.25.21+spec-1.1.0
+#12 85.41    Compiling sqlx-macros-core v0.8.6 (https://github.com/windmill-labs/sqlx?rev=ac66fd0c03daf6a0c0e307a1a86d2a7c6cafa459#ac66fd0c)
+#12 87.84    Compiling rand_core v0.9.5
+#12 88.36    Compiling http-body-util v0.1.5
+#12 88.63    Compiling event-listener-strategy v0.5.4
+#12 88.75    Compiling zerocopy-derive v0.7.35
+#12 88.77    Compiling async-trait v0.1.92
+#12 89.50    Compiling anyhow v1.0.105
+#12 89.67    Compiling atomic-waker v1.1.2
+#12 89.82    Compiling httpdate v1.0.3
+#12 90.02    Compiling relative-path v2.0.4
+#12 90.28    Compiling thiserror v1.0.69
+#12 90.28    Compiling sync_wrapper v1.0.2
+#12 90.39    Compiling rquickjs-core v0.11.0
+#12 90.66    Compiling hyper v1.13.0
+#12 92.74    Compiling zerocopy v0.7.35
+#12 93.72    Compiling async-lock v3.5.0
+#12 94.26    Compiling sqlx-macros v0.8.6 (https://github.com/windmill-labs/sqlx?rev=ac66fd0c03daf6a0c0e307a1a86d2a7c6cafa459#ac66fd0c)
+#12 95.74    Compiling rand_chacha v0.9.0
+#12 96.13    Compiling proc-macro-crate v3.5.0
+#12 96.67    Compiling strum_macros v0.27.2
+#12 97.09    Compiling convert_case v0.6.0
+#12 97.44    Compiling convert_case v0.10.0
+#12 97.74    Compiling futures-executor v0.3.34
+#12 97.94    Compiling thiserror-impl v1.0.69
+#12 98.58    Compiling mime v0.3.18
+#12 98.64    Compiling ryu v1.0.23
+#12 98.81    Compiling fnv v1.0.7
+#12 98.81    Compiling ident_case v1.0.1
+#12 98.92    Compiling serde_urlencoded v0.7.1
+#12 98.96    Compiling rquickjs-macro v0.11.0
+#12 99.10    Compiling axum-core v0.4.5
+#12 99.22    Compiling strum v0.27.2
+#12 99.35    Compiling libsql-sys v0.9.30
+#12 99.94    Compiling sqlx v0.8.6 (https://github.com/windmill-labs/sqlx?rev=ac66fd0c03daf6a0c0e307a1a86d2a7c6cafa459#ac66fd0c)
+#12 100.2    Compiling futures v0.3.34
+#12 100.3    Compiling windmill-parser v1.890.0 (/tmp/tmp.toPK8tNpxe/backend/parsers/windmill-parser)
+#12 101.7    Compiling rand v0.9.5
+#12 101.8    Compiling matchers v0.2.0
+#12 102.6    Compiling hyper-util v0.1.21
+#12 102.6    Compiling tower v0.5.3
+#12 102.6    Compiling itertools v0.14.0
+#12 102.9    Compiling sharded-slab v0.1.7
+#12 103.0    Compiling tracing-log v0.2.0
+#12 103.3    Compiling serde_path_to_error v0.1.20
+#12 103.5    Compiling thread_local v1.1.10
+#12 103.7    Compiling nu-ansi-term v0.50.3
+#12 103.7    Compiling matchit v0.7.3
+#12 104.0    Compiling axum v0.7.9
+#12 104.0    Compiling tracing-subscriber v0.3.23
+#12 104.3    Compiling windmill-types v1.890.0 (/tmp/tmp.toPK8tNpxe/backend/windmill-types)
+#12 104.5    Compiling rquickjs v0.11.0
+#12 104.6    Compiling libsql v0.9.30
+#12 105.8    Compiling tower-http v0.5.2
+#12 106.1    Compiling tokio-test v0.4.6
+#12 106.4    Compiling async-recursion v1.2.0
+#12 109.0    Compiling windmill-local v0.1.0 (/tmp/tmp.toPK8tNpxe/backend/windmill-local)
+#12 112.3     Finished `test` profile [unoptimized] target(s) in 1m 48s
+#12 112.7      Running unittests src/lib.rs (target/debug/build/windmill-local/04ae48fed071c4ba/out/windmill_local-04ae48fed071c4ba)
+#12 112.7 
+#12 112.7 running 3 tests
+#12 112.7 test flow_executor::tests::fanout_preserves_order_and_reports_missing_reference ... ok
+#12 112.7 test flow_executor::tests::subflow_resolves_its_own_scope_and_fixture ... ok
+#12 112.9 test flow_executor::tests::expressions_are_javascript ... ok
+#12 112.9 
+#12 112.9 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.20s
+#12 112.9 
+#12 113.1 warning: unused workspace dependency `aws-sdk-sso`
+#12 113.1    --> Cargo.toml:698:1
+#12 113.1     |
+#12 113.1 698 | aws-sdk-sso = "=1.77.0"
+#12 113.1     | ^^^^^^^^^^^
+#12 113.1     |
+#12 113.1     = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+#12 113.1 help: consider removing the workspace dependency `aws-sdk-sso`
+#12 113.1 warning: unused workspace dependency `aws-sdk-ssooidc`
+#12 113.1    --> Cargo.toml:699:1
+#12 113.1     |
+#12 113.1 699 | aws-sdk-ssooidc = "=1.78.0"
+#12 113.1     | ^^^^^^^^^^^^^^^
+#12 113.1     |
+#12 113.1 help: consider removing the workspace dependency `aws-sdk-ssooidc`
+#12 113.1 warning: unused workspace dependency `bigdecimal`
+#12 113.1    --> Cargo.toml:601:1
+#12 113.1     |
+#12 113.1 601 | bigdecimal = {version = "^0"}
+#12 113.1     | ^^^^^^^^^^
+#12 113.1     |
+#12 113.1 help: consider removing the workspace dependency `bigdecimal`
+#12 113.1 warning: unused workspace dependency `getrandom`
+#12 113.1    --> Cargo.toml:632:1
+#12 113.1     |
+#12 113.1 632 | getrandom = "0.2"
+#12 113.1     | ^^^^^^^^^
+#12 113.1     |
+#12 113.1 help: consider removing the workspace dependency `getrandom`
+#12 113.1 warning: unused workspace dependency `headers`
+#12 113.1    --> Cargo.toml:463:1
+#12 113.1     |
+#12 113.1 463 | headers = "^0"
+#12 113.1     | ^^^^^^^
+#12 113.1     |
+#12 113.1 help: consider removing the workspace dependency `headers`
+#12 113.1 warning: unused workspace dependency `hyper-tls`
+#12 113.1    --> Cargo.toml:465:1
+#12 113.1     |
+#12 113.1 465 | hyper-tls = "^0.6"
+#12 113.1     | ^^^^^^^^^
+#12 113.1     |
+#12 113.1 help: consider removing the workspace dependency `hyper-tls`
+#12 113.1 warning: unused workspace dependency `json-pointer`
+#12 113.1    --> Cargo.toml:529:1
+#12 113.1     |
+#12 113.1 529 | json-pointer = "^0"
+#12 113.1     | ^^^^^^^^^^^^
+#12 113.1     |
+#12 113.1 help: consider removing the workspace dependency `json-pointer`
+#12 113.1 warning: unused workspace dependency `rand_core`
+#12 113.1    --> Cargo.toml:500:1
+#12 113.1     |
+#12 113.1 500 | rand_core = { version = "^0", features = ["std"] }
+#12 113.1     | ^^^^^^^^^
+#12 113.1     |
+#12 113.1 help: consider removing the workspace dependency `rand_core`
+#12 113.1 warning: unused workspace dependency `rdkafka-sys`
+#12 113.1    --> Cargo.toml:668:1
+#12 113.1     |
+#12 113.1 668 | rdkafka-sys = "=4.9.0"
+#12 113.1     | ^^^^^^^^^^^
+#12 113.1     |
+#12 113.1 help: consider removing the workspace dependency `rdkafka-sys`
+#12 113.1 warning: unused workspace dependency `windmill-parser-wac`
+#12 113.1    --> Cargo.toml:451:1
+#12 113.1     |
+#12 113.1 451 | windmill-parser-wac = { path = "./parsers/windmill-parser-wac" }
+#12 113.1     | ^^^^^^^^^^^^^^^^^^^
+#12 113.1     |
+#12 113.1 help: consider removing the workspace dependency `windmill-parser-wac`
+#12 113.1 warning: workspace (manifest) generated 10 warnings
+#12 114.3    Compiling zerofrom-derive v0.1.8
+#12 114.3    Compiling tokio v1.53.2
+#12 114.3    Compiling axum-core v0.4.5
+#12 114.3    Compiling libsql-sys v0.9.30
+#12 114.8    Compiling libsql v0.9.30
+#12 115.4    Compiling zerofrom v0.1.8
+#12 115.5    Compiling yoke v0.8.4
+#12 115.6    Compiling zerovec v0.11.9
+#12 115.8    Compiling zerotrie v0.2.5
+#12 116.1    Compiling tower-http v0.5.2
+#12 116.2    Compiling tinystr v0.8.5
+#12 116.4    Compiling icu_locale_core v2.4.0
+#12 116.4    Compiling potential_utf v0.1.6
+#12 116.5    Compiling icu_collections v2.4.0
+#12 117.3    Compiling icu_provider v2.4.0
+#12 117.5    Compiling icu_properties v2.4.0
+#12 117.5    Compiling icu_normalizer v2.4.0
+#12 118.6    Compiling idna_adapter v1.2.2
+#12 118.7    Compiling idna v1.1.0
+#12 118.9    Compiling url v2.5.9
+#12 119.2    Compiling tokio-stream v0.1.19
+#12 119.6    Compiling sqlx-core v0.8.6 (https://github.com/windmill-labs/sqlx?rev=ac66fd0c03daf6a0c0e307a1a86d2a7c6cafa459#ac66fd0c)
+#12 119.6    Compiling hyper v1.13.0
+#12 120.6    Compiling hyper-util v0.1.21
+#12 120.7    Compiling tower v0.5.3
+#12 121.0    Compiling axum v0.7.9
+#12 122.4    Compiling sqlx-postgres v0.8.6 (https://github.com/windmill-labs/sqlx?rev=ac66fd0c03daf6a0c0e307a1a86d2a7c6cafa459#ac66fd0c)
+#12 126.8    Compiling sqlx-macros-core v0.8.6 (https://github.com/windmill-labs/sqlx?rev=ac66fd0c03daf6a0c0e307a1a86d2a7c6cafa459#ac66fd0c)
+#12 128.3    Compiling sqlx-macros v0.8.6 (https://github.com/windmill-labs/sqlx?rev=ac66fd0c03daf6a0c0e307a1a86d2a7c6cafa459#ac66fd0c)
+#12 129.1    Compiling sqlx v0.8.6 (https://github.com/windmill-labs/sqlx?rev=ac66fd0c03daf6a0c0e307a1a86d2a7c6cafa459#ac66fd0c)
+#12 129.3    Compiling windmill-types v1.890.0 (/tmp/tmp.toPK8tNpxe/backend/windmill-types)
+#12 133.8    Compiling windmill-local v0.1.0 (/tmp/tmp.toPK8tNpxe/backend/windmill-local)
+#12 136.1     Finished `dev` profile [unoptimized] target(s) in 24.47s
+#12 140.2 npm WARN deprecated tar@6.2.1: Old versions of tar are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#12 141.9 ✨ Creating Fetch client
+#12 142.4 ✨ Done! Your client is located in: /tmp/tmp.toPK8tNpxe/cli/gen
+#12 142.5 Applying sed transformations...
+#12 142.5 Detected Linux - using GNU sed
+#12 142.5 ✓ Client generation completed
+#12 144.4 ✨ Creating Fetch client
+#12 144.9 ✨ Done! Your client is located in: /tmp/tmp.toPK8tNpxe/cli/windmill-utils-internal/src/gen
+#12 144.9 Applying sed transformations...
+#12 144.9 Detected Linux - using GNU sed
+#12 144.9 ✓ Client generation completed
+#12 144.9 bun install v1.4.5 (a7733435c)
+#12 146.4 
+#12 146.4 $ node ./prepare-yaml-validator.mjs
+#12 147.8 
+#12 147.8 added 12 packages in 1s
+#12 148.1 
+#12 148.1 > windmill-yaml-validator@1.890.0 gen
+#12 148.1 > node scripts/gen-schemas.js
+#12 148.1 
+#12 148.4 Generated 11 schemas in /tmp/tmp.toPK8tNpxe/windmill-yaml-validator/src/gen
+#12 148.5 
+#12 148.5 + @types/bun@1.3.9
+#12 148.5 + @types/diff@5.2.3
+#12 148.5 + @types/node@22.19.11
+#12 148.5 + @types/tar-stream@3.1.4
+#12 148.5 + @types/ws@8.18.1
+#12 148.5 + ajv@8.20.0
+#12 148.5 + tailwindcss@4.1.14
+#12 148.5 + typescript@5.9.3
+#12 148.5 + @cliffy/ansi@1.0.0
+#12 148.5 + @cliffy/command@1.0.0
+#12 148.5 + @cliffy/prompt@1.0.0
+#12 148.5 + @cliffy/table@1.0.0
+#12 148.5 + @windmill-labs/shared-utils@1.0.14
+#12 148.5 + diff@5.2.2
+#12 148.5 + esbuild@0.28.2
+#12 148.5 + get-port@7.1.0
+#12 148.5 + jszip@3.8.0
+#12 148.5 + minimatch@11.0.7
+#12 148.5 + open@10.2.0
+#12 148.5 + pg-gateway@0.3.0-beta.4
+#12 148.5 + svelte@5.56.8
+#12 148.5 + tar-stream@3.1.7
+#12 148.5 + windmill-parser-wasm-asset@1.830.0
+#12 148.5 + windmill-parser-wasm-csharp@1.880.1
+#12 148.5 + windmill-parser-wasm-go@1.761.0
+#12 148.5 + windmill-parser-wasm-java@1.510.1
+#12 148.5 + windmill-parser-wasm-nu@1.510.1
+#12 148.5 + windmill-parser-wasm-php@1.647.1
+#12 148.5 + windmill-parser-wasm-py@1.830.0
+#12 148.5 + windmill-parser-wasm-py-imports@1.830.0
+#12 148.5 + windmill-parser-wasm-r@1.668.1
+#12 148.5 + windmill-parser-wasm-regex@1.764.0
+#12 148.5 + windmill-parser-wasm-ruby@1.526.1
+#12 148.5 + windmill-parser-wasm-rust@1.647.1
+#12 148.5 + windmill-parser-wasm-ts@1.880.1
+#12 148.5 + windmill-parser-wasm-yaml@1.770.0
+#12 148.5 + windmill-yaml-validator@1.1.1
+#12 148.5 + ws@8.21.3
+#12 148.5 + yaml@2.9.1
+#12 148.5 
+#12 148.5 115 packages installed [3.54s]
+#12 148.6 Bundled 1212 modules in 109ms
+#12 148.6 
+#12 148.6   wmill-local.mjs  5.92 MB  (entry point)
+#12 148.6 
+#12 DONE 150.2s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 16.2s done
+#13 exporting manifest sha256:eabee05a3ace22c76ba45b1f77a0461df54da2209942cae4d3fe3095007ad9bb 0.0s done
+#13 exporting config sha256:fc72f1f2d5157754a9bf5a08819898d0af877fd1066a0f89c145fcb375fd2b93 0.0s done
+#13 exporting attestation manifest sha256:8e8dc11601e863f9476c020b9f85b98c95301f65a0ba8d15924ce0662d23e854 0.1s done
+#13 exporting manifest list sha256:1a1070f300012c06dadca23c3ebc96bf5d00ad7689e10a413e28c10a6b1d6ec7
+#13 exporting manifest list sha256:1a1070f300012c06dadca23c3ebc96bf5d00ad7689e10a413e28c10a6b1d6ec7 0.0s done
+#13 naming to docker.io/library/windmill-local-preview:review done
+#13 unpacking to docker.io/library/windmill-local-preview:review
+#13 unpacking to docker.io/library/windmill-local-preview:review 11.2s done
+#13 DONE 27.7s

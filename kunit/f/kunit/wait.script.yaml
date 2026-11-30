@@ -1,0 +1,3 @@
+summary: Inert benchmark boundary
+kind: script
+lock: '!inline f/kunit/wait.script.lock'

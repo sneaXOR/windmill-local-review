@@ -1,0 +1,4 @@
+$ python3 demo.py
+suites/iteration:0/collect 'dict' object has no attribute 'splitlines'
+suites/iteration:1/collect 'dict' object has no attribute 'splitlines'
+suite_count=2, both suites passed

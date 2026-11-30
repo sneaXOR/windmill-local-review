@@ -1,0 +1,3 @@
+summary: Inert benchmark boundary
+kind: script
+lock: '!inline f/monitoring/annotate.script.lock'
