@@ -1,0 +1,20 @@
+{
+  "backend": "pglite-1",
+  "database_connections": 1,
+  "server": "CE unknown-version",
+  "ready_seconds": 8.086,
+  "create": {
+    "request": "POST /api/w/admins/flows/create?skip_ci_tests=true",
+    "status": 201,
+    "body": "f/demo/child",
+    "seconds": 0.115
+  },
+  "parent": {
+    "request": "POST /api/w/admins/jobs/run/preview_flow",
+    "status": 201,
+    "body": "01a22e10-4290-4f24-7930-e0e2ac121242",
+    "success": true,
+    "result": 7
+  },
+  "database": "PostgreSQL 17.5 on wasm32-unknown-wasix, compiled by wasixcc 0.4.3, 32-bit (windmill require PG >= 14)"
+}

@@ -1,0 +1,7 @@
+Public base: c3b145b5b6f97833a4b7668104a497f2bbc313a7
+PASS independent: transaction-settings.patch
+PASS independent: single-connection-startup.patch
+PASS combined order: transaction-settings then single-connection-startup
+PASS combined order: single-connection-startup then transaction-settings
+6956f17ac573dcce46daefa3cd6bac1d373a3fb1d2ff452956f21acfe195539d  <workspace>/missions/Windmill-YC/final/windmill-postgres-shareable/patches/single-connection-startup.patch
+5d060e776413374ab7c12b440a1574ac2882c2b9bc2fc0ca9c9b2401ef0f531f  <workspace>/missions/Windmill-YC/final/windmill-postgres-shareable/patches/transaction-settings.patch

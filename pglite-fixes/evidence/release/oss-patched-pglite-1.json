@@ -1,0 +1,6 @@
+{
+  "backend": "pglite-1",
+  "database_connections": 1,
+  "driver_error": "RuntimeError: Windmill exited with code 1",
+  "database": "PostgreSQL 17.5 on wasm32-unknown-wasix, compiled by wasixcc 0.4.3, 32-bit (windmill require PG >= 14)"
+}

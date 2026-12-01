@@ -1,0 +1,51 @@
+
+running 46 tests
+test schedule_push::test_cron_with_no_run_left_disables_schedule ... ok
+test schedule_push::test_disabled_schedule_no_side_effects ... ok
+test schedule_push::test_failure_disable_rolls_back_on_drop ... ok
+test schedule_push::test_find_unarmed_schedules ... ok
+test schedule_push::test_handle_disabled_schedule ... ok
+test schedule_push::test_handle_enabled_pushes_next_job ... ok
+test schedule_push::test_handle_on_behalf_of_email ... ok
+test schedule_push::test_handle_path_mismatch ... ok
+test schedule_push::test_handle_push_failure_disables_schedule ... ok
+test schedule_push::test_invariant_failure_means_disabled_after_commit ... ok
+test schedule_push::test_invariant_rollback_preserves_schedule_for_retry ... ok
+test schedule_push::test_invariant_success_means_tick_committed ... ok
+test schedule_push::test_path_mismatch_no_side_effects ... ok
+test schedule_push::test_push_clock_shift ... ok
+test schedule_push::test_push_duplicate_skipped ... ok
+test schedule_push::test_push_failure_schedule_not_in_db ... ok
+test schedule_push::test_push_failure_stores_error_message ... ok
+test schedule_push::test_push_flow_not_found ... ok
+test schedule_push::test_push_flow_on_behalf_of_email ... ok
+test schedule_push::test_push_flow_schedule ... ok
+test schedule_push::test_push_holds_one_connection ... ok
+test schedule_push::test_push_hub_script_schedule ... ok
+test schedule_push::test_push_invalid_args ... ok
+test schedule_push::test_push_invalid_cron ... ok
+test schedule_push::test_push_invalid_timezone ... ok
+test schedule_push::test_push_parses_target ... ok
+test schedule_push::test_push_paused_schedule ... ok
+test schedule_push::test_push_reserved_prefix_no_config_falls_through_to_script ... ok
+test schedule_push::test_push_script_not_found ... ok
+test schedule_push::test_push_script_on_behalf_of_email ... ok
+test schedule_push::test_push_script_schedule ... ok
+test schedule_push::test_push_script_with_retry ... ok
+test schedule_push::test_push_script_with_retry_keeps_concurrency ... ok
+test schedule_push::test_push_tracks_late_run_streak ... ok
+test schedule_push::test_push_with_args ... ok
+test schedule_push::test_rearm_schedule_never_disables ... ok
+test schedule_push::test_rearm_schedule_pushes_next_occurrence ... ok
+test schedule_push::test_rearm_schedule_skips_already_armed ... ok
+test schedule_push::test_rearm_schedule_skips_disabled ... ok
+test schedule_push::test_success_atomic_with_commit ... ok
+test schedule_push::test_success_rolls_back_on_drop ... ok
+test schedule_push::test_sync_disable_clears_managed_row_and_queued_occurrence ... ok
+test schedule_push::test_try_schedule_flow ... ok
+test schedule_push::test_try_schedule_with_retry ... ok
+test schedule_push::test_tx_usable_after_failure ... ok
+test schedule_push::test_tx_usable_after_success ... ok
+
+test result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 428.64s
+

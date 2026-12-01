@@ -1,0 +1,20 @@
+{
+  "backend": "native-1",
+  "database_connections": 1,
+  "server": "CE unknown-version",
+  "ready_seconds": 12.038,
+  "create": {
+    "request": "POST /api/w/admins/flows/create?skip_ci_tests=true",
+    "status": 201,
+    "body": "f/demo/child",
+    "seconds": 0.048
+  },
+  "parent": {
+    "request": "POST /api/w/admins/jobs/run/preview_flow",
+    "status": 201,
+    "body": "01a22d7c-aee3-b1e4-ec62-7fbc6afa4aaf",
+    "success": true,
+    "result": 7
+  },
+  "database": "PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit (windmill require PG >= 14)"
+}

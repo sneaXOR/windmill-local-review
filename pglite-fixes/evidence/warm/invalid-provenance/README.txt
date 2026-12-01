@@ -1,0 +1,1 @@
+INVALID COMPARISON: stock binary and source diff matched patched. Kept for audit only. Excluded from final results. Corrected stock rerun uses clean production sources and a distinct recorded binary.

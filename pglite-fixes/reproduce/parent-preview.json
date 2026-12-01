@@ -1,0 +1,18 @@
+{
+  "path": "f/demo/parent",
+  "args": {"a": 4},
+  "value": {
+    "modules": [
+      {
+        "id": "child",
+        "value": {
+          "type": "flow",
+          "path": "f/demo/child",
+          "input_transforms": {
+            "a": {"type": "javascript", "expr": "flow_input.a"}
+          }
+        }
+      }
+    ]
+  }
+}

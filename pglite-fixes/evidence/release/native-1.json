@@ -1,0 +1,13 @@
+{
+  "backend": "native-1",
+  "database_connections": 1,
+  "server": "CE v1.893.0",
+  "ready_seconds": 9.546,
+  "create": {
+    "request": "POST /api/w/admins/flows/create?skip_ci_tests=true",
+    "status": 400,
+    "body": "SqlErr: pool timed out while waiting for an open connection @mod.rs:119:21",
+    "seconds": 30.054
+  },
+  "database": "PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit (windmill require PG >= 14)"
+}

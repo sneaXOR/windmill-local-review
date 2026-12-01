@@ -1,0 +1,92 @@
+{
+  "stock": [
+    {
+      "scenario": "serial",
+      "n": 80,
+      "seconds": 0.412782419,
+      "ops_per_second": 193.80670376855366,
+      "median_ms": 4.817189,
+      "p95_ms": 5.762536000000001,
+      "individual_settings_insert_attempts": 0,
+      "settings_handle_insert_attempts": 0,
+      "logged_statements": 490
+    },
+    {
+      "scenario": "parallel",
+      "n": 80,
+      "seconds": 0.377979971,
+      "ops_per_second": 211.651426366187,
+      "median_ms": 15.795039000000001,
+      "p95_ms": 168.000925,
+      "individual_settings_insert_attempts": 0,
+      "settings_handle_insert_attempts": 0,
+      "logged_statements": 544
+    },
+    {
+      "scenario": "mixed",
+      "n": 80,
+      "seconds": 0.268335543,
+      "ops_per_second": 298.1341908924827,
+      "median_ms": 16.185831,
+      "p95_ms": 30.17044,
+      "individual_settings_insert_attempts": 0,
+      "settings_handle_insert_attempts": 0,
+      "logged_statements": 619
+    },
+    {
+      "scenario": "held_new_hash",
+      "blocked_at_100ms": false,
+      "completion_ms": 101.830589
+    },
+    {
+      "scenario": "held_new_hash_isolated",
+      "blocked_at_100ms": false,
+      "completion_ms": 102.32023899999999
+    }
+  ],
+  "patched": [
+    {
+      "scenario": "serial",
+      "n": 80,
+      "seconds": 0.401010336,
+      "ops_per_second": 199.49610475875613,
+      "median_ms": 4.677581999999999,
+      "p95_ms": 5.450014,
+      "individual_settings_insert_attempts": 80,
+      "settings_handle_insert_attempts": 80,
+      "logged_statements": 650
+    },
+    {
+      "scenario": "parallel",
+      "n": 80,
+      "seconds": 0.38685733,
+      "ops_per_second": 206.79458238519095,
+      "median_ms": 17.923364,
+      "p95_ms": 157.732078,
+      "individual_settings_insert_attempts": 80,
+      "settings_handle_insert_attempts": 80,
+      "logged_statements": 704
+    },
+    {
+      "scenario": "mixed",
+      "n": 80,
+      "seconds": 0.284592204,
+      "ops_per_second": 281.1039757083437,
+      "median_ms": 18.091875,
+      "p95_ms": 29.348903,
+      "individual_settings_insert_attempts": 40,
+      "settings_handle_insert_attempts": 40,
+      "logged_statements": 699
+    },
+    {
+      "scenario": "held_new_hash",
+      "blocked_at_100ms": true,
+      "completion_ms": 105.651606
+    },
+    {
+      "scenario": "held_new_hash_isolated",
+      "blocked_at_100ms": true,
+      "completion_ms": 122.23554
+    }
+  ]
+}

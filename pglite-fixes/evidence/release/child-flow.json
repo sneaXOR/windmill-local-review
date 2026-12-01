@@ -1,0 +1,19 @@
+{
+  "path": "f/demo/child",
+  "summary": "Local subflow",
+  "value": {
+    "modules": [
+      {
+        "id": "add",
+        "value": {
+          "type": "rawscript",
+          "language": "python3",
+          "content": "def main(a):\n    return a+3\n",
+          "input_transforms": {
+            "a": {"type": "javascript", "expr": "flow_input.a"}
+          }
+        }
+      }
+    ]
+  }
+}

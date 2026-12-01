@@ -1,0 +1,54 @@
+{
+  "backend": "native-1-observe",
+  "database_connections": 1,
+  "server": "CE v1.893.0",
+  "ready_seconds": 9.546,
+  "pg_stat_activity": [
+    {
+      "seconds": 2.021,
+      "clients": [
+        {
+          "pid": 108,
+          "application_name": "",
+          "state": "idle in transaction",
+          "wait_event_type": "Client",
+          "wait_event": "ClientRead",
+          "query": "INSERT INTO audit_partitioned\n        (workspace_id, username, operation, action_kind, resource, parameters, email, span,\n         client_ip, user_agent, peer_ip, forwarded_for)\n        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)"
+        }
+      ]
+    },
+    {
+      "seconds": 7.042,
+      "clients": [
+        {
+          "pid": 108,
+          "application_name": "",
+          "state": "idle in transaction",
+          "wait_event_type": "Client",
+          "wait_event": "ClientRead",
+          "query": "INSERT INTO audit_partitioned\n        (workspace_id, username, operation, action_kind, resource, parameters, email, span,\n         client_ip, user_agent, peer_ip, forwarded_for)\n        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)"
+        }
+      ]
+    },
+    {
+      "seconds": 20.063,
+      "clients": [
+        {
+          "pid": 108,
+          "application_name": "",
+          "state": "idle in transaction",
+          "wait_event_type": "Client",
+          "wait_event": "ClientRead",
+          "query": "INSERT INTO audit_partitioned\n        (workspace_id, username, operation, action_kind, resource, parameters, email, span,\n         client_ip, user_agent, peer_ip, forwarded_for)\n        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)"
+        }
+      ]
+    }
+  ],
+  "create": {
+    "request": "POST /api/w/admins/flows/create?skip_ci_tests=true",
+    "status": 400,
+    "body": "SqlErr: pool timed out while waiting for an open connection @mod.rs:119:21",
+    "seconds": 30.05
+  },
+  "database": "PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit (windmill require PG >= 14)"
+}

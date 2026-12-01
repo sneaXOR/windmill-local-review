@@ -1,0 +1,64 @@
+diff --git a/backend/src/db_connect.rs b/backend/src/db_connect.rs
+index ab12ae6..128d812 100644
+--- a/backend/src/db_connect.rs
++++ b/backend/src/db_connect.rs
+@@ -14,7 +14,7 @@ pub const DEFAULT_MAX_CONNECTIONS_OPERATOR: u32 = 2;
+ pub async fn initial_connection() -> Result<sqlx::Pool<sqlx::Postgres>, error::Error> {
+     let connect_options = get_database_url().await?.connect_options().await?;
+     sqlx::postgres::PgPoolOptions::new()
+-        .max_connections(2)
++        .max_connections(if single_connection_requested() { 1 } else { 2 })
+         .connect_with(connect_options)
+         .await
+         .map_err(|err| Error::ConnectingToDatabase(err.to_string()))
+@@ -203,3 +203,8 @@ pub async fn connect(
+         .await
+         .map_err(|err| Error::ConnectingToDatabase(err.to_string()))
+ }
++
++/// Match the runtime pool configuration without changing its validation.
++pub fn single_connection_requested() -> bool {
++    std::env::var("DATABASE_CONNECTIONS").ok().and_then(|value| value.parse::<u32>().ok()) == Some(1)
++}
+diff --git a/backend/src/main.rs b/backend/src/main.rs
+index f865432..67a7f21 100644
+--- a/backend/src/main.rs
++++ b/backend/src/main.rs
+@@ -855,6 +855,11 @@ async fn windmill_main() -> anyhow::Result<()> {
+                 } else {
+                     migration_handle =
+                         windmill_api::migrate_db(&db, killpill_rx.resubscribe()).await?;
++                    if crate::db_connect::single_connection_requested() {
++                        if let Some(handle) = migration_handle.take() {
++                            handle.await?;
++                        }
++                    }
+                 }
+             } else {
+                 tracing::info!("SKIP_MIGRATION set, skipping db migration...")
+@@ -985,6 +990,13 @@ async fn windmill_main() -> anyhow::Result<()> {
+         // Drop the initial connection pool before creating the main one.
+         // With low PostgreSQL max_connections, both pools existing simultaneously
+         // can exhaust all available connection slots, causing connect_db to hang.
++        if crate::db_connect::single_connection_requested() {
++            // Single-client embedded PostgreSQL cannot accept the main pool until
++            // bootstrap and its background connection have finished.
++            if let Some(db) = conn.as_sql() {
++                db.close().await;
++            }
++        }
+         drop(conn);
+ 
+         let db = crate::db_connect::connect_db(
+diff --git a/backend/windmill-api/src/db.rs b/backend/windmill-api/src/db.rs
+index c691acf..8141d0f 100644
+--- a/backend/windmill-api/src/db.rs
++++ b/backend/windmill-api/src/db.rs
+@@ -425,6 +425,7 @@ pub async fn migrate(
+     if let Err(e) = seed_instance_python_version(custom_migrator.connection(), new_instance).await {
+         tracing::error!("Could not record the instance python version: {e:#}");
+     }
++    drop(custom_migrator);
+     Ok(Some(crate::live_migrations::spawn_background_migrations(
+         db.clone(),
+         killpill_rx,

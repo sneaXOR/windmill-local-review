@@ -1,0 +1,9 @@
+Packaging verification — 2026-11-30
+Local Markdown links checked: 76
+Missing or escaping links: 0
+Both patches independently apply on public c3b145b5b6f97833a4b7668104a497f2bbc313a7; both combined orders also pass (patch-application.txt).
+Main and startup patch SHA256 digests unchanged from the accepted contribution.
+Bundled shell scripts pass bash -n. Copied tests and HTTP driver retain original content.
+Public source GitHub URL, repository URL and pinned Python asset URL returned HTTP 200 on HEAD checks.
+Independent final packaging review: docs/REVIEW.md.
+No engine development or new clean-machine runtime validation performed during packaging.

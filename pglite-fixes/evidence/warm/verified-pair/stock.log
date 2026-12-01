@@ -1,0 +1,11 @@
+
+running 1 test
+MEASURE {"scenario":"serial","n":80,"seconds":0.417484913,"ops_per_second":191.62369108174215,"median_ms":4.8211260000000005,"p95_ms":6.774194}
+MEASURE {"scenario":"parallel","n":80,"seconds":0.411945958,"ops_per_second":194.2002305069346,"median_ms":16.837802999999997,"p95_ms":187.058962}
+MEASURE {"scenario":"mixed","n":80,"seconds":0.29907794,"ops_per_second":267.48880241718933,"median_ms":18.291897000000002,"p95_ms":30.332069}
+MEASURE {"scenario":"held_new_hash","blocked_at_100ms":false,"completion_ms":102.414907}
+MEASURE {"scenario":"held_new_hash_isolated","blocked_at_100ms":false,"completion_ms":101.40086500000001}
+test measure_warm_settings ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.32s
+

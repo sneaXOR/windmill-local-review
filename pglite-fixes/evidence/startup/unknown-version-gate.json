@@ -1,0 +1,24 @@
+{
+  "backend": "pglite-1",
+  "database_connections": 1,
+  "server": "CE unknown-version",
+  "ready_seconds": 10.225,
+  "create": {
+    "request": "POST /api/w/admins/flows/create?skip_ci_tests=true",
+    "status": 500,
+    "body": "Debouncing is unavailable due to some workers being behind. Do not use the feature or make sure all workers run at least 1.566.0",
+    "seconds": 0.016
+  },
+  "persisted": {
+    "settings": [],
+    "migrations": [
+      "v2_finalize_job_completed",
+      "fix_flow_versioning_2",
+      "retire_legacy_hub_sync_script",
+      "audit_partitioned_workspace_operation_index",
+      "retire_legacy_audit_table"
+    ]
+  },
+  "driver_error": "Nondefault runnable settings were not persisted",
+  "database": "PostgreSQL 17.5 on wasm32-unknown-wasix, compiled by wasixcc 0.4.3, 32-bit (windmill require PG >= 14)"
+}

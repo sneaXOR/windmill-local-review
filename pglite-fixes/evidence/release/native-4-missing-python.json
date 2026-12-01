@@ -1,0 +1,28 @@
+{
+  "backend": "native-4",
+  "database_connections": 4,
+  "server": "CE v1.893.0",
+  "ready_seconds": 10.04,
+  "create": {
+    "request": "POST /api/w/admins/flows/create?skip_ci_tests=true",
+    "status": 201,
+    "body": "f/demo/child",
+    "seconds": 0.055
+  },
+  "parent": {
+    "request": "POST /api/w/admins/jobs/run/preview_flow",
+    "status": 201,
+    "body": "01a22d01-ed00-c080-e2eb-84faf2a364bf",
+    "success": false,
+    "result": {
+      "error": {
+        "name": "ExecutionErr",
+        "message": "exit code for \"uv\": 1, last log lines:\nHON (3.13)\nerror: Failed to install cpython-3.13.18-linux-x86_64-gnu\n  cause: Failed to download `https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.13.18%2B20261110-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz`\n  cause: Network connectivity is disabled, but the requested data wasn't found in the cache: https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.13.18%2B20261110-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz\nError while getting python from uv, falling back to system python: ExitStatus(\"uv\", 1)",
+        "step_id": "add",
+        "exit_code": 1
+      }
+    }
+  },
+  "driver_error": "RuntimeError: Expected the named child to return 7",
+  "database": "PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit (windmill require PG >= 14)"
+}

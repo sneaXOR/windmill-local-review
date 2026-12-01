@@ -1,0 +1,200 @@
+{
+  "serial": {
+    "stock": {
+      "median_ms": {
+        "median": 4.66089,
+        "min": 4.033964999999999,
+        "max": 4.817189
+      },
+      "p95_ms": {
+        "median": 5.762536000000001,
+        "min": 4.8991620000000005,
+        "max": 5.765550999999999
+      },
+      "ops_per_second": {
+        "median": 201.3343109322135,
+        "min": 193.80670376855366,
+        "max": 229.98368676838217
+      },
+      "logged_statements": {
+        "median": 490,
+        "min": 490,
+        "max": 490
+      },
+      "individual_settings_insert_attempts": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "settings_handle_insert_attempts": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "patched": {
+      "median_ms": {
+        "median": 4.677581999999999,
+        "min": 4.6596720000000005,
+        "max": 4.810867
+      },
+      "p95_ms": {
+        "median": 5.690195999999999,
+        "min": 5.450014,
+        "max": 5.717156
+      },
+      "ops_per_second": {
+        "median": 197.7040700484302,
+        "min": 195.36024736084727,
+        "max": 199.49610475875613
+      },
+      "logged_statements": {
+        "median": 650,
+        "min": 650,
+        "max": 650
+      },
+      "individual_settings_insert_attempts": {
+        "median": 80,
+        "min": 80,
+        "max": 80
+      },
+      "settings_handle_insert_attempts": {
+        "median": 80,
+        "min": 80,
+        "max": 80
+      }
+    }
+  },
+  "parallel": {
+    "stock": {
+      "median_ms": {
+        "median": 15.795039000000001,
+        "min": 15.505991999999999,
+        "max": 17.349911
+      },
+      "p95_ms": {
+        "median": 168.000925,
+        "min": 152.458786,
+        "max": 218.109196
+      },
+      "ops_per_second": {
+        "median": 211.651426366187,
+        "min": 177.9400254701128,
+        "max": 223.81954710165002
+      },
+      "logged_statements": {
+        "median": 544,
+        "min": 544,
+        "max": 544
+      },
+      "individual_settings_insert_attempts": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "settings_handle_insert_attempts": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "patched": {
+      "median_ms": {
+        "median": 17.440099,
+        "min": 16.884292,
+        "max": 17.923364
+      },
+      "p95_ms": {
+        "median": 157.008222,
+        "min": 154.87109099999998,
+        "max": 157.732078
+      },
+      "ops_per_second": {
+        "median": 209.17366456289906,
+        "min": 206.79458238519095,
+        "max": 212.58381439079702
+      },
+      "logged_statements": {
+        "median": 704,
+        "min": 704,
+        "max": 704
+      },
+      "individual_settings_insert_attempts": {
+        "median": 80,
+        "min": 80,
+        "max": 80
+      },
+      "settings_handle_insert_attempts": {
+        "median": 80,
+        "min": 80,
+        "max": 80
+      }
+    }
+  },
+  "mixed": {
+    "stock": {
+      "median_ms": {
+        "median": 16.185831,
+        "min": 16.133402,
+        "max": 17.96457
+      },
+      "p95_ms": {
+        "median": 30.17044,
+        "min": 28.204311999999998,
+        "max": 30.495068
+      },
+      "ops_per_second": {
+        "median": 298.1341908924827,
+        "min": 268.42440541133806,
+        "max": 302.1899916450133
+      },
+      "logged_statements": {
+        "median": 619,
+        "min": 619,
+        "max": 619
+      },
+      "individual_settings_insert_attempts": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "settings_handle_insert_attempts": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "patched": {
+      "median_ms": {
+        "median": 17.446523,
+        "min": 16.862348,
+        "max": 18.091875
+      },
+      "p95_ms": {
+        "median": 28.549426,
+        "min": 28.454547,
+        "max": 29.348903
+      },
+      "ops_per_second": {
+        "median": 283.9321793066068,
+        "min": 281.1039757083437,
+        "max": 286.81921885380893
+      },
+      "logged_statements": {
+        "median": 699,
+        "min": 699,
+        "max": 699
+      },
+      "individual_settings_insert_attempts": {
+        "median": 40,
+        "min": 40,
+        "max": 40
+      },
+      "settings_handle_insert_attempts": {
+        "median": 40,
+        "min": 40,
+        "max": 40
+      }
+    }
+  }
+}

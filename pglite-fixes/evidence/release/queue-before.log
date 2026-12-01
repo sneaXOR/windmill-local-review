@@ -1,0 +1,12 @@
+
+running 1 test
+test flow_dependencies_use_the_held_connection ... FAILED
+
+failures:
+
+failures:
+    flow_dependencies_use_the_held_connection
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.75s
+
+Error: SqlErr: pool timed out while waiting for an open connection @mod.rs:119:21

@@ -1,0 +1,117 @@
+Binary is in 'standalone' mode
+Running in standalone mode
+Connecting to database...
+PostgreSQL version: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit (windmill require PG >= 14)
+OTEL settings loaded: tracing (false), logs (false, without audit: false), audit logs endpoint (None), metrics (false), endpoint (None), headers defined: (false)
+Database connected
+2026-11-30T20:12:36.276747Z  INFO windmill-api/src/db.rs:193: Acquiring global PG lock for potential migration with pid: Some(201)
+2026-11-30T20:12:36.278284Z  INFO windmill-api/src/db.rs:219: Acquired global PG lock
+2026-11-30T20:12:36.284169Z  INFO windmill-api/src/db.rs:234: Releasing PG lock
+2026-11-30T20:12:36.285613Z  INFO windmill-api/src/db.rs:242: Released PG lock
+2026-11-30T20:12:36.292840Z  INFO src/cgroups.rs:55: memory.oom.group already disabled at "/sys/fs/cgroup/init.scope"
+2026-11-30T20:12:36.293144Z  INFO src/main.rs:937: Worker oom_score_adj=0, jobs get 1000 (gap=1000)
+2026-11-30T20:12:36.337317Z  INFO src/main.rs:1026: 
+##############################
+Windmill Community Edition v1.893.0-4-gc3b145b
+##############################
+2026-11-30T20:12:36.337619Z  INFO src/main.rs:2303: config: MODE: standalone, NUM_WORKERS: 1, BASE_URL: http://127.0.0.1:18000, SERVER_BIND_ADDR: 127.0.0.1, PORT: 18000, PATH: /usr/sbin:/usr/bin:/sbin:/bin, HOME: /tmp/tmp.kaNLZjTy4Q/home, DATABASE_CONNECTIONS: 4, WORKER_GROUP: default
+2026-11-30T20:12:36.384319Z  INFO windmill-common/src/worker.rs:2753: Loading config from WORKER_GROUP: default
+2026-11-30T20:12:36.386875Z  INFO src/monitor.rs:6264: Reloading worker config...
+2026-11-30T20:12:36.387580Z  INFO windmill-api-debug/src/lib.rs:126: Debug signing key initialized from JWT_SECRET
+2026-11-30T20:12:36.400884Z  INFO windmill-common/src/worker.rs:1217: Loaded setting custom_tags, common: ["chromium"], per-workspace: {}
+2026-11-30T20:12:36.401358Z  INFO src/monitor.rs:560: Reloading smtp config...
+2026-11-30T20:12:36.401544Z  WARN windmill-common/src/server.rs:46: SMTP not configured
+2026-11-30T20:12:36.401714Z  INFO src/monitor.rs:4069: Loaded hub_api_secret setting to None
+2026-11-30T20:12:36.401922Z  INFO src/monitor.rs:4069: Loaded saml_metadata setting to None
+2026-11-30T20:12:36.402140Z  INFO src/monitor.rs:4069: Loaded scim_token setting to None
+2026-11-30T20:12:36.408296Z  INFO src/monitor.rs:4069: Loaded job_default_timeout setting to None
+2026-11-30T20:12:36.408509Z  INFO src/monitor.rs:4069: Loaded nsjail_tmpfs_size_mb setting to None
+2026-11-30T20:12:36.408622Z  INFO src/monitor.rs:4069: Loaded nsjail_tmp_backing setting to None
+2026-11-30T20:12:36.408727Z  INFO src/monitor.rs:4069: Loaded sandbox_image_max_size_mb setting to None
+2026-11-30T20:12:36.408822Z  INFO src/monitor.rs:4069: Loaded sandbox_image_cache_max_mb setting to None
+2026-11-30T20:12:36.408918Z  INFO src/monitor.rs:4069: Loaded sandbox_image_pull_policy setting to None
+2026-11-30T20:12:36.409013Z  INFO src/monitor.rs:4069: Loaded sandbox_image_default_registry setting to None
+2026-11-30T20:12:36.409132Z  INFO src/monitor.rs:3509: Loaded setting SANDBOX_REGISTRY_AUTH (redacted), configured=false
+2026-11-30T20:12:36.409229Z  INFO src/monitor.rs:4069: Loaded pip_extra_index_url setting to None
+2026-11-30T20:12:36.409326Z  INFO src/monitor.rs:4069: Loaded pip_index_url setting to None
+2026-11-30T20:12:36.409420Z  INFO src/monitor.rs:4069: Loaded uv_index_strategy setting to None
+2026-11-30T20:12:36.409514Z  INFO src/monitor.rs:4069: Loaded uv_exclude_newer setting to None
+2026-11-30T20:12:36.409608Z  INFO src/monitor.rs:4069: Loaded uv_python_install_mirror setting to None
+2026-11-30T20:12:36.409711Z  INFO src/monitor.rs:4069: Loaded bun_install_min_release_age setting to None
+2026-11-30T20:12:36.409806Z  INFO src/monitor.rs:4069: Loaded npm_config_registry setting to None
+2026-11-30T20:12:36.409901Z  INFO src/monitor.rs:4069: Loaded bunfig_install_scopes setting to None
+2026-11-30T20:12:36.409994Z  INFO src/monitor.rs:4069: Loaded npmrc setting to None
+2026-11-30T20:12:36.410098Z  INFO src/monitor.rs:4055: Loaded setting instance_python_version from db config: <redacted string, 4 bytes>
+2026-11-30T20:12:36.410209Z  INFO src/monitor.rs:4069: Loaded nuget_config setting to None
+2026-11-30T20:12:36.410302Z  INFO src/monitor.rs:4069: Loaded powershell_repo_url setting to None
+2026-11-30T20:12:36.410396Z  INFO src/monitor.rs:4069: Loaded powershell_repo_pat setting to None
+2026-11-30T20:12:36.410503Z  INFO src/monitor.rs:4069: Loaded maven_repos setting to None
+2026-11-30T20:12:36.410597Z  INFO src/monitor.rs:4069: Loaded maven_settings_xml setting to None
+2026-11-30T20:12:36.410701Z  INFO src/monitor.rs:4195: Loaded ruby_repos setting to None
+2026-11-30T20:12:36.410796Z  INFO src/monitor.rs:4069: Loaded cran_repo_url setting to None
+2026-11-30T20:12:36.410889Z  INFO src/monitor.rs:4069: Loaded cargo_registries setting to None
+2026-11-30T20:12:36.428440Z  INFO windmill-common/src/client_ip.rs:529: Client IP: trusting 127.0.0.0/8, ::1/128, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, fc00::/7 as proxies
+2026-11-30T20:12:36.428615Z  WARN windmill-common/src/client_ip.rs:511: Client IP: a whole private range is trusted as proxies, so any host on the private network, a Windmill job included, can name its own client address, which token IP allowlists then accept. List your reverse proxies' addresses on the Client IP instance settings page (or in TRUSTED_PROXIES) to trust only them.
+2026-11-30T20:12:36.429063Z  INFO windmill-api-debug/src/lib.rs:126: Debug signing key initialized from JWT_SECRET
+2026-11-30T20:12:36.430243Z  INFO windmill-api/src/lib.rs:567: SMTP server not started because email domain is not set
+2026-11-30T20:12:36.430249Z  INFO src/main.rs:1386: Initialized notify event polling with last_event_id: 9
+2026-11-30T20:12:36.430470Z  INFO src/main.rs:1407: migration job finished
+2026-11-30T20:12:36.430800Z  INFO windmill-api/src/triggers/listener.rs:36: Starting trigger listeners based on available features...
+2026-11-30T20:12:36.430897Z  INFO windmill-api/src/triggers/listener.rs:110: All available trigger listeners have been started
+2026-11-30T20:12:36.431591Z  INFO src/main.rs:2381: Starting 1 workers and SLEEP_QUEUE=25ms
+2026-11-30T20:12:36.432553Z  WARN windmill-worker/src/worker.rs:459: tini not found at 'tini'. Install tini for correct OOM exit codes, or set UNSHARE_TINI_PATH.
+2026-11-30T20:12:36.433460Z  INFO windmill-api/src/health.rs:372: health check completed status="healthy" database_healthy=true workers_alive=1
+2026-11-30T20:12:36.436668Z  INFO windmill-worker/src/worker.rs:502: PID namespace isolation enabled. Flags: --user --map-root-user --pid --fork --mount-proc
+2026-11-30T20:12:36.441647Z  WARN windmill-worker/src/worker.rs:1393: nsjail not found at 'nsjail'. Nsjail sandboxing will NOT be available. If using a custom image, ensure nsjail is installed. Isolation was not requested for this worker, so this is not an error.
+2026-11-30T20:12:36.450730Z  WARN windmill-common/src/external_ip.rs:57: failed to get external IP, workers of this process will report it as unretrievable error="error sending request for url (https://hub.windmill.dev/getip)"
+2026-11-30T20:12:36.455618Z  INFO windmill-worker/src/worker.rs:3502: listening for jobs, WORKER_GROUP: default, config: WorkerConfig { worker_tags: ["ansible", "bash", "bun", "csharp", "dbt", "deno", "dependency", "duckdb", "flow", "go", "hub", "java", "nu", "other", "php", "powershell", "python3", "rlang", "ruby", "rust"], priority_tags_sorted: [PriorityTags { priority: 0, tags: ["ansible", "bash", "bun", "csharp", "dbt", "deno", "dependency", "duckdb", "flow", "go", "hub", "java", "nu", "other", "php", "powershell", "python3", "rlang", "ruby", "rust"] }], dedicated_worker: None, dedicated_workers: None, init_bash: None, periodic_script_bash: None, periodic_script_interval_seconds: None, cache_clear: None, additional_python_paths: None, pip_local_dependencies: None, env_vars: "", disable_job_proxy: false, native_mode: false, paused: false, fairness_reserve: false, object_store_cache_config: None } worker=wk-default-lemien-PFhW5 hostname=Lemien
+2026-11-30T20:12:36.462380Z  INFO windmill-worker/src/worker_utils.rs:105: ping update, memory: container=548MB, windmill=0MB, db_latency=4ms worker=wk-default-lemien-PFhW5 hostname=Lemien
+2026-11-30T20:12:36.498932Z  INFO windmill-api/src/lib.rs:1373: server started on port=18000 and addr=127.0.0.1  instance=v5X3r
+2026-11-30T20:12:36.503747Z  INFO windmill-api/src/lib.rs:1580: Announced server started for instance v5X3r on host Lemien
+2026-11-30T20:12:36.587910Z  INFO windmill-queue/src/jobs.rs:513: local job: 
+INSTALLING PYTHON (3.12)
+2026-11-30T20:12:36.714851Z  INFO request: windmill-api/src/tracing_init.rs:50: response latency=0 status=200 method=GET uri=/api/version traceId="a926dd03-330f-4ca3-b2ed-2a50ef54524a"
+2026-11-30T20:12:36.715900Z  INFO windmill-common/src/lib.rs:625: shutdown monitor received terminate
+2026-11-30T20:12:36.716078Z  INFO windmill-common/src/lib.rs:682: signal received, starting graceful shutdown
+2026-11-30T20:12:36.716311Z  INFO windmill-common/src/runtime_assets.rs:217: Shutting down runtime asset inserter loop
+2026-11-30T20:12:36.716321Z  INFO src/main.rs:1415: received killpill for monitor job
+2026-11-30T20:12:36.716562Z  INFO src/main.rs:1576: Monitor exited
+2026-11-30T20:12:36.731600Z  INFO windmill-worker/src/worker.rs:3876: killpill received in worker main loop, sending killpill job worker=wk-default-lemien-PFhW5 hostname=Lemien
+2026-11-30T20:12:36.731857Z  INFO windmill-worker/src/worker.rs:2300: Sending killpill to bg processors
+2026-11-30T20:12:36.732032Z  INFO windmill-worker/src/worker.rs:3890: there may be same_worker jobs to process later, waiting for job_completed_processor to finish progressing all remaining flows before exiting worker=wk-default-lemien-PFhW5 hostname=Lemien
+2026-11-30T20:12:36.732182Z  INFO windmill-worker/src/result_processor.rs:358: bg processor received killpill signal, flushing remaining stats
+2026-11-30T20:12:36.732203Z  INFO windmill-worker/src/result_processor.rs:389: bg processor received wake up signal, checking if same worker queue is empty
+2026-11-30T20:12:36.732316Z  INFO windmill-worker/src/result_processor.rs:393: bg processor received killpill signal, queuing killpill job
+2026-11-30T20:12:36.732421Z  INFO windmill-worker/src/result_processor.rs:552: killpill job received, processing only same worker jobs
+2026-11-30T20:12:36.732532Z  INFO windmill-worker/src/result_processor.rs:368: bg processor is killed, draining. same_worker_queue_size: 0, unbounded_rx: 0, bounded_rx: 0
+2026-11-30T20:12:36.732627Z  INFO windmill-worker/src/result_processor.rs:560: flushing remaining stats before shutting down
+2026-11-30T20:12:36.732737Z  INFO windmill-worker/src/result_processor.rs:564: Stats flushed successfully
+2026-11-30T20:12:36.732836Z  INFO windmill-worker/src/result_processor.rs:583: finished processing all completed jobs
+2026-11-30T20:12:36.781768Z  INFO windmill-queue/src/jobs.rs:513: local job: 
+error: Failed to install cpython-3.12.16-linux-x86_64-gnu
+  cause: Failed to download `https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.12.16%2B20261110-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz`
+  cause: Network connectivity is disabled, but the requested data wasn't found in the cache: https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.12.16%2B20261110-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz
+2026-11-30T20:12:36.785541Z  INFO run_subprocess: windmill-worker/src/handle_child.rs:485: child process 'uv' took 194ms job_id=00000000-0000-0000-0000-000000000000 success=false mem_peak=0 worker=wk-default-lemien-PFhW5 otel.name=uv
+2026-11-30T20:12:36.785895Z ERROR windmill-worker/src/python_versions.rs:498: Cannot install python: Non-zero exit status for uv: 1, after runtime wasn't found: Find python error: error: No interpreter found for Python 3.12 in managed installations
+
+2026-11-30T20:12:36.786002Z ERROR windmill-worker/src/python_versions.rs:462: worker_name: wk-default-lemien-PFhW5, w_id: , job_id: 00000000-0000-0000-0000-000000000000
+
+                Error while getting python from uv, falling back to system python: ExitStatus("uv", 1)
+2026-11-30T20:12:36.786141Z  INFO windmill-queue/src/jobs.rs:513: local job: 
+Error while getting python from uv, falling back to system python: ExitStatus("uv", 1)
+2026-11-30T20:12:36.786272Z ERROR windmill-worker/src/worker.rs:3104: Cannot preinstall or find default version to worker: Non-zero exit status for uv: 1 worker=wk-default-lemien-PFhW5 hostname=Lemien worker_dir=/tmp/tmp.kaNLZjTy4Q/windmill/wk-default-lemien-PFhW5
+2026-11-30T20:12:36.932994Z  INFO windmill-worker/src/worker.rs:3886: all running jobs have completed and all completed jobs have been fully processed, exiting worker=wk-default-lemien-PFhW5 hostname=Lemien
+2026-11-30T20:12:36.933251Z  INFO windmill-worker/src/worker.rs:4627: worker wk-default-lemien-PFhW5 exiting worker=wk-default-lemien-PFhW5 hostname=Lemien
+2026-11-30T20:12:36.933435Z  INFO windmill-worker/src/worker.rs:4659: waiting for job_completed_processor to finish processing remaining jobs worker=wk-default-lemien-PFhW5 hostname=Lemien
+2026-11-30T20:12:36.933604Z  INFO windmill-worker/src/worker.rs:4689: waiting for interactive_shell to finish worker=wk-default-lemien-PFhW5 hostname=Lemien
+2026-11-30T20:12:36.933722Z  INFO windmill-worker/src/worker.rs:4701: worker wk-default-lemien-PFhW5 exited worker=wk-default-lemien-PFhW5 hostname=Lemien
+2026-11-30T20:12:36.933820Z  INFO windmill-worker/src/worker.rs:4702: number of jobs executed: 0 worker=wk-default-lemien-PFhW5 hostname=Lemien
+2026-11-30T20:12:36.934088Z  INFO src/main.rs:1356: All workers exited.
+2026-11-30T20:12:36.934235Z  INFO src/main.rs:1364: Starting phase 2 of shutdown
+2026-11-30T20:12:36.934401Z  INFO src/main.rs:1368: Phase 2 of shutdown completed
+2026-11-30T20:12:36.934518Z  INFO windmill-api/src/health.rs:341: health check loop shutting down
+2026-11-30T20:12:36.934668Z  INFO windmill-api/src/lib.rs:1396: Graceful shutdown of server
+2026-11-30T20:12:36.944367Z  INFO src/monitor.rs:1554: Sending pending log files to object store
+2026-11-30T20:12:36.949193Z  INFO src/monitor.rs:1711: Log file sent: Lemien.log.2026-11-30-20-12
+2026-11-30T20:12:36.949453Z  INFO src/main.rs:1670: Exiting connection pool
+2026-11-30T20:12:36.950139Z  INFO src/main.rs:1673: Database connection pool closed

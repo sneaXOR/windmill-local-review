@@ -1,0 +1,2 @@
+PostgreSQL version: PostgreSQL 17.5 on wasm32-unknown-wasix, compiled by wasixcc 0.4.3, 32-bit (windmill require PG >= 14)
+2026-11-30T20:11:52.124755Z  INFO request: windmill-api/src/tracing_init.rs:50: response latency=118 status=201 method=POST uri=/api/w/admins/flows/create?skip_ci_tests=true

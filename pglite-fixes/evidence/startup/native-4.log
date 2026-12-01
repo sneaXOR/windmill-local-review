@@ -1,0 +1,2 @@
+PostgreSQL version: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit (windmill require PG >= 14)
+2026-11-30T20:12:34.866260Z  INFO request: windmill-api/src/tracing_init.rs:50: response latency=40 status=201 method=POST uri=/api/w/admins/flows/create?skip_ci_tests=true
